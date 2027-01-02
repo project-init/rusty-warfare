@@ -1,0 +1,21 @@
+[package]
+name = "rw-types"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Frozen 60 Hz fixed-point math, cyberpunk visual contracts, serverless P2P/Nostr DTOs, and simulation domain types for Rusty Warfare."
+
+[lints]
+workspace = true
+
+[dependencies]
+base64.workspace = true
+blake3.workspace = true
+postcard.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

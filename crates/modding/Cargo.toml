@@ -1,0 +1,25 @@
+[package]
+name = "rw-modding"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "TOML + sandboxed Luau mod loader and BakedRegistry compiler for Rusty Warfare."
+
+[lints]
+workspace = true
+
+[features]
+default = [ "luau" ]
+luau = [ "dep:mlua", "dep:rand_chacha", "dep:tracing" ]
+
+[dependencies]
+blake3.workspace = true
+mlua = { workspace = true, optional = true }
+rand_chacha = { workspace = true, optional = true }
+rw-types.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+tracing = { workspace = true, optional = true }
