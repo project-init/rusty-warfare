@@ -1,0 +1,15 @@
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+
+disallowed-types = [
+  { path = "std::collections::HashMap", reason = "Non-deterministic iteration order breaks lockstep simulation; use std::collections::BTreeMap or dense generational Vecs." },
+  { path = "std::collections::HashSet", reason = "Non-deterministic iteration order breaks lockstep simulation; use std::collections::BTreeSet." },
+  { path = "std::time::SystemTime", reason = "Wall-clock time breaks deterministic simulation; advance exclusively via rw_types::Tick at 60 Hz." },
+  { path = "std::time::Instant", reason = "Monotonic host clocks break deterministic simulation; advance exclusively via rw_types::Tick at 60 Hz." },
+]
+
+disallowed-methods = [
+  { path = "std::time::SystemTime::now", reason = "Wall-clock sampling is forbidden inside deterministic rw-sim." },
+  { path = "std::time::Instant::now", reason = "Monotonic clock sampling is forbidden inside deterministic rw-sim." },
+]

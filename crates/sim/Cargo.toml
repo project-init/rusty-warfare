@@ -1,0 +1,31 @@
+[package]
+name = "rw-sim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Deterministic 60 Hz fixed-point RTS simulation engine for Rusty Warfare."
+
+[lints]
+workspace = true
+
+[dependencies]
+base64.workspace = true
+blake3.workspace = true
+flate2 = "1.1"
+libm.workspace = true
+postcard.workspace = true
+quick-xml.workspace = true
+rand_chacha.workspace = true
+rw-types.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+rw-modding.workspace = true
+
+[build-dependencies]
+rw-modding = { path = "../modding", default-features = false }
+toml.workspace = true
