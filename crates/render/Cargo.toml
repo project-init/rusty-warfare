@@ -1,0 +1,19 @@
+[package]
+name = "rw-render"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Cyberpunk dystopian instanced wgpu renderer contracts and desktop GPU budgets for Rusty Warfare."
+
+[lints]
+workspace = true
+
+[dependencies]
+png.workspace = true
+rw-types.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+wgpu.workspace = true
