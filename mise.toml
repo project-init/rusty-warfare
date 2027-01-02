@@ -1,0 +1,88 @@
+[tools]
+rust = { version = "1.99.1", components = "rustfmt,clippy" }
+taplo = "0.10.0"
+rumdl = "0.4.4"
+shellcheck = "0.12.0"
+shfmt = "3.15.0"
+ruff = "0.17.8"
+"aqua:rhysd/actionlint" = "1.7.12"
+
+[env]
+CARGO_TERM_COLOR = "always"
+RUST_BACKTRACE = "1"
+RUST_LOG = "info,rw_net=info"
+RUSTDOCFLAGS = "-D warnings"
+RW_MODS_DIR = "{{config_root}}/mods"
+RW_MAPS_DIR = "{{config_root}}/maps"
+RW_NOSTR_RELAYS = "wss://relay.damus.io,wss://nos.lol,wss://relay.primal.net"
+
+[tasks.play]
+description = "Launch the desktop client (rw-client)"
+run = "cargo run --bin rw-client"
+
+[tasks.mcp]
+description = "Run the headless stdio MCP server (rw-headless)"
+run = "cargo run --bin rw-headless"
+
+[tasks.build]
+description = "Build optimized release binaries for the workspace"
+run = "cargo build --workspace --release"
+
+[tasks.fmt]
+description = "Check formatting across Rust, TOML, Markdown, shell, and Python"
+run = [
+  "cargo fmt --all -- --check",
+  "taplo fmt --check Cargo.toml clippy.toml rustfmt.toml mise.toml .rumdl.toml .taplo.toml crates/*/Cargo.toml crates/sim/clippy.toml crates/client/src/stock.toml",
+  "rumdl fmt --check README.md docs/",
+  "shfmt -d -i 2 -ci scripts/package-release.sh",
+  "ruff format --check scripts/verify-package-inventory.py",
+]
+run_windows = "cargo fmt --all -- --check"
+
+[tasks.fmt-fix]
+description = "Auto-format Rust, TOML, Markdown, shell, and Python"
+run = [
+  "cargo fmt --all",
+  "taplo fmt Cargo.toml clippy.toml rustfmt.toml mise.toml .rumdl.toml .taplo.toml crates/*/Cargo.toml crates/sim/clippy.toml crates/client/src/stock.toml",
+  "rumdl fmt README.md docs/",
+  "shfmt -w -i 2 -ci scripts/package-release.sh",
+  "ruff format scripts/verify-package-inventory.py",
+]
+run_windows = "cargo fmt --all"
+
+[tasks.lint]
+description = "Run all linters (Clippy, Rustdoc, Markdown, TOML, shell, Python, GitHub Actions)"
+run = [
+  "cargo clippy --workspace --all-targets -- -D warnings",
+  "cargo clippy -p rw-modding --no-default-features -- -D warnings",
+  "cargo doc --workspace --no-deps",
+  "rumdl check README.md docs/",
+  "taplo lint",
+  "bash -n scripts/package-release.sh",
+  "shellcheck scripts/package-release.sh",
+  "ruff check scripts/verify-package-inventory.py",
+  "actionlint",
+]
+run_windows = [
+  "cargo clippy --workspace --all-targets -- -D warnings",
+  "cargo doc --workspace --no-deps",
+]
+
+[tasks.test]
+description = "Run all unit and integration tests across the workspace (ci profile)"
+env = { RW_HEADLESS_AUDIO_SILENT = "1" }
+run = "cargo test --profile ci --workspace --all-targets -- --skip bench_5000_"
+
+[tasks.check]
+description = "Run formatting, linters, and workspace tests"
+run = [ "mise run fmt", "mise run lint", "mise run test" ]
+
+[tasks.soak]
+description = "Run headless deterministic 6-biome soak test (6 matches x 3,600 ticks, release)"
+env = { RW_HEADLESS_AUDIO_SILENT = "1" }
+run = "cargo run --release -p rw-headless --bin rw-headless -- --soak --matches 6 --ticks 3600"
+
+[tasks.package]
+description = "Build release binaries and package a standalone archive into dist/"
+run = "bash scripts/package-release.sh"
+run_windows = "bash scripts/package-release.sh"

@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  MISE_AUTO_INSTALL: "false"
+  MISE_TASK_RUN_AUTO_INSTALL: "false"
+  RW_HEADLESS_AUDIO_SILENT: "1"
+
+jobs:
+  lint:
+    name: Format & Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install Linux audio development libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libasound2-dev pkg-config
+
+      - name: Install toolchain and linters via mise
+        uses: jdx/mise-action@v5
+        with:
+          github_token: ${{ github.token }}
+
+      - name: Cache Cargo dependencies and build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: mise run fmt
+
+      - name: Run linters
+        run: mise run lint
+
+      - name: Clippy rw-client (Linux native-audio)
+        run: cargo clippy -p rw-client --features native-audio --all-targets -- -D warnings
+
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+          - windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install Linux audio development libraries and lld
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libasound2-dev pkg-config lld
+          echo "RUSTFLAGS=-C link-arg=-fuse-ld=lld" >> "$GITHUB_ENV"
+
+      - name: Install Rust toolchain via mise
+        uses: jdx/mise-action@v5
+        with:
+          github_token: ${{ github.token }}
+          install_args: rust
+
+      - name: Cache Cargo dependencies and build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Clippy workspace (platform-specific targets)
+        if: runner.os != 'Linux'
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test workspace (Linux native-audio, ci profile)
+        if: runner.os == 'Linux'
+        run: cargo test --profile ci --workspace --features rw-client/native-audio --all-targets -- --skip bench_5000_
+
+      - name: Test workspace (ci profile)
+        if: runner.os != 'Linux'
+        run: cargo test --profile ci --workspace --all-targets -- --skip bench_5000_
+
+      - name: Test rw-client UI debug assertions
+        if: runner.os == 'Linux'
+        run: cargo test -p rw-client --test integration -- hud_layout_tests wave3b_client_audit_regressions
+
+      - name: Run 6-biome deterministic soak
+        if: runner.os == 'Linux'
+        run: ./target/ci/rw-headless --soak --matches 6 --ticks 3600
+
+      - name: Smoke-check desktop headless init and example mod
+        if: runner.os == 'Linux'
+        run: |
+          ./target/ci/rw-client --headless-check
+          ./target/ci/rw-headless mod-check examples/mods/neon_vanguard

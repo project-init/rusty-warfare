@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Rusty Warfare">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131B2B"/>
+      <stop offset="55%" stop-color="#0A0E17"/>
+      <stop offset="100%" stop-color="#070A11"/>
+    </linearGradient>
+    <linearGradient id="hull" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#273142"/>
+      <stop offset="100%" stop-color="#161B26"/>
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2EFFC3"/>
+      <stop offset="50%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#0094CC"/>
+    </linearGradient>
+    <linearGradient id="magentaAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2E97"/>
+      <stop offset="100%" stop-color="#B84DFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian app tile with chamfered tactical border -->
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="url(#bg)" stroke="#273142" stroke-width="6"/>
+  <rect x="18" y="18" width="220" height="220" rx="36" fill="none" stroke="#00E5FF" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Subtle tactical grid & targeting reticle -->
+  <g stroke="#00E5FF" stroke-opacity="0.14" stroke-width="1.5">
+    <line x1="40" y1="128" x2="216" y2="128"/>
+    <line x1="128" y1="40" x2="128" y2="216"/>
+    <circle cx="128" cy="128" r="82" fill="none"/>
+    <circle cx="128" cy="128" r="56" fill="none" stroke-dasharray="10 8"/>
+  </g>
+
+  <!-- Corner HUD brackets -->
+  <g fill="none" stroke="#00E5FF" stroke-width="4" stroke-linecap="square">
+    <path d="M 42 70 L 42 42 L 70 42"/>
+    <path d="M 186 42 L 214 42 L 214 70"/>
+    <path d="M 42 186 L 42 214 L 70 214"/>
+    <path d="M 186 214 L 214 214 L 214 186"/>
+  </g>
+
+  <!-- Outer hexagonal tactical frame -->
+  <polygon points="128,38 206,83 206,173 128,218 50,173 50,83" fill="#131B2B" fill-opacity="0.55" stroke="#273142" stroke-width="4"/>
+
+  <!-- Heavy Command Chassis treads -->
+  <rect x="64" y="84" width="24" height="108" rx="6" fill="#161B26" stroke="#273142" stroke-width="3"/>
+  <rect x="168" y="84" width="24" height="108" rx="6" fill="#161B26" stroke="#273142" stroke-width="3"/>
+  <g stroke="#00E5FF" stroke-opacity="0.55" stroke-width="2.5">
+    <line x1="68" y1="100" x2="84" y2="100"/>
+    <line x1="68" y1="118" x2="84" y2="118"/>
+    <line x1="68" y1="136" x2="84" y2="136"/>
+    <line x1="68" y1="154" x2="84" y2="154"/>
+    <line x1="68" y1="172" x2="84" y2="172"/>
+    <line x1="172" y1="100" x2="188" y2="100"/>
+    <line x1="172" y1="118" x2="188" y2="118"/>
+    <line x1="172" y1="136" x2="188" y2="136"/>
+    <line x1="172" y1="154" x2="188" y2="154"/>
+    <line x1="172" y1="172" x2="188" y2="172"/>
+  </g>
+
+  <!-- Armored octagonal hull -->
+  <polygon points="104,88 152,88 168,106 168,170 152,186 104,186 88,170 88,106" fill="url(#hull)" stroke="#00E5FF" stroke-width="3.5"/>
+
+  <!-- Twin forward railgun barrels -->
+  <rect x="108" y="42" width="12" height="62" rx="3" fill="#273142" stroke="#00E5FF" stroke-width="2.5"/>
+  <rect x="136" y="42" width="12" height="62" rx="3" fill="#273142" stroke="#00E5FF" stroke-width="2.5"/>
+  <rect x="112" y="48" width="4" height="44" rx="1.5" fill="url(#cyanGlow)"/>
+  <rect x="140" y="48" width="4" height="44" rx="1.5" fill="url(#cyanGlow)"/>
+
+  <!-- Turret housing -->
+  <polygon points="108,102 148,102 158,120 158,154 144,168 112,168 98,154 98,120" fill="#0A0E17" stroke="#273142" stroke-width="3"/>
+
+  <!-- Reactor core & neon emissive chevron -->
+  <polygon points="128,112 146,136 128,160 110,136" fill="url(#cyanGlow)"/>
+  <polygon points="128,122 138,136 128,150 118,136" fill="#0A0E17"/>
+  <circle cx="128" cy="136" r="5" fill="#F5F7FF"/>
+
+  <!-- Hostile radar lock / magenta flank pips & amber power bars -->
+  <polygon points="128,194 140,206 116,206" fill="url(#magentaAccent)"/>
+  <rect x="96" y="175" width="14" height="4" rx="2" fill="#FFB000"/>
+  <rect x="146" y="175" width="14" height="4" rx="2" fill="#FFB000"/>
+</svg>

@@ -1,0 +1,15 @@
+# Enforce deterministic LF line endings across Windows, Linux, and macOS so
+# BLAKE3 hashes of TOML, Luau, TMX, and text assets remain bit-identical cross-OS.
+* text=auto eol=lf
+
+# Binary assets and release archives must never undergo line-ending conversion.
+*.png binary
+*.webp binary
+*.mp4 binary
+*.wav binary
+*.rwr binary
+*.rws binary
+*.ico binary
+*.icns binary
+*.zip binary
+*.tar.gz binary

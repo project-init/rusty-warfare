@@ -1,0 +1,10 @@
+/target/
+/dist/
+*.swp
+*.swo
+.DS_Store
+*.log
+*.profraw
+*.profdata
+/mods/.cache/
+/maps/.cache/

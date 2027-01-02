@@ -1,0 +1,187 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional v* release tag to publish to (leave empty for dry-run)"
+        required: false
+        type: string
+
+concurrency:
+  group: release-${{ github.ref }}-${{ inputs.tag || 'default' }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  MISE_AUTO_INSTALL: "false"
+  MISE_TASK_RUN_AUTO_INSTALL: "false"
+  RW_HEADLESS_AUDIO_SILENT: "1"
+
+jobs:
+  build:
+    name: Build & Package (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux-x86_64
+            archive_ext: tar.gz
+          - os: ubuntu-24.04-arm
+            platform: linux-aarch64
+            archive_ext: tar.gz
+          - os: macos-latest
+            platform: macos-aarch64
+            archive_ext: tar.gz
+          - os: macos-15-intel
+            platform: macos-x86_64
+            archive_ext: tar.gz
+          - os: windows-latest
+            platform: windows-x86_64
+            archive_ext: zip
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Install Linux audio development libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libasound2-dev pkg-config
+
+      - name: Install Rust toolchain via mise
+        uses: jdx/mise-action@v5
+        with:
+          github_token: ${{ github.token }}
+          install_args: rust
+
+      - name: Cache Cargo dependencies and build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build and package release archive
+        shell: bash
+        env:
+          RW_NATIVE_AUDIO: ${{ runner.os == 'Linux' && '1' || 'auto' }}
+        run: |
+          set -euo pipefail
+          bash scripts/package-release.sh
+          test -f "dist/rusty-warfare-${{ matrix.platform }}.${{ matrix.archive_ext }}"
+          test -f "dist/rusty-warfare-${{ matrix.platform }}.${{ matrix.archive_ext }}.sha256"
+
+      - name: Verify standalone release bundle (Linux / macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERIFY_DIR="$(mktemp -d)"
+          trap 'rm -rf "${VERIFY_DIR}"' EXIT
+
+          tar -xzf "dist/rusty-warfare-${{ matrix.platform }}.tar.gz" -C "${VERIFY_DIR}"
+          (
+            cd "${VERIFY_DIR}"
+            env -u RW_MODS_DIR -u RW_MAPS_DIR ./rw-client --mode skirmish --headless-check
+            env -u RW_MODS_DIR -u RW_MAPS_DIR ./rw-headless --soak --matches 1 --ticks 60
+          )
+          (
+            cd "${RUNNER_TEMP:-/tmp}"
+            env -u RW_MODS_DIR -u RW_MAPS_DIR "${VERIFY_DIR}/rw-client" --headless-check
+            SOAK_OUT="$(env -u RW_MODS_DIR -u RW_MAPS_DIR "${VERIFY_DIR}/rw-headless" --soak --matches 1 --ticks 60)"
+            printf '%s\n' "${SOAK_OUT}"
+            grep -q 'mods=1' <<<"${SOAK_OUT}"
+            grep -q 'map=dual_ridge' <<<"${SOAK_OUT}"
+          )
+          python3 scripts/verify-package-inventory.py --bundle "${VERIFY_DIR}" --self-test
+
+      - name: Verify standalone release bundle (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $verifyDir = Join-Path $env:RUNNER_TEMP "rw-verify"
+          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $verifyDir
+
+          Expand-Archive -Path "dist\rusty-warfare-${{ matrix.platform }}.zip" -DestinationPath $verifyDir -Force
+          $repoRoot = (Get-Location).Path
+          Push-Location $verifyDir
+          try {
+            Remove-Item Env:RW_MODS_DIR -ErrorAction SilentlyContinue
+            Remove-Item Env:RW_MAPS_DIR -ErrorAction SilentlyContinue
+            .\rw-client.exe --mode skirmish --headless-check
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            .\rw-headless.exe --soak --matches 1 --ticks 60
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            Set-Location $env:RUNNER_TEMP
+            & (Join-Path $verifyDir "rw-client.exe") --headless-check
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $soakOut = (& (Join-Path $verifyDir "rw-headless.exe") --soak --matches 1 --ticks 60 | Out-String)
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            Write-Output $soakOut
+            if ($soakOut -notmatch 'mods=1' -or $soakOut -notmatch 'map=dual_ridge') {
+              throw "Standalone rw-headless outside bundle dir failed asset discovery: $soakOut"
+            }
+            python (Join-Path $repoRoot "scripts\verify-package-inventory.py") --bundle $verifyDir --reference-root $repoRoot --self-test
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            Pop-Location
+            Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $verifyDir
+          }
+
+      - name: Upload platform release archive
+        uses: actions/upload-artifact@v5
+        with:
+          name: release-${{ matrix.platform }}
+          path: dist/rusty-warfare-${{ matrix.platform }}.${{ matrix.archive_ext }}
+          if-no-files-found: error
+
+  publish:
+    name: Checksums & Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download built release archives
+        uses: actions/download-artifact@v5
+        with:
+          pattern: release-*
+          path: dist
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          LC_ALL=C sha256sum rusty-warfare-*.tar.gz rusty-warfare-*.zip | LC_ALL=C sort -k2 > SHA256SUMS.txt
+          test "$(wc -l < SHA256SUMS.txt)" -eq 5
+          cat SHA256SUMS.txt
+
+      - name: Upload combined checksums artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: release-checksums
+          path: dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || startsWith(inputs.tag, 'v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/rusty-warfare-*.tar.gz
+            dist/rusty-warfare-*.zip
+            dist/SHA256SUMS.txt

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Rusty Warfare
+GenericName=Cyberpunk Real-Time Strategy
+Comment=Deterministic 60 Hz cyberpunk RTS with serverless Nostr + QUIC P2P multiplayer, TOML + Luau modding, and native skirmish AI
+Exec=rw-client
+Icon=rusty-warfare
+Terminal=false
+Categories=Game;StrategyGame;
+Keywords=RTS;Strategy;Cyberpunk;Multiplayer;P2P;Rust;
+StartupWMClass=rw-client
+StartupNotify=true
