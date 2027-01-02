@@ -1,0 +1,45 @@
+[package]
+name = "rw-client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Desktop-only cyberpunk wgpu/egui client binary for Rusty Warfare."
+
+[lints]
+workspace = true
+
+[features]
+default = [  ]
+native-audio = [ "dep:cpal" ]
+
+[dependencies]
+blake3.workspace = true
+cpal = { version = "0.18", optional = true }
+egui = { workspace = true, features = [ "default_fonts" ] }
+egui-wgpu.workspace = true
+egui-winit.workspace = true
+png.workspace = true
+rw-ai.workspace = true
+rw-modding.workspace = true
+rw-net.workspace = true
+rw-render.workspace = true
+rw-sim.workspace = true
+rw-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+wgpu.workspace = true
+winit.workspace = true
+
+[dev-dependencies]
+postcard.workspace = true
+rw-headless = { path = "../headless" }
+
+[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
+cpal = "0.18"
