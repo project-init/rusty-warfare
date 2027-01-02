@@ -1,0 +1,54 @@
+# Neon Vanguard — Declarative Units
+
+[[units]]
+code_name = "rail_striker"
+display_name = "Rail Striker — Vanguard Cliff-Runner"
+move_domain = "amphibious"
+max_hp = 1600
+max_shield = 400
+cost_credits = 2400
+build_time_seconds = 24.0
+move_speed = 2.80
+speed_scale = 1.0
+turn_rate_deg_per_sec = 140.0
+radius = 0.90
+sight_range = 18.0
+tech_tier = 2
+self_repair_per_sec = 4.0
+shield_regen_per_sec = 18.0
+max_energy = 4.0
+energy_regen = 1.0
+needs_full_recharge = true
+over_cliff = true
+transport_slot_cost = 2
+weapons = ["vanguard_railgun", "vanguard_aa_pulse"]
+abilities = ["vanguard_overdrive"]
+
+[[units.turrets]]
+name = "twin_rail"
+offset_x = 0.20
+offset_y = 0.00
+weapon = "vanguard_railgun"
+arc_degrees = 120.0
+turn_rate_deg_per_sec = 160.0
+recoil_distance = 0.28
+turret_sprite = "assets/rail_turret.png"
+
+[[units.turrets]]
+name = "aa_pod"
+offset_x = -0.25
+offset_y = 0.00
+weapon = "vanguard_aa_pulse"
+arc_degrees = 360.0
+turn_rate_deg_per_sec = 240.0
+recoil_distance = 0.14
+
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#121826"
+secondary_plate = "#253147"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.50
+trail_style = "PlasmaExhaust"
+strategic_icon = "Tank"
+sprite = "assets/rail_striker.png"

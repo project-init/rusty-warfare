@@ -1,0 +1,728 @@
+# Classic bugs and resource deposits. The nest and its builders form a separate production tree.
+
+[[units]]
+code_name = "bug_spore"
+is_melee = true
+is_fixed_firing = true
+contact_mass = 0.5
+behavior = "consumed_builder"
+display_name = "Bug Spore"
+role = "builder"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 160
+cost_credits = 100
+build_time_seconds = 3.333333
+move_speed = 1.4
+turn_rate_deg_per_sec = 390.0
+radius = 0.4
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = true
+self_repair_per_sec = 6.0
+build_range = 0.6
+build_power = 1
+can_build = ["bug_extractor", "bug_nest", "bug_generator", "bug_turret"]
+is_builder_for_victory = true
+[units.visual]
+silhouette = "WalkerMech"
+neon_accent = "#00FFAA"
+strategic_icon = "Builder"
+
+[[units]]
+code_name = "bug_melee_small"
+is_melee = true
+is_fixed_firing = true
+contact_mass = 0.5
+display_name = "Small Melee Bug"
+role = "combat"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 80
+cost_credits = 200
+build_time_seconds = 3.333333
+move_speed = 1.4
+turn_rate_deg_per_sec = 510.0
+radius = 0.4
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = true
+self_repair_per_sec = 6.0
+weapons = ["bug_bite_small"]
+[[units.turrets]]
+name = "main"
+weapon = "bug_bite_small"
+offset_x = 0.0
+offset_y = 0.0
+turn_rate_deg_per_sec = 180.0
+barrel_y_px = 20.0
+recoil_distance = 0.15
+recoil_offset_px = 3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 18.0
+[units.visual]
+silhouette = "WalkerMech"
+neon_accent = "#39FF14"
+strategic_icon = "Infantry"
+
+[[units]]
+code_name = "bug_melee"
+is_melee = true
+is_fixed_firing = true
+contact_mass = 0.5
+display_name = "Melee Bug"
+role = "combat"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 150
+cost_credits = 300
+build_time_seconds = 3.333333
+move_speed = 1.5
+turn_rate_deg_per_sec = 510.0
+radius = 0.4
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = true
+self_repair_per_sec = 6.0
+weapons = ["bug_bite"]
+[[units.turrets]]
+name = "main"
+weapon = "bug_bite"
+offset_x = 0.0
+offset_y = 0.0
+turn_rate_deg_per_sec = 180.0
+barrel_y_px = 20.0
+recoil_distance = 0.15
+recoil_offset_px = 3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 18.0
+[units.visual]
+silhouette = "WalkerMech"
+neon_accent = "#39FF14"
+strategic_icon = "Infantry"
+
+[[units]]
+code_name = "ladybug"
+display_name = "Ladybug"
+role = "combat"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 130
+cost_credits = 400
+build_time_seconds = 4.166667
+move_speed = 1.7
+turn_rate_deg_per_sec = 330.0
+radius = 0.25
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = false
+weapons = ["ladybug_bite"]
+[[units.turrets]]
+name = "main"
+weapon = "ladybug_bite"
+offset_x = 0.0
+offset_y = 0.0
+turn_rate_deg_per_sec = 5940.0
+barrel_y_px = 7.0
+recoil_distance = 0.15
+[units.visual]
+silhouette = "WalkerMech"
+neon_accent = "#FF2A6D"
+strategic_icon = "Infantry"
+
+[[units]]
+code_name = "bug_fly"
+is_melee = true
+is_fixed_firing = true
+steering_model = "sliding_aircraft"
+contact_mass = 0.5
+behavior = "consumed_builder"
+display_name = "Bug Fly"
+role = "builder"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "air"
+max_hp = 160
+cost_credits = 400
+build_time_seconds = 3.333333
+move_speed = 1.4
+turn_rate_deg_per_sec = 390.0
+radius = 0.4
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = true
+self_repair_per_sec = 6.0
+land_on_ground = true
+vertical_flight = true
+target_height = 0.75
+build_range = 0.6
+build_power = 1
+can_build = ["bug_extractor", "bug_nest", "bug_generator", "bug_turret"]
+is_builder_for_victory = true
+[units.visual]
+silhouette = "StealthJet"
+neon_accent = "#00FFAA"
+strategic_icon = "Builder"
+
+[[units]]
+code_name = "bug_pickup"
+is_fixed_firing = true
+contact_mass = 1.2
+display_name = "Bug Pickup"
+role = "transport"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "air"
+max_hp = 450
+cost_credits = 600
+build_time_seconds = 8.333333
+move_speed = 1.8
+turn_rate_deg_per_sec = 330.0
+radius = 0.45
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = true
+self_repair_per_sec = 6.0
+transport_capacity = 2
+transport_slot_cost = 1
+land_on_ground = true
+vertical_flight = true
+target_height = 1.75
+[units.visual]
+silhouette = "StealthJet"
+neon_accent = "#00F0FF"
+strategic_icon = "AirFighter"
+
+[[units]]
+code_name = "bug_ranged"
+is_fixed_firing = true
+contact_mass = 1.2
+display_name = "Ranged Bug"
+role = "combat"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 380
+cost_credits = 650
+build_time_seconds = 8.333333
+move_speed = 1.1
+turn_rate_deg_per_sec = 330.0
+radius = 0.45
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = true
+self_repair_per_sec = 6.0
+weapons = ["bug_spit"]
+[[units.turrets]]
+name = "main"
+weapon = "bug_spit"
+offset_x = 0.0
+offset_y = 0.0
+turn_rate_deg_per_sec = 540.0
+recoil_distance = 0.15
+barrel_y_px = 15.0
+recoil_offset_px = -3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 18.0
+[units.visual]
+silhouette = "WalkerMech"
+neon_accent = "#39FF14"
+strategic_icon = "Infantry"
+
+[[units]]
+code_name = "bug_bee"
+is_melee = true
+is_fixed_firing = true
+contact_mass = 0.5
+behavior = "detonator"
+display_name = "Bug Bee"
+role = "combat"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "air"
+max_hp = 200
+cost_credits = 700
+build_time_seconds = 3.333333
+move_speed = 1.3
+turn_rate_deg_per_sec = 390.0
+radius = 0.4
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = true
+self_repair_per_sec = 6.0
+target_height = 0.65
+abilities = ["bug_bee_explode"]
+weapons = ["bug_sting"]
+[[units.turrets]]
+name = "main"
+weapon = "bug_sting"
+offset_x = 0.0
+offset_y = 0.0
+turn_rate_deg_per_sec = 180.0
+recoil_distance = 0.15
+aim_offset_spread = 0.0
+[units.visual]
+silhouette = "StealthJet"
+neon_accent = "#00F0FF"
+strategic_icon = "AirFighter"
+
+[[units]]
+code_name = "bug_wasp"
+is_fixed_firing = true
+contact_mass = 1.2
+display_name = "Bug Wasp"
+role = "combat"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "air"
+max_hp = 250
+cost_credits = 800
+build_time_seconds = 8.333333
+move_speed = 1.9
+turn_rate_deg_per_sec = 330.0
+radius = 0.45
+sight_range = 15.0
+move_acceleration = 0.04
+move_deceleration = 0.07
+move_sliding_mode = true
+self_repair_per_sec = 6.0
+target_height = 1.75
+weapons = ["bug_wasp_spit"]
+[[units.turrets]]
+name = "main"
+weapon = "bug_wasp_spit"
+offset_x = 0.0
+offset_y = 0.0
+turn_rate_deg_per_sec = 540.0
+recoil_distance = 0.25
+barrel_y_px = 10.0
+recoil_offset_px = -5.0
+recoil_out_ticks = 13.0
+recoil_return_ticks = 13.0
+[units.visual]
+silhouette = "StealthJet"
+neon_accent = "#00F0FF"
+strategic_icon = "AirFighter"
+
+[[units]]
+code_name = "bug_melee_large"
+is_melee = true
+is_fixed_firing = true
+contact_mass = 5
+display_name = "Large Melee Bug"
+role = "combat"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 800
+cost_credits = 1200
+build_time_seconds = 3.333333
+move_speed = 1.7
+turn_rate_deg_per_sec = 510.0
+radius = 0.7
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = true
+self_repair_per_sec = 6.0
+weapons = ["bug_bite_large"]
+[[units.turrets]]
+name = "main"
+weapon = "bug_bite_large"
+offset_x = 0.0
+offset_y = 0.0
+turn_rate_deg_per_sec = 180.0
+barrel_y_px = 20.0
+recoil_distance = 0.15
+recoil_offset_px = 3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 18.0
+[units.visual]
+silhouette = "WalkerMech"
+neon_accent = "#39FF14"
+strategic_icon = "Infantry"
+
+[[units]]
+code_name = "bug_generator_n"
+is_melee = true
+is_fixed_firing = true
+contact_mass = 0.5
+display_name = "Mobile Bug Generator"
+role = "fabricator"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 600
+cost_credits = 4000
+build_time_seconds = 3.333333
+move_speed = 0.5
+turn_rate_deg_per_sec = 120.0
+radius = 0.6
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = false
+self_repair_per_sec = 6.0
+income_per_sec = 6
+upgrade_to = ["bug_generator_n_t2"]
+[units.visual]
+silhouette = "WalkerMech"
+neon_accent = "#FFB800"
+strategic_icon = "Resource"
+
+[[units]]
+code_name = "bug_ranged_t2"
+is_fixed_firing = true
+contact_mass = 12
+display_name = "Ranged Bug (T2)"
+role = "combat"
+tech_level = 1
+tech_tier = 2
+show_in_editor = true
+move_domain = "land"
+max_hp = 2000
+cost_credits = 7000
+build_time_seconds = 8.333333
+move_speed = 1.1
+turn_rate_deg_per_sec = 150.0
+radius = 0.85
+sight_range = 15.0
+move_acceleration = 0.04
+move_deceleration = 0.12
+move_sliding_mode = true
+self_repair_per_sec = 6.0
+over_cliff = true
+weapons = ["bug_spit_t2"]
+[[units.turrets]]
+name = "main"
+weapon = "bug_spit_t2"
+offset_x = 0.0
+offset_y = 0.0
+turn_rate_deg_per_sec = 540.0
+recoil_distance = 0.15
+barrel_y_px = 30.0
+recoil_offset_px = -3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 18.0
+[units.visual]
+silhouette = "WalkerMech"
+neon_accent = "#39FF14"
+strategic_icon = "Infantry"
+
+[[units]]
+code_name = "bug_generator_n_t2"
+is_fixed_firing = true
+contact_mass = 0.5
+upgrade_rate = 0.0007
+display_name = "Mobile Bug Generator (T2)"
+role = "fabricator"
+tech_level = 2
+tech_tier = 2
+show_in_editor = true
+move_domain = "land"
+max_hp = 1200
+cost_credits = 16000
+build_time_seconds = 23.809524
+move_speed = 0.3
+turn_rate_deg_per_sec = 120.0
+radius = 1.0
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = false
+self_repair_per_sec = 6.0
+income_per_sec = 18
+direct_build_time_seconds = 3.333333
+[units.visual]
+silhouette = "WalkerMech"
+neon_accent = "#FFB800"
+strategic_icon = "Resource"
+
+[[units]]
+code_name = "bug_melee_t31"
+is_melee = true
+is_fixed_firing = true
+contact_mass = 30
+display_name = "Killer Alpha"
+role = "combat"
+tech_level = 1
+tech_tier = 3
+show_in_editor = true
+move_domain = "land"
+max_hp = 6000
+cost_credits = 21000
+build_time_seconds = 3.333333
+move_speed = 1.4
+turn_rate_deg_per_sec = 186.0
+radius = 1.15
+sight_range = 15.0
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = true
+self_repair_per_sec = 6.0
+over_cliff = true
+target_height = 0.15
+transport_slot_cost = 5
+weapons = ["bug_alpha_bite"]
+[[units.turrets]]
+name = "main"
+weapon = "bug_alpha_bite"
+offset_x = 0.0
+offset_y = 0.0
+turn_rate_deg_per_sec = 180.0
+barrel_y_px = 35.0
+recoil_distance = 0.6
+recoil_offset_px = 12.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 18.0
+[units.visual]
+silhouette = "WalkerMech"
+neon_accent = "#FF2A6D"
+strategic_icon = "Experimental"
+
+# Nest production is independent of the human factories. Upgrade targets use
+# the action cost and duration, with separate direct prices and build times.
+
+[[units]]
+code_name = "bug_nest"
+behavior = "nest"
+display_name = "Bug Nest"
+role = "factory"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 800
+cost_credits = 600
+build_time_seconds = 8.333333
+move_speed = 0.0
+turn_rate_deg_per_sec = 0.0
+radius = 0.9
+sight_range = 15.0
+is_structure = true
+footprint_tiles = [3, 3]
+self_repair_per_sec = 6.0
+construction_padding = [0, 0, 0, 2]
+can_produce = ["bug_spore", "bug_fly", "bug_melee", "bug_ranged", "bug_pickup", "bug_wasp", "bug_bee", "bug_ranged_t2"]
+[units.visual]
+silhouette = "HexBastion"
+neon_accent = "#39FF14"
+strategic_icon = "Factory"
+
+[[units]]
+code_name = "bug_turret"
+behavior = "growing_structure"
+display_name = "Bug Turret"
+role = "turret"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 800
+cost_credits = 1000
+build_time_seconds = 8.333333
+move_speed = 0.0
+turn_rate_deg_per_sec = 0.0
+radius = 0.8
+sight_range = 15.0
+is_structure = true
+footprint_tiles = [1, 1]
+self_repair_per_sec = 6.0
+weapons = ["bug_turret_spit"]
+[[units.turrets]]
+name = "main"
+weapon = "bug_turret_spit"
+offset_x = 0.0
+offset_y = 0.4
+turn_rate_deg_per_sec = 180.0
+barrel_y_px = 2.0
+recoil_distance = 0.1
+[units.visual]
+silhouette = "HexBastion"
+neon_accent = "#39FF14"
+strategic_icon = "Defense"
+
+[[units]]
+code_name = "bug_extractor"
+behavior = "growing_structure"
+display_name = "Bug Extractor"
+role = "extractor"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 800
+cost_credits = 1200
+build_time_seconds = 8.333333
+move_speed = 0.0
+turn_rate_deg_per_sec = 0.0
+radius = 0.8
+sight_range = 15.0
+is_structure = true
+footprint_tiles = [1, 1]
+self_repair_per_sec = 6.0
+requires_resource_node = true
+income_per_sec = 10
+upgrade_to = ["bug_extractor_t2"]
+[units.visual]
+silhouette = "HexBastion"
+neon_accent = "#FFB800"
+strategic_icon = "Resource"
+
+[[units]]
+code_name = "bug_extractor_t2"
+behavior = "growing_structure"
+upgrade_rate = 0.0009
+display_name = "Bug Extractor (T2)"
+role = "extractor"
+tech_level = 2
+tech_tier = 2
+show_in_editor = false
+move_domain = "land"
+max_hp = 1600
+cost_credits = 1000
+build_time_seconds = 18.518519
+move_speed = 0.0
+turn_rate_deg_per_sec = 0.0
+radius = 0.8
+sight_range = 15.0
+is_structure = true
+footprint_tiles = [1, 1]
+self_repair_per_sec = 6.0
+requires_resource_node = true
+income_per_sec = 18
+cumulative_cost = 2000
+direct_build_time_seconds = 16.666667
+[units.visual]
+silhouette = "HexBastion"
+neon_accent = "#FFB800"
+strategic_icon = "Resource"
+
+[[units]]
+code_name = "bug_generator"
+behavior = "growing_structure"
+display_name = "Bug Generator"
+role = "fabricator"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 800
+cost_credits = 1000
+build_time_seconds = 8.333333
+move_speed = 0.0
+turn_rate_deg_per_sec = 0.0
+radius = 0.8
+sight_range = 15.0
+is_structure = true
+footprint_tiles = [2, 2]
+self_repair_per_sec = 6.0
+income_per_sec = 2
+upgrade_to = ["bug_generator_t2"]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+[units.visual]
+silhouette = "HexBastion"
+neon_accent = "#FFB800"
+strategic_icon = "Resource"
+
+[[units]]
+code_name = "bug_generator_t2"
+behavior = "growing_structure"
+upgrade_rate = 0.0002
+display_name = "Bug Generator (T2)"
+role = "fabricator"
+tech_level = 2
+tech_tier = 2
+show_in_editor = false
+move_domain = "land"
+max_hp = 1600
+cost_credits = 1400
+build_time_seconds = 83.333333
+move_speed = 0.0
+turn_rate_deg_per_sec = 0.0
+radius = 0.8
+sight_range = 15.0
+is_structure = true
+footprint_tiles = [2, 2]
+self_repair_per_sec = 6.0
+income_per_sec = 6
+cumulative_cost = 2000
+direct_build_time_seconds = 16.666667
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+[units.visual]
+silhouette = "HexBastion"
+neon_accent = "#FFB800"
+strategic_icon = "Resource"
+
+[[units]]
+code_name = "credits_crates"
+behavior = "deposit"
+extraction_milli_hp_per_tick = 5000
+display_name = "Credit Crates"
+role = "combat"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 1800
+cost_credits = 800
+build_time_seconds = 16.666667
+move_speed = 0.0
+turn_rate_deg_per_sec = 0.0
+radius = 0.6
+sight_range = 15.0
+is_structure = true
+footprint_tiles = [1, 1]
+[units.visual]
+silhouette = "HexBastion"
+neon_accent = "#FFB800"
+strategic_icon = "Resource"
+
+[[units]]
+code_name = "crystal_mid"
+behavior = "deposit"
+extraction_milli_hp_per_tick = 100
+display_name = "Crystal Deposit"
+role = "combat"
+tech_level = 1
+tech_tier = 1
+show_in_editor = true
+move_domain = "land"
+max_hp = 1800
+cost_credits = 5000
+build_time_seconds = 16.666667
+move_speed = 0.0
+turn_rate_deg_per_sec = 0.0
+radius = 1.75
+sight_range = 15.0
+is_structure = true
+footprint_tiles = [3, 3]
+[units.visual]
+silhouette = "HexBastion"
+neon_accent = "#A855F7"
+strategic_icon = "Resource"

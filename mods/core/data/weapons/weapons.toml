@@ -1,0 +1,2767 @@
+# Rusty Warfare Core — Complete Weapons Arsenal (Cyberpunk Dystopian Theme)
+# Every verified damage, range, and reload duration matches `tests/parity/specs/units_roster.toml`.
+
+[[weapons]]
+code_name = "command_center_cannon"
+kind = "homing"
+damage = 70
+range = 280.00
+reload_seconds = 1.16
+reload_delay_ticks_f32 = 70.0
+projectile_speed = 15.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+auto_retarget_on_dead = true
+origin = "center"
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 6.0
+max_speed = 15.0
+acceleration = 0.3
+delay_move_height_tiles = 2.0
+ballistic_apex_tiles = 3.0
+fixed_arc_rate_px = 2.0
+life_ticks = 180
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#00F0FF"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "turret_t1_cannon"
+kind = "ballistic"
+damage = 41
+range = 165.00
+reload_seconds = 0.50
+projectile_speed = 18.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 18.0
+max_speed = 18.0
+life_ticks = 240
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "turret_t2_cannon"
+kind = "ballistic"
+damage = 44
+range = 185.00
+reload_seconds = 0.33
+projectile_speed = 18.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 18.0
+max_speed = 18.0
+life_ticks = 60
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "turret_t3_cannon"
+kind = "ballistic"
+damage = 40
+range = 320.00
+reload_seconds = 0.22
+projectile_speed = 27.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 27.0
+max_speed = 27.0
+life_ticks = 60
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#FF2A6D"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "flame_turret_flamer"
+kind = "ballistic"
+damage = 4
+splash_radius = 3.25
+range = 155.00
+reload_seconds = 0.08
+reload_delay_ticks_f32 = 5.0
+projectile_speed = 14.00
+flame_cone = true
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = false
+speed_spread = 1.0
+target_ground_spread_px = 25.0
+[weapons.flight]
+initial_speed = 21.0
+max_speed = 7.5
+acceleration = 0.9
+life_ticks = 70
+target_ground = true
+[weapons.visual]
+style = "FlakBurst"
+neon_glow = "#FF6B00"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "artillery_turret_t1_artillery"
+kind = "ballistic"
+damage = 80
+splash_radius = 2.75
+range = 350.00
+reload_seconds = 3.67
+reload_delay_ticks_f32 = 220.20001
+projectile_speed = 12.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+target_ground_spread_px = 10.0
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 12.0
+max_speed = 12.0
+vertical_speed_px = 1.2
+gravity_px = 0.18
+life_ticks = 240
+target_ground = true
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#F59E0B"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "artillery_turret_t2_artillery"
+kind = "ballistic"
+damage = 140
+splash_radius = 2.75
+range = 460.00
+reload_seconds = 1.83
+reload_delay_ticks_f32 = 109.8
+projectile_speed = 12.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+target_ground_spread_px = 10.0
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 12.0
+max_speed = 12.0
+vertical_speed_px = 1.2
+gravity_px = 0.18
+life_ticks = 240
+target_ground = true
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#F59E0B"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "lightning_turret_t1_lightning"
+kind = "instant_hit"
+damage = 150
+range = 210.00
+reload_seconds = 2.00
+projectile_speed = 0.00
+is_lightning = true
+building_damage_mult_pct = 50
+shield_defection_mult_pct = 10
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = false
+[weapons.flight]
+life_ticks = 25
+[weapons.visual]
+style = "IonArc"
+neon_glow = "#38BDF8"
+core_color = "#FFFFFF"
+muzzle_flash = "#38BDF8"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "lightning_turret_t2_lightning"
+kind = "instant_hit"
+damage = 310
+range = 250.00
+reload_seconds = 1.40
+projectile_speed = 0.00
+is_lightning = true
+building_damage_mult_pct = 50
+shield_defection_mult_pct = 10
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = false
+[weapons.flight]
+life_ticks = 25
+[weapons.visual]
+style = "IonArc"
+neon_glow = "#38BDF8"
+core_color = "#FFFFFF"
+muzzle_flash = "#38BDF8"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "aa_turret_t1_sam"
+kind = "homing"
+damage = 60
+range = 250.00
+reload_seconds = 1.33
+reload_delay_ticks_f32 = 80.0
+projectile_speed = 18.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.9
+max_speed = 18.0
+acceleration = 0.3
+life_ticks = 240
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#EC4899"
+core_color = "#FFFFFF"
+muzzle_flash = "#EC4899"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "aa_turret_t2_sam"
+kind = "homing"
+damage = 60
+range = 320.00
+reload_seconds = 1.17
+reload_delay_ticks_f32 = 70.0
+projectile_speed = 18.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.9
+max_speed = 18.0
+acceleration = 0.3
+life_ticks = 240
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#EC4899"
+core_color = "#FFFFFF"
+muzzle_flash = "#EC4899"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "aa_turret_t3_sam"
+kind = "homing"
+damage = 200
+range = 400.00
+reload_seconds = 1.17
+reload_delay_ticks_f32 = 70.0
+projectile_speed = 24.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 1.8
+max_speed = 24.0
+acceleration = 0.3
+life_ticks = 240
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#FF2A6D"
+core_color = "#FFFFFF"
+muzzle_flash = "#FF2A6D"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "flak_turret_sam"
+kind = "ballistic"
+damage = 80
+splash_radius = 3.50
+range = 200.00
+reload_seconds = 2.67
+reload_delay_ticks_f32 = 160.0
+projectile_speed = 60.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+tracks_live_target = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 60.0
+max_speed = 60.0
+life_ticks = 240
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#F43F5E"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+# Nuke warhead: 5400 dmg, 12.5t radius, 13.0t min range (260 px), 8.1 t/s speed, friendly_fire = true
+[[weapons]]
+code_name = "nuke_warhead"
+kind = "nuke"
+damage = 5400
+splash_radius = 12.50
+min_range = 260.00
+range = 20000.00
+reload_seconds = 60.00
+projectile_speed = 8.10
+friendly_fire = true
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = false
+[weapons.visual]
+style = "ThermonuclearWarhead"
+neon_glow = "#FF1E56"
+core_color = "#FFFFFF"
+muzzle_flash = "#FF1E56"
+impact_ring = "#FF2E97"
+trail_width = 0.85
+emissive_intensity = 3.00
+
+# Anti-nuke interceptor: 110t (2200px) detect AND 50t (1000px) target envelope, 19.5 t/s speed
+[[weapons]]
+code_name = "anti_nuke_interceptor"
+kind = "anti_nuke"
+damage = 600
+splash_damage = 100
+splash_radius = 3.0
+range = 2200.00
+reload_seconds = 2.00
+projectile_speed = 19.50
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = false
+[weapons.visual]
+style = "IonArc"
+neon_glow = "#38BDF8"
+core_color = "#FFFFFF"
+muzzle_flash = "#38BDF8"
+impact_ring = "#00E5FF"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "scout_cannon"
+kind = "ballistic"
+damage = 17
+range = 110.00
+reload_seconds = 0.83
+reload_delay_ticks_f32 = 50.0
+projectile_speed = 18.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 18.0
+max_speed = 18.0
+life_ticks = 70
+[weapons.visual]
+style = "LaserBeam"
+neon_glow = "#38BDF8"
+core_color = "#FFFFFF"
+muzzle_flash = "#38BDF8"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "tank_cannon"
+battery = "accelerating"
+barrel_px = 20
+aim_accel_tenths = 10
+kind = "ballistic"
+damage = 25
+range = 130.00
+reload_seconds = 1.25
+projectile_speed = 15.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 15.0
+max_speed = 15.0
+life_ticks = 60
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "hovertank_cannon"
+kind = "ballistic"
+damage = 23
+range = 140.00
+reload_seconds = 1.50
+reload_delay_ticks_f32 = 90.0
+projectile_speed = 18.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 6.0
+max_speed = 18.0
+acceleration = 0.6
+life_ticks = 85
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "artillery_artillery"
+kind = "ballistic"
+damage = 1
+splash_damage = 80
+splash_radius = 2.25
+range = 290.00
+reload_seconds = 4.00
+projectile_speed = 10.50
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+target_ground_spread_px = 30.0
+[weapons.flight]
+muzzle_offset_tiles = 1.0
+vertical_speed_px = 1.2
+gravity_px = 0.18
+life_ticks = 150
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#F59E0B"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "heavy_tank_cannon"
+kind = "ballistic"
+damage = 50
+range = 160.00
+reload_seconds = 1.16
+reload_delay_ticks_f32 = 70.0
+projectile_speed = 12.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 12.0
+max_speed = 12.0
+life_ticks = 60
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "heavy_tank_aa"
+kind = "homing"
+damage = 50
+range = 160.00
+reload_seconds = 1.16
+reload_delay_ticks_f32 = 70.0
+projectile_speed = 15.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+auto_retarget_on_dead = true
+origin = "center"
+copy_aim_offset = false
+[weapons.flight]
+initial_speed = 1.5
+max_speed = 15.0
+acceleration = 0.3
+delay_move_height_tiles = 0.5
+ballistic_apex_tiles = 0.75
+fixed_arc_rate_px = 2.0
+life_ticks = 190
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#00F0FF"
+impact_ring = "#FF2E97"
+trail_width = 0.24
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "heavy_hovertank_cannon"
+kind = "ballistic"
+damage = 40
+range = 160.00
+reload_seconds = 1.25
+reload_delay_ticks_f32 = 75.0
+projectile_speed = 21.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 3.0
+max_speed = 21.0
+acceleration = 0.6
+life_ticks = 95
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "plasma_tank_cannon"
+kind = "ballistic"
+damage = 100
+range = 165.00
+reload_seconds = 1.50
+projectile_speed = 48.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.0
+max_speed = 48.0
+acceleration = 2.1
+life_ticks = 80
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#A855F7"
+core_color = "#FFFFFF"
+muzzle_flash = "#A855F7"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "laser_tank_laser"
+kind = "instant_hit"
+damage = 350
+range = 190.00
+reload_seconds = 5.00
+reload_delay_ticks_f32 = 300.0
+projectile_speed = 0.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = false
+[weapons.flight]
+life_ticks = 10
+[weapons.visual]
+style = "LaserBeam"
+neon_glow = "#FF2A6D"
+core_color = "#FFFFFF"
+muzzle_flash = "#FF2A6D"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "aa_missile_tank_sam"
+kind = "homing"
+damage = 80
+splash_damage = 40
+splash_radius = 1.75
+range = 340.00
+reload_seconds = 3.833
+reload_delay_ticks_f32 = 230.0
+projectile_speed = 15.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.9
+max_speed = 15.0
+acceleration = 0.3
+wobble_amplitude_px = 1.0
+wobble_period_ticks = 42.0
+life_ticks = 240
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#EC4899"
+core_color = "#FFFFFF"
+muzzle_flash = "#EC4899"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "heavy_artillery_artillery"
+kind = "ballistic"
+damage = 1
+splash_damage = 110
+splash_radius = 2.75
+range = 310.00
+reload_seconds = 2.50
+reload_delay_ticks_f32 = 150.0
+projectile_speed = 12.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+target_ground_spread_px = 30.0
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 12.0
+max_speed = 12.0
+vertical_speed_px = 1.2
+gravity_px = 0.1
+life_ticks = 360
+target_ground = true
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#F59E0B"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "combat_engineer_blaster"
+kind = "ballistic"
+damage = 30
+range = 170.00
+reload_seconds = 0.83
+projectile_speed = 21.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 21.0
+max_speed = 21.0
+life_ticks = 70
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#22C55E"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "combat_engineer_torpedo"
+kind = "homing"
+damage = 45
+range = 170.00
+reload_seconds = 2.50
+projectile_speed = 3.90
+hits_submerged = true
+submerged_target_only = true
+requires_shooter_in_water = true
+can_target_domains = ["naval", "amphibious"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 1.2
+max_speed = 3.9
+acceleration = 0.3
+life_ticks = 250
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "mammoth_tank_lightning"
+kind = "instant_hit"
+damage = 130
+range = 190.00
+reload_seconds = 0.833
+reload_delay_ticks_f32 = 50.0
+projectile_speed = 0.00
+is_lightning = true
+building_damage_mult_pct = 50
+shield_defection_mult_pct = 10
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = false
+[weapons.flight]
+life_ticks = 25
+[weapons.visual]
+style = "IonArc"
+neon_glow = "#38BDF8"
+core_color = "#FFFFFF"
+muzzle_flash = "#38BDF8"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "basic_mech_cannon"
+kind = "ballistic"
+damage = 23
+range = 130.00
+reload_seconds = 0.50
+reload_delay_ticks_f32 = 30.0
+projectile_speed = 24.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.0
+max_speed = 24.0
+acceleration = 4.5
+life_ticks = 70
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#F97316"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "anti_air_mech_cannon"
+kind = "homing"
+damage = 70
+splash_damage = 45
+splash_radius = 3.25
+range = 190.00
+reload_seconds = 2.167
+projectile_speed = 18.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 3.0
+max_speed = 18.0
+acceleration = 0.3
+life_ticks = 240
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#EC4899"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "artillery_mech_artillery"
+kind = "ballistic"
+damage = 100
+splash_radius = 2.25
+range = 290.00
+reload_seconds = 3.66
+reload_delay_ticks_f32 = 220.0
+projectile_speed = 13.50
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+target_ground_spread_px = 30.0
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 13.5
+max_speed = 13.5
+vertical_speed_px = 1.2
+gravity_px = 0.18
+life_ticks = 150
+target_ground = true
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#F59E0B"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "mobile_turret_cannon"
+kind = "ballistic"
+damage = 110
+splash_radius = 2.25
+range = 200.00
+reload_seconds = 1.17
+reload_delay_ticks_f32 = 70.0
+projectile_speed = 12.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+[weapons.flight]
+initial_speed = 12.0
+max_speed = 12.0
+life_ticks = 150
+target_ground = true
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "mech_engineer_cannon"
+kind = "homing"
+damage = 100
+splash_damage = 40
+splash_radius = 1.75
+range = 220.00
+reload_seconds = 1.50
+projectile_speed = 21.90
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 21.9
+max_speed = 15.0
+acceleration = 0.3
+life_ticks = 240
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#22C55E"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "minigun_mech_cannon"
+kind = "ballistic"
+damage = 55
+range = 210.00
+reload_seconds = 0.567
+reload_delay_ticks_f32 = 34.0
+ramped_reload_seconds = 0.25
+projectile_speed = 33.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 33.0
+max_speed = 33.0
+life_ticks = 160
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#F97316"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "tesla_mech_lightning"
+kind = "instant_hit"
+damage = 140
+range = 170.00
+reload_seconds = 1.333
+reload_delay_ticks_f32 = 80.0
+projectile_speed = 0.00
+is_lightning = true
+building_damage_mult_pct = 50
+shield_defection_mult_pct = 10
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = false
+[weapons.flight]
+life_ticks = 25
+[weapons.visual]
+style = "IonArc"
+neon_glow = "#38BDF8"
+core_color = "#FFFFFF"
+muzzle_flash = "#38BDF8"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "plasma_mech_cannon"
+kind = "ballistic"
+damage = 90
+range = 310.00
+reload_seconds = 0.083
+projectile_speed = 45.00
+energy_per_shot = 1.0
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 45.0
+max_speed = 45.0
+life_ticks = 70
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#A855F7"
+core_color = "#FFFFFF"
+muzzle_flash = "#A855F7"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "heavy_aa_mech_flak"
+kind = "homing"
+damage = 200
+splash_damage = 40
+splash_radius = 1.75
+range = 310.00
+reload_seconds = 2.167
+reload_delay_ticks_f32 = 130.0
+projectile_speed = 24.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 1.8
+max_speed = 24.0
+acceleration = 0.3
+life_ticks = 240
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#EC4899"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "heavy_aa_mech_gun"
+kind = "ballistic"
+damage = 35
+range = 170.00
+reload_seconds = 1.50
+reload_delay_ticks_f32 = 90.0
+projectile_speed = 21.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 21.0
+max_speed = 21.0
+life_ticks = 70
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "flame_mech_flamer"
+kind = "ballistic"
+damage = 12
+splash_radius = 3.00
+range = 170.00
+reload_seconds = 0.08
+reload_delay_ticks_f32 = 5.0
+projectile_speed = 14.00
+flame_cone = true
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = false
+speed_spread = 1.0
+target_ground_spread_px = 25.0
+[weapons.flight]
+initial_speed = 21.0
+max_speed = 7.5
+acceleration = 0.9
+life_ticks = 70
+target_ground = true
+[weapons.visual]
+style = "FlakBurst"
+neon_glow = "#FF6B00"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "exp_tank_quad_cannon"
+kind = "ballistic"
+damage = 120
+splash_radius = 2.75
+range = 310.00
+reload_seconds = 2.66
+reload_delay_ticks_f32 = 160.0
+projectile_speed = 18.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+target_ground_spread_px = 20.0
+[weapons.flight]
+life_ticks = 190
+vertical_speed_px = 1.2
+gravity_px = 0.18
+target_ground = true
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#FF2A6D"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "exp_tank_aa_sam"
+kind = "homing"
+damage = 60
+range = 310.00
+reload_seconds = 2.67
+reload_delay_ticks_f32 = 160.0
+projectile_speed = 18.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 6.0
+max_speed = 18.0
+acceleration = 0.3
+delay_move_height_tiles = 1.25
+ballistic_apex_tiles = 1.25
+life_ticks = 190
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#EC4899"
+core_color = "#FFFFFF"
+muzzle_flash = "#EC4899"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+# Continuous beam (380 DPS = 38/0.10s, 0.75x vs shields, ignores Laser Defense, range 180)
+[[weapons]]
+code_name = "shielded_hovertank_beam"
+kind = "beam"
+# Continuous weapons specify full-strength damage per second.
+damage = 380
+range = 180.00
+reload_ticks = 8
+projectile_speed = 0.00
+shield_damage_mult_pct = 75
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = false
+continuous_ramping_beam = true
+[weapons.flight]
+life_ticks = 21
+[weapons.visual]
+style = "LaserBeam"
+neon_glow = "#A855F7"
+core_color = "#FFFFFF"
+muzzle_flash = "#A855F7"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 2.20
+
+[[weapons]]
+code_name = "exp_spider_plasma"
+kind = "ballistic"
+damage = 80
+range = 200.00
+reload_seconds = 0.667
+reload_delay_ticks_f32 = 40.0
+projectile_speed = 27.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 27.0
+max_speed = 27.0
+life_ticks = 70
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#FF2A6D"
+core_color = "#FFFFFF"
+muzzle_flash = "#FF2A6D"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "exp_spider_artillery"
+kind = "ballistic"
+damage = 190
+splash_radius = 0.00
+range = 290.00
+reload_seconds = 1.833
+reload_delay_ticks_f32 = 110.0
+projectile_speed = 48.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 48.0
+max_speed = 48.0
+acceleration = 2.1
+life_ticks = 80
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#F59E0B"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+# Reserved legacy compatibility weapon ID (retained for stable ids.toml mapping and custom mods;
+# Modular Spider mounts use the dedicated `modular_*` slot weapons below).
+[[weapons]]
+code_name = "modular_spider_cannon"
+kind = "ballistic"
+damage = 120
+range = 290.00
+reload_seconds = 1.20
+projectile_speed = 15.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "support_hovertank_plasma"
+kind = "ballistic"
+damage = 35
+range = 260.00
+reload_seconds = 0.42
+reload_delay_ticks_f32 = 25.0
+projectile_speed = 21.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 21.0
+max_speed = 21.0
+life_ticks = 70
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#38BDF8"
+core_color = "#FFFFFF"
+muzzle_flash = "#38BDF8"
+impact_ring = "#FF2E97"
+trail_width = 0.30
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "support_hovertank_main"
+kind = "ballistic"
+damage = 190
+splash_damage = 160
+splash_radius = 3.75
+range = 320.00
+reload_seconds = 1.833
+reload_delay_ticks_f32 = 110.0
+projectile_speed = 48.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 30.0
+max_speed = 48.0
+acceleration = 2.1
+life_ticks = 80
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#00F0FF"
+impact_ring = "#FF2E97"
+trail_width = 0.44
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "light_gunship_cannon"
+kind = "ballistic"
+damage = 10
+range = 120.00
+reload_seconds = 0.66
+reload_delay_ticks_f32 = 40.0
+projectile_speed = 18.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 18.0
+max_speed = 18.0
+life_ticks = 70
+[weapons.visual]
+style = "LaserBeam"
+neon_glow = "#A855F7"
+core_color = "#FFFFFF"
+muzzle_flash = "#A855F7"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "interceptor_cannon"
+kind = "ballistic"
+damage = 25
+range = 170.00
+reload_seconds = 0.66
+projectile_speed = 21.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 21.0
+max_speed = 21.0
+life_ticks = 100
+[weapons.visual]
+style = "LaserBeam"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#00F0FF"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "helicopter_cannon"
+kind = "ballistic"
+damage = 17
+range = 130.00
+reload_seconds = 1.00
+projectile_speed = 30.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 30.0
+max_speed = 30.0
+life_ticks = 70
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#22C55E"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "gunship_cannon"
+kind = "ballistic"
+damage = 35
+range = 140.00
+reload_seconds = 0.66
+reload_delay_ticks_f32 = 40.0
+projectile_speed = 12.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+origin = "hull_forward"
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 12.0
+max_speed = 12.0
+life_ticks = 80
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#A855F7"
+core_color = "#FFFFFF"
+muzzle_flash = "#A855F7"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "heavy_interceptor_cannon"
+kind = "ballistic"
+damage = 12
+range = 170.00
+reload_seconds = 0.333
+reload_delay_ticks_f32 = 20.0
+ramped_reload_seconds = 0.167
+projectile_speed = 21.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 21.0
+max_speed = 21.0
+life_ticks = 100
+[weapons.visual]
+style = "LaserBeam"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#00F0FF"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "amphibious_jet_lightning"
+kind = "instant_hit"
+damage = 45
+range = 170.00
+reload_seconds = 1.83
+projectile_speed = 0.00
+is_lightning = true
+building_damage_mult_pct = 50
+shield_defection_mult_pct = 10
+hits_submerged = true
+hits_submerged_only_when_submerged = true
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = false
+[weapons.flight]
+life_ticks = 10
+[weapons.visual]
+style = "IonArc"
+neon_glow = "#38BDF8"
+core_color = "#FFFFFF"
+muzzle_flash = "#38BDF8"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "missile_airship_cannon"
+kind = "homing"
+damage = 50
+splash_damage = 30
+splash_radius = 2.75
+range = 180.00
+reload_seconds = 1.83
+projectile_speed = 9.00
+energy_per_shot = 1.0
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.9
+max_speed = 9.0
+acceleration = 0.3
+wobble_amplitude_px = 0.4
+wobble_period_ticks = 48.0
+life_ticks = 240
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#EC4899"
+core_color = "#FFFFFF"
+muzzle_flash = "#EC4899"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "bomber_payload"
+kind = "ballistic"
+damage = 370
+splash_radius = 3.25
+range = 45.00
+reload_seconds = 0.50
+reload_delay_ticks_f32 = 30.0
+projectile_speed = 5.10
+deflection_cost = 3
+energy_per_shot = 1.0
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.9
+max_speed = 5.1
+acceleration = 0.3
+life_ticks = 250
+target_ground = true
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#FF2A6D"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "bomber_torpedo"
+kind = "homing"
+damage = 70
+range = 45.00
+reload_seconds = 0.50
+reload_delay_ticks_f32 = 30.0
+projectile_speed = 5.10
+deflectable = true
+deflection_cost = 3
+energy_per_shot = 1.0
+hits_submerged = true
+submerged_target_only = true
+can_target_domains = ["naval", "amphibious"]
+range_in_pixels = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.9
+max_speed = 5.1
+acceleration = 0.3
+life_ticks = 250
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "aa_beam_gunship_beam"
+kind = "beam"
+damage = 22
+range = 280.00
+reload_seconds = 0.083
+reload_delay_ticks_f32 = 5.0
+projectile_speed = 0.00
+energy_per_shot = 0.5
+shield_damage_mult_pct = 75
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = false
+instant_reuse_last = true
+instant_reuse_last_change_aim = true
+move_with_parent = true
+sweep_offset_from_target_radius = 0.4
+sweep_speed = 10.0
+[weapons.flight]
+life_ticks = 15
+[weapons.visual]
+style = "LaserBeam"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#00F0FF"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "fire_bee_laser"
+kind = "beam"
+damage = 22
+range = 210.00
+reload_seconds = 0.41
+reload_delay_ticks_f32 = 25.0
+projectile_speed = 0.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = false
+[weapons.flight]
+life_ticks = 8
+[weapons.visual]
+style = "LaserBeam"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#00F0FF"
+impact_ring = "#FF2E97"
+trail_width = 0.35
+emissive_intensity = 2.00
+
+[[weapons]]
+code_name = "fire_bee_missile"
+kind = "ballistic"
+damage = 45
+splash_radius = 2.00
+range = 210.00
+reload_seconds = 1.50
+reload_delay_ticks_f32 = 90.0
+projectile_speed = 7.80
+energy_per_shot = 1.3
+is_flame = true
+deflectable = true
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+target_ground_spread_px = 20.0
+[weapons.flight]
+life_ticks = 240
+wobble_amplitude_px = 0.9
+wobble_period_ticks = 24.0
+target_ground = true
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#FF6B00"
+core_color = "#FFFFFF"
+muzzle_flash = "#FF6B00"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "flying_fortress_cannon"
+kind = "ballistic"
+damage = 35
+range = 210.00
+reload_seconds = 0.42
+reload_delay_ticks_f32 = 25.0
+projectile_speed = 21.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+life_ticks = 70
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#A855F7"
+core_color = "#FFFFFF"
+muzzle_flash = "#A855F7"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "gunboat_cannon"
+kind = "ballistic"
+damage = 12
+range = 120.00
+reload_seconds = 1.00
+projectile_speed = 24.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 24.0
+max_speed = 24.0
+life_ticks = 30
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#0EA5E9"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "underwater_probe_torpedo"
+kind = "homing"
+damage = 10
+range = 100.00
+reload_seconds = 1.66
+reload_delay_ticks_f32 = 100.0
+projectile_speed = 4.80
+hits_submerged = true
+deflectable = false
+can_target_domains = ["naval", "amphibious"]
+range_in_pixels = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.6
+max_speed = 4.8
+acceleration = 0.09
+life_ticks = 250
+[weapons.visual]
+style = "KineticTracer"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "attack_submarine_torpedo"
+kind = "homing"
+damage = 42
+range = 250.00
+reload_seconds = 2.83
+reload_delay_ticks_f32 = 170.0
+projectile_speed = 3.90
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+hits_submerged = true
+hits_submerged_only_when_submerged = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 3.9
+max_speed = 3.9
+life_ticks = 250
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "missile_ship_cannon"
+kind = "homing"
+damage = 62
+range = 200.00
+reload_seconds = 2.83
+reload_delay_ticks_f32 = 170.0
+projectile_speed = 6.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+origin = "hull_forward"
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 6.0
+max_speed = 6.0
+delay_move_height_tiles = 2.0
+ballistic_apex_tiles = 3.0
+fixed_arc_rate_px = 2.0
+life_ticks = 190
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#0EA5E9"
+core_color = "#FFFFFF"
+muzzle_flash = "#0EA5E9"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "missile_ship_torpedo"
+kind = "homing"
+damage = 42
+range = 200.00
+reload_seconds = 2.833
+reload_delay_ticks_f32 = 170.0
+projectile_speed = 5.70
+hits_submerged = true
+submerged_target_only = true
+can_target_domains = ["naval", "amphibious"]
+range_in_pixels = true
+deflectable = false
+origin = "hull_forward"
+copy_aim_offset = false
+[weapons.flight]
+initial_speed = 5.7
+max_speed = 5.7
+life_ticks = 220
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#00F0FF"
+trail_width = 0.22
+emissive_intensity = 1.50
+
+[[weapons]]
+code_name = "battleship_cannon_fore"
+kind = "ballistic"
+damage = 65
+splash_radius = 0.00
+range = 240.00
+reload_seconds = 2.00
+reload_delay_ticks_f32 = 120.0
+projectile_speed = 12.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 12.0
+max_speed = 12.0
+life_ticks = 80
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "battleship_cannon_aft"
+kind = "ballistic"
+damage = 65
+splash_radius = 0.00
+range = 240.00
+reload_seconds = 1.53
+reload_delay_ticks_f32 = 92.0
+projectile_speed = 12.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 12.0
+max_speed = 12.0
+life_ticks = 80
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "heavy_aa_ship_sam"
+kind = "ballistic"
+damage = 70
+splash_radius = 3.00
+range = 320.00
+reload_seconds = 2.33
+reload_delay_ticks_f32 = 140.0
+projectile_speed = 60.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+tracks_live_target = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 60.0
+max_speed = 60.0
+life_ticks = 240
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#EC4899"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "heavy_sub_torpedo"
+kind = "homing"
+damage = 95
+range = 210.00
+reload_seconds = 1.66
+reload_delay_ticks_f32 = 100.0
+projectile_speed = 6.00
+hits_submerged = true
+deflectable = false
+deflection_cost = 0
+can_target_domains = ["naval", "amphibious"]
+range_in_pixels = true
+copy_aim_offset = true
+spawn_on_expiry_weapon = "heavy_sub_torpedo_stage2"
+[weapons.flight]
+initial_speed = 3.6
+max_speed = 6.0
+acceleration = 0.15
+life_ticks = 30
+turn_rate_deg_per_tick = 2.0
+turn_when_near_deg = -1.0
+wobble_amplitude_px = 0.4
+wobble_period_ticks = 48.0
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "heavy_sub_torpedo_stage2"
+kind = "homing"
+damage = 95
+range = 210.00
+reload_ticks = 100
+projectile_speed = 6.00
+hits_submerged = true
+deflectable = false
+deflection_cost = 0
+can_target_domains = ["naval", "amphibious"]
+range_in_pixels = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 3.6
+max_speed = 6.0
+acceleration = 0.15
+life_ticks = 300
+turn_rate_deg_per_tick = 6.0
+turn_when_near_deg = -1.0
+wobble_amplitude_px = 0.4
+wobble_period_ticks = 48.0
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "heavy_battleship_main"
+kind = "ballistic"
+damage = 110
+splash_radius = 2.25
+range = 290.00
+reload_seconds = 2.66
+reload_delay_ticks_f32 = 160.0
+projectile_speed = 12.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+[weapons.flight]
+initial_speed = 12.0
+max_speed = 12.0
+life_ticks = 150
+target_ground = true
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "heavy_battleship_secondary"
+kind = "homing"
+damage = 50
+range = 290.00
+reload_seconds = 2.66
+reload_delay_ticks_f32 = 160.0
+projectile_speed = 9.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.9
+max_speed = 9.0
+acceleration = 0.3
+delay_move_height_tiles = 0.0
+ballistic_apex_tiles = 0.2
+life_ticks = 240
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#38BDF8"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "heavy_battleship_torpedo"
+kind = "homing"
+damage = 65
+range = 290.00
+reload_seconds = 3.00
+projectile_speed = 3.60
+deflectable = false
+hits_submerged = true
+submerged_target_only = true
+can_target_domains = ["naval", "amphibious"]
+range_in_pixels = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.45
+max_speed = 3.6
+acceleration = 0.3
+life_ticks = 250
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#00F0FF"
+trail_width = 0.24
+emissive_intensity = 1.50
+
+[[weapons]]
+code_name = "heavy_missile_ship_cannon"
+battery = "broadside"
+barrel_px = 1
+mirrored_mounts = 2
+kind = "homing"
+damage = 70
+splash_damage = 180
+splash_radius = 2.75
+range = 390.00
+reload_seconds = 3.00
+projectile_speed = 18.00
+energy_per_shot = 1.0
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+salvo_count = 1
+auto_retarget_on_dead = true
+[weapons.flight]
+initial_speed = 0.9
+max_speed = 18.0
+acceleration = 0.3
+delay_move_height_tiles = 2.0
+ballistic_apex_tiles = 2.5
+life_ticks = 240
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#FF2A6D"
+core_color = "#FFFFFF"
+muzzle_flash = "#FF2A6D"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "nautilus_surfaced_salvo"
+kind = "homing"
+damage = 35
+splash_damage = 180
+splash_radius = 2.75
+range = 240.00
+reload_seconds = 5.00
+reload_delay_ticks_f32 = 300.0
+projectile_speed = 18.00
+energy_per_shot = 1.0
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+requires_shooter_surfaced = true
+deflectable = true
+# Only the split scout pods scatter. The surface missiles track their targets.
+split_target_ground_spread_px = 5.0
+tracks_live_target = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.9
+max_speed = 18.0
+acceleration = 0.3
+delay_move_height_tiles = 2.0
+ballistic_apex_tiles = 2.5
+life_ticks = 240
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "nautilus_torpedo_salvo"
+kind = "homing"
+damage = 50
+range = 240.00
+reload_seconds = 5.00
+reload_delay_ticks_f32 = 300.0
+projectile_speed = 3.60
+energy_per_shot = 1.0
+hits_submerged = true
+requires_shooter_in_water = true
+can_target_domains = ["naval", "amphibious"]
+range_in_pixels = true
+hits_submerged_only_when_submerged = true
+requires_shooter_submerged = true
+deflectable = false
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.45
+max_speed = 3.6
+acceleration = 0.3
+delay_move_height_tiles = 2.0
+ballistic_apex_tiles = -0.1
+life_ticks = 250
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#00F0FF"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "carrier_cannon"
+kind = "ballistic"
+damage = 110
+splash_radius = 2.25
+range = 250.00
+reload_seconds = 1.66
+reload_delay_ticks_f32 = 100.0
+projectile_speed = 12.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+[weapons.flight]
+life_ticks = 150
+target_ground = true
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "carrier_aa"
+kind = "ballistic"
+damage = 80
+splash_radius = 3.00
+range = 290.00
+reload_seconds = 1.66
+reload_delay_ticks_f32 = 100.0
+projectile_speed = 60.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+tracks_live_target = true
+auto_retarget_on_dead = true
+copy_aim_offset = true
+[weapons.flight]
+life_ticks = 340
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#A855F7"
+core_color = "#FFFFFF"
+muzzle_flash = "#A855F7"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "carrier_torpedo"
+kind = "homing"
+damage = 65
+range = 290.00
+reload_seconds = 3.00
+projectile_speed = 3.60
+deflectable = false
+hits_submerged = true
+submerged_target_only = true
+can_target_domains = ["naval", "amphibious"]
+range_in_pixels = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 0.45
+max_speed = 3.6
+acceleration = 0.3
+life_ticks = 550
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+# =============================================================================
+# Playable Spawned (`robot_crab`), Sandbox & Modular Spider 16-Module Weapons
+# =============================================================================
+
+[[weapons]]
+code_name = "robot_crab_cannon"
+kind = "ballistic"
+damage = 17
+range = 110.00
+reload_seconds = 0.833
+projectile_speed = 18.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+initial_speed = 18.0
+max_speed = 18.0
+life_ticks = 70
+[weapons.visual]
+style = "LaserBeam"
+neon_glow = "#06B6D4"
+core_color = "#FFFFFF"
+muzzle_flash = "#06B6D4"
+impact_ring = "#FF2E97"
+trail_width = 0.24
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "flying_mech_rifle"
+battery = "attached"
+aim_accel_tenths = 3
+kind = "ballistic"
+damage = 110
+range = 310.00
+reload_seconds = 0.333
+projectile_speed = 33.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+[weapons.flight]
+initial_speed = 33.0
+max_speed = 33.0
+life_ticks = 70
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#A855F7"
+core_color = "#FFFFFF"
+muzzle_flash = "#A855F7"
+impact_ring = "#FF2E97"
+trail_width = 0.32
+emissive_intensity = 1.80
+
+[[weapons]]
+code_name = "mega_tank_cannon"
+kind = "ballistic"
+damage = 50
+range = 140.00
+reload_seconds = 1.16
+reload_delay_ticks_f32 = 70.0
+projectile_speed = 9.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = false
+[weapons.flight]
+initial_speed = 9.0
+max_speed = 9.0
+life_ticks = 60
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#F97316"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.30
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "mega_tank_aa"
+kind = "homing"
+damage = 40
+range = 140.00
+reload_seconds = 1.167
+reload_delay_ticks_f32 = 70.0
+projectile_speed = 12.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+origin = "center"
+copy_aim_offset = false
+[weapons.flight]
+initial_speed = 12.0
+max_speed = 12.0
+delay_move_height_tiles = 0.5
+ballistic_apex_tiles = 0.75
+fixed_arc_rate_px = 2.0
+life_ticks = 190
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#EC4899"
+core_color = "#FFFFFF"
+muzzle_flash = "#EC4899"
+impact_ring = "#FF2E97"
+trail_width = 0.24
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "tank_destroyer_cannon"
+kind = "ballistic"
+damage = 35
+range = 150.00
+reload_seconds = 1.167
+reload_delay_ticks_f32 = 70.0
+projectile_speed = 9.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = false
+[weapons.flight]
+initial_speed = 9.0
+max_speed = 9.0
+life_ticks = 60
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#FF2A6D"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.60
+
+[[weapons]]
+code_name = "modular_small_gun"
+kind = "ballistic"
+damage = 70
+range = 290.00
+reload_seconds = 1.333
+projectile_speed = 27.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+mount_turn_rate_deg_per_sec = 300.0
+[weapons.flight]
+initial_speed = 27.0
+max_speed = 27.0
+acceleration = 0.0
+life_ticks = 70
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#00F0FF"
+impact_ring = "#FF2E97"
+trail_width = 0.26
+emissive_intensity = 1.70
+
+[[weapons]]
+code_name = "modular_small_gun_t2"
+kind = "ballistic"
+damage = 70
+salvo_count = 1
+range = 290.00
+reload_seconds = 0.50
+projectile_speed = 27.00
+can_target_domains = ["land", "hover", "amphibious", "air", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+mount_turn_rate_deg_per_sec = 300.0
+[weapons.flight]
+initial_speed = 27.0
+max_speed = 27.0
+acceleration = 0.0
+life_ticks = 70
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#00F0FF"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.85
+
+[[weapons]]
+code_name = "modular_gun_turret"
+kind = "ballistic"
+damage = 44
+range = 290.00
+reload_seconds = 0.333
+projectile_speed = 18.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+mount_turn_rate_deg_per_sec = 120.0
+[weapons.flight]
+initial_speed = 18.0
+max_speed = 18.0
+acceleration = 0.0
+life_ticks = 60
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.75
+
+[[weapons]]
+code_name = "modular_gun_turret_t2"
+kind = "ballistic"
+damage = 40
+range = 290.00
+reload_seconds = 0.217
+projectile_speed = 27.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+mount_turn_rate_deg_per_sec = 360.0
+[weapons.flight]
+initial_speed = 27.0
+max_speed = 27.0
+acceleration = 0.0
+life_ticks = 60
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#FF2A6D"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.30
+emissive_intensity = 1.90
+
+[[weapons]]
+code_name = "modular_artillery"
+kind = "ballistic"
+damage = 190
+range = 350.00
+reload_seconds = 1.833
+projectile_speed = 48.00
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+warmup_ticks = 20
+mount_turn_rate_deg_per_sec = 120.0
+[weapons.flight]
+initial_speed = 48.0
+max_speed = 48.0
+acceleration = 2.1
+life_ticks = 80
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#F59E0B"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.90
+
+[[weapons]]
+code_name = "modular_lightning"
+kind = "instant_hit"
+damage = 130
+range = 290.00
+reload_seconds = 2.00
+projectile_speed = 0.00
+is_lightning = true
+building_damage_mult_pct = 50
+shield_defection_mult_pct = 10
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+range_in_pixels = true
+deflectable = false
+copy_aim_offset = false
+warmup_ticks = 30
+mount_turn_rate_deg_per_sec = 120.0
+[weapons.flight]
+initial_speed = 0.0
+max_speed = 0.0
+acceleration = 0.0
+life_ticks = 25
+[weapons.visual]
+style = "IonArc"
+neon_glow = "#38BDF8"
+core_color = "#FFFFFF"
+muzzle_flash = "#38BDF8"
+impact_ring = "#FF2E97"
+trail_width = 0.36
+emissive_intensity = 2.10
+
+[[weapons]]
+code_name = "modular_aa_turret"
+kind = "homing"
+damage = 180
+range = 290.00
+reload_seconds = 1.417
+projectile_speed = 18.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+auto_retarget_on_dead = true
+mount_turn_rate_deg_per_sec = 120.0
+[weapons.flight]
+initial_speed = 0.9
+max_speed = 18.0
+acceleration = 0.3
+life_ticks = 240
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#EC4899"
+core_color = "#FFFFFF"
+muzzle_flash = "#EC4899"
+impact_ring = "#FF2E97"
+trail_width = 0.28
+emissive_intensity = 1.75
+
+[[weapons]]
+code_name = "modular_aa_turret_t2"
+emitters = [
+    { forward_px = 6, lateral_px = 7 },
+    { forward_px = 6, lateral_px = -7 },
+]
+kind = "homing"
+damage = 200
+salvo_count = 2
+range = 400.00
+reload_seconds = 1.167
+projectile_speed = 24.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+salvo_stagger_ticks = [0, 25]
+auto_retarget_on_dead = true
+mount_turn_rate_deg_per_sec = 360.0
+[weapons.flight]
+initial_speed = 1.8
+max_speed = 24.0
+acceleration = 0.3
+life_ticks = 240
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#FF2A6D"
+core_color = "#FFFFFF"
+muzzle_flash = "#FF2A6D"
+impact_ring = "#FF2E97"
+trail_width = 0.32
+emissive_intensity = 1.95
+
+[[weapons]]
+code_name = "modular_aa_flak"
+emitters = [
+    { forward_px = 14, lateral_px = 7 },
+    { forward_px = 14, lateral_px = -7 },
+]
+kind = "ballistic"
+damage = 100
+salvo_count = 2
+splash_radius = 3.50
+range = 200.00
+reload_seconds = 2.667
+projectile_speed = 60.00
+can_target_domains = ["air"]
+range_in_pixels = true
+deflectable = true
+copy_aim_offset = true
+salvo_stagger_ticks = [0, 55]
+tracks_live_target = true
+auto_retarget_on_dead = true
+mount_turn_rate_deg_per_sec = 360.0
+[weapons.flight]
+initial_speed = 60.0
+max_speed = 60.0
+acceleration = 0.0
+life_ticks = 240
+[weapons.visual]
+style = "ArtilleryShell"
+neon_glow = "#F43F5E"
+core_color = "#FFFFFF"
+muzzle_flash = "#FFB000"
+impact_ring = "#FF2E97"
+trail_width = 0.42
+emissive_intensity = 1.90
+
+# Classic bugs
+
+[[weapons]]
+code_name = "bug_bite_small"
+weapon_class = "melee"
+kind = "instant_hit"
+damage = 15
+range = 9.0
+range_in_pixels = true
+reload_ticks = 30
+projectile_speed = 0.0
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+deflectable = false
+[weapons.visual]
+style = "KineticTracer"
+neon_glow = "#39FF14"
+core_color = "#FFFFFF"
+muzzle_flash = "#00FFAA"
+impact_ring = "#39FF14"
+trail_width = 0.22
+emissive_intensity = 1.4
+
+[[weapons]]
+code_name = "bug_bite"
+weapon_class = "melee"
+kind = "instant_hit"
+damage = 23
+range = 9.0
+range_in_pixels = true
+reload_ticks = 30
+projectile_speed = 0.0
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+deflectable = false
+[weapons.visual]
+style = "KineticTracer"
+neon_glow = "#39FF14"
+core_color = "#FFFFFF"
+muzzle_flash = "#00FFAA"
+impact_ring = "#39FF14"
+trail_width = 0.22
+emissive_intensity = 1.4
+
+[[weapons]]
+code_name = "ladybug_bite"
+weapon_class = "melee"
+kind = "instant_hit"
+damage = 14
+range = 43.0
+range_in_pixels = true
+reload_ticks = 17
+projectile_speed = 0.0
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+deflectable = false
+[weapons.visual]
+style = "KineticTracer"
+neon_glow = "#39FF14"
+core_color = "#FFFFFF"
+muzzle_flash = "#00FFAA"
+impact_ring = "#39FF14"
+trail_width = 0.22
+emissive_intensity = 1.4
+
+[[weapons]]
+code_name = "bug_spit"
+kind = "ballistic"
+damage = 25
+range = 170.0
+range_in_pixels = true
+reload_ticks = 60
+projectile_speed = 21.0
+can_target_domains = ["land", "hover", "amphibious", "naval", "air"]
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+life_ticks = 80
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#39FF14"
+core_color = "#FFFFFF"
+muzzle_flash = "#00FFAA"
+impact_ring = "#39FF14"
+trail_width = 0.22
+emissive_intensity = 1.4
+
+[[weapons]]
+code_name = "bug_sting"
+area_damage_no_falloff = false
+area_radius_from_edge = false
+secondary_splash_radius = 5.0
+weapon_class = "melee"
+kind = "instant_hit"
+damage = 200
+range = 9.0
+range_in_pixels = true
+reload_ticks = 30
+projectile_speed = 0.0
+can_target_domains = ["land", "hover", "amphibious", "naval", "air"]
+deflectable = false
+splash_radius = 1.0
+[weapons.visual]
+style = "KineticTracer"
+neon_glow = "#39FF14"
+core_color = "#FFFFFF"
+muzzle_flash = "#00FFAA"
+impact_ring = "#39FF14"
+trail_width = 0.22
+emissive_intensity = 1.4
+
+[[weapons]]
+code_name = "bug_wasp_spit"
+kind = "ballistic"
+damage = 25
+range = 170.0
+range_in_pixels = true
+reload_ticks = 70
+projectile_speed = 21.0
+can_target_domains = ["land", "hover", "amphibious", "naval", "air"]
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+life_ticks = 80
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#39FF14"
+core_color = "#FFFFFF"
+muzzle_flash = "#00FFAA"
+impact_ring = "#39FF14"
+trail_width = 0.22
+emissive_intensity = 1.4
+
+[[weapons]]
+code_name = "bug_bite_large"
+weapon_class = "melee"
+kind = "instant_hit"
+damage = 85
+range = 9.0
+range_in_pixels = true
+reload_ticks = 30
+projectile_speed = 0.0
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+deflectable = false
+[weapons.visual]
+style = "KineticTracer"
+neon_glow = "#39FF14"
+core_color = "#FFFFFF"
+muzzle_flash = "#00FFAA"
+impact_ring = "#39FF14"
+trail_width = 0.22
+emissive_intensity = 1.4
+
+[[weapons]]
+code_name = "bug_spit_t2"
+kind = "ballistic"
+damage = 45
+range = 270.0
+range_in_pixels = true
+reload_ticks = 40
+projectile_speed = 15.0
+can_target_domains = ["land", "hover", "amphibious", "naval", "air"]
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+life_ticks = 80
+max_speed = 24.0
+acceleration = 0.3
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#39FF14"
+core_color = "#FFFFFF"
+muzzle_flash = "#00FFAA"
+impact_ring = "#39FF14"
+trail_width = 0.22
+emissive_intensity = 1.4
+
+[[weapons]]
+code_name = "bug_alpha_bite"
+weapon_class = "melee"
+kind = "instant_hit"
+damage = 170
+range = 15.0
+range_in_pixels = true
+reload_ticks = 30
+projectile_speed = 0.0
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+deflectable = false
+splash_damage = 100
+splash_radius = 4.0
+[weapons.visual]
+style = "KineticTracer"
+neon_glow = "#39FF14"
+core_color = "#FFFFFF"
+muzzle_flash = "#00FFAA"
+impact_ring = "#39FF14"
+trail_width = 0.22
+emissive_intensity = 1.4
+
+[[weapons]]
+code_name = "bug_turret_spit"
+kind = "ballistic"
+damage = 40
+range = 210.0
+range_in_pixels = true
+reload_ticks = 30
+projectile_speed = 21.0
+can_target_domains = ["land", "hover", "amphibious", "naval", "air"]
+deflectable = true
+copy_aim_offset = true
+[weapons.flight]
+life_ticks = 70
+[weapons.visual]
+style = "PlasmaBolt"
+neon_glow = "#39FF14"
+core_color = "#FFFFFF"
+muzzle_flash = "#00FFAA"
+impact_ring = "#39FF14"
+trail_width = 0.22
+emissive_intensity = 1.4

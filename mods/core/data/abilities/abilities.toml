@@ -1,0 +1,281 @@
+# Rusty Warfare Core — Activated Abilities
+# Core unit abilities + optional mod-reusable abilities
+# (`overcharge_shield`, `emp_pulse`, `nano_emergency_repair`) preserved for custom mods,
+# Luau hooks in `scripts/core_abilities.luau`, and replay ID stability in `ids.toml`.
+
+# Optional mod-reusable core ability (not attached to stock units; ID reserved in `ids.toml`).
+[[abilities]]
+code_name = "overcharge_shield"
+effect = "shield_boost"
+effect_amount = 300
+cooldown_seconds = 25.0
+energy_cost = 150
+range = 0.0
+range_in_pixels = true
+
+# Optional mod-reusable core ability (not attached to stock units; ID reserved in `ids.toml`).
+[[abilities]]
+code_name = "emp_pulse"
+effect = "emp"
+effect_amount = 120
+effect_radius = 4.5
+shield_damage_mult_pct = 150
+cooldown_seconds = 30.0
+energy_cost = 250
+range = 160.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "afterburner_boost"
+effect = "afterburner"
+boost_speed_mult = 2.3
+boost_turn_rate_deg_per_tick = 1.5
+boost_energy_drain_per_tick = 0.02
+cooldown_seconds = 25.0
+energy_cost = 0
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "cancel_afterburner"
+effect = "cancel_afterburner"
+cooldown_seconds = 0.5
+energy_cost = 0
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "launch_nuke"
+effect = "launch_nuke"
+cooldown_seconds = 10.0
+energy_cost = 0
+range = 9999.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "deploy_fortify"
+effect = "deploy_toggle"
+cooldown_seconds = 4.5
+energy_cost = 0
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "submerge_toggle"
+effect = "submerge_toggle"
+cooldown_seconds = 3.0
+energy_cost = 0
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "revert_extractor_t3"
+effect = "revert"
+cooldown_seconds = 50.0
+energy_cost = 0
+range = 0.0
+range_in_pixels = true
+
+# Optional mod-reusable core ability (not attached to stock units; ID reserved in `ids.toml`).
+[[abilities]]
+code_name = "nano_emergency_repair"
+effect = "area_heal"
+cooldown_seconds = 20.0
+energy_cost = 200
+range = 85.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "launch_scout_bot"
+effect = "spawn_pods"
+spawn_unit = "core:robot_crab"
+spawn_count = 2
+cast_ticks = 105
+cooldown_seconds = 30.0
+energy_cost = 250
+range = 500.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "gunship_install_blink"
+effect = "install_blink"
+blink_install_ticks = 3000
+cooldown_seconds = 50.0
+energy_cost = 10000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "gunship_blink"
+effect = "blink"
+blink_cast_ticks = 210
+blink_range_tiles = 35.0
+cooldown_seconds = 25.0
+energy_cost = 0
+range = 700.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_install_small_gun"
+effect = "modular_install_small_gun"
+cooldown_seconds = 3.0
+energy_cost = 700
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_upgrade_small_gun_t2"
+effect = "modular_upgrade_small_gun_t2"
+cooldown_seconds = 16.0
+energy_cost = 3000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_install_turret"
+effect = "modular_install_turret"
+cooldown_seconds = 5.0
+energy_cost = 2000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_upgrade_turret_t2"
+effect = "modular_upgrade_turret_t2"
+cooldown_seconds = 16.0
+energy_cost = 16000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_install_artillery"
+effect = "modular_install_artillery"
+cooldown_seconds = 5.0
+energy_cost = 5000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_install_lightning"
+effect = "modular_install_lightning"
+cooldown_seconds = 5.0
+energy_cost = 6000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_install_aa_turret"
+effect = "modular_install_aa_turret"
+cooldown_seconds = 5.0
+energy_cost = 2000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_upgrade_aa_turret_t2"
+effect = "modular_upgrade_aa_turret_t2"
+cooldown_seconds = 16.0
+energy_cost = 16000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_upgrade_aa_flak"
+effect = "modular_upgrade_aa_flak"
+cooldown_seconds = 16.0
+energy_cost = 10000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_install_fabricator"
+effect = "modular_install_fabricator"
+cooldown_seconds = 5.0
+energy_cost = 3000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_upgrade_fabricator_t2"
+effect = "modular_upgrade_fabricator_t2"
+cooldown_seconds = 8.0
+energy_cost = 5000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_install_shield_gen"
+effect = "modular_install_shield_gen"
+cooldown_seconds = 5.0
+energy_cost = 6000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_install_laser_defense"
+effect = "modular_install_laser_defense"
+cooldown_seconds = 5.0
+energy_cost = 3000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_install_anti_nuke"
+effect = "modular_install_anti_nuke"
+cooldown_seconds = 5.0
+energy_cost = 7000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_install_speed"
+effect = "modular_install_speed"
+cooldown_seconds = 5.0
+energy_cost = 6000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_install_blink"
+effect = "modular_install_blink"
+cooldown_seconds = 5.0
+energy_cost = 15000
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_reclaim_slot"
+effect = "modular_reclaim_slot"
+cooldown_seconds = 3.0
+energy_cost = 0
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "modular_blink"
+effect = "blink"
+blink_cast_ticks = 210
+blink_range_tiles = 35.0
+cooldown_seconds = 30.0
+energy_cost = 0
+range = 700.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "flying_mech_transform"
+effect = "transform"
+build_speed_rate = 0.009
+cast_ticks = 112
+cooldown_seconds = 0.5
+energy_cost = 0
+range = 0.0
+range_in_pixels = true
+
+[[abilities]]
+code_name = "bug_bee_explode"
+effect = "bug_bee_explode"
+cast_ticks = 60
+cooldown_seconds = 0.0
+energy_cost = 0
+range = 0.0
+range_in_pixels = true

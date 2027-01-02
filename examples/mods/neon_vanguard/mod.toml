@@ -1,0 +1,9 @@
+id = "neon_vanguard"
+name = "Neon Vanguard — Example Community Mod"
+version = "0.1.0"
+description = "Complete reference community mod showcasing declarative TOML unit/weapon traits, multi-turrets, custom PNG sprites, custom SFX, sandboxed Luau lifecycle hooks, and a bundled TMX map."
+author = "Rusty Warfare SDK"
+entry_luau = "scripts/init.luau"
+
+[dependencies]
+core = "^1.0.0"

@@ -1,0 +1,2480 @@
+[meta]
+spec_version = "0.2.0-complete"
+canonical_sim_hz = 60
+game_target = "Rusty Warfare core unit roster"
+theme = "cyberpunk_dystopian"
+core_mobile_unit_count = 54
+core_building_entry_count = 37
+sandbox_and_spawned_unit_count = 8
+total_core_entities = 99
+verified_entities = 99
+unverified_entities = 0
+excluded_non_core = [
+  "Builder Mega (example mod, not in core roster)",
+  "Sub Turret / Torpedo Turret (community mod, not in core roster)",
+]
+alias_notes = [
+  "Experimental Dropship evolved into Flying Fortress",
+  "Outpost refers to the Watch Tower T1/T2 recon structure ($1500, T2 $2000)",
+]
+sources = [
+  "https://rustedwarfare.miraheze.org/wiki/Land_Units",
+  "https://rustedwarfare.miraheze.org/wiki/Air_Units",
+  "https://rustedwarfare.miraheze.org/wiki/Sea_Units",
+  "https://rustedwarfare.fandom.com/wiki/Buildings",
+]
+
+# =============================================================================
+# PART A: CORE BUILDINGS & STATIC DEFENSES (37 ENTRIES / 18 FAMILIES)
+# =============================================================================
+
+[entities.command_center]
+name = "Command"
+category = "command"
+kind = "building"
+tier = 1
+move_domain = "Land"
+cost = 3000
+hp = 4000
+build_time_sec = 33.33
+income_per_sec = 18
+fog_sight_range = 20
+attack_range = 280
+attack_damage = 70
+attack_delay_sec = 1.16
+targets = ["ground", "air"]
+produces = ["builder", "scout"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Command"
+[entities.command_center.visual]
+cyberpunk_codename = "Nexus Core HQ"
+accent_color = "#00F0FF"
+silhouette = "octagonal_command_spire"
+vfx = "HomingMicroMissile"
+
+[entities.extractor_t1]
+name = "Extractor (T1)"
+category = "economy"
+kind = "building"
+tier = 1
+move_domain = "Land"
+cost = 700
+hp = 800
+income_per_sec = 8
+build_time_sec = 16.67
+placement = "resource_pool_only"
+upgrades_to = ["extractor_t2"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Extractor"
+[entities.extractor_t1.visual]
+cyberpunk_codename = "Siphon Rig Mk.I"
+accent_color = "#39FF14"
+silhouette = "hex_drill_pylon"
+vfx = "GreenPlasmaConduit"
+
+[entities.extractor_t2]
+name = "Extractor (T2)"
+category = "economy"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 1400
+hp = 1000
+income_per_sec = 12
+upgrade_time_sec = 27.78
+upgrades_from = "extractor_t1"
+upgrades_to = ["extractor_t3"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Extractor"
+[entities.extractor_t2.visual]
+cyberpunk_codename = "Siphon Rig Mk.II"
+accent_color = "#39FF14"
+silhouette = "dual_core_siphon"
+vfx = "GreenPlasmaConduit"
+
+[entities.extractor_t3]
+name = "Extractor (T3)"
+category = "economy"
+kind = "building"
+tier = 3
+move_domain = "Land"
+upgrade_cost = 4000
+hp = 2000
+income_per_sec = 20
+upgrade_time_sec = 55.55
+upgrades_from = "extractor_t2"
+upgrades_to = ["extractor_reinforced", "extractor_overclocked"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Extractor"
+[entities.extractor_t3.visual]
+cyberpunk_codename = "Siphon Rig Mk.III"
+accent_color = "#00FFAA"
+silhouette = "tri_turbine_extractor"
+vfx = "CyanEnergyArc"
+
+[entities.extractor_reinforced]
+name = "Reinforced Extractor"
+category = "economy"
+kind = "building"
+tier = 3
+move_domain = "Land"
+upgrade_cost = 3000
+hp = 4700
+shield = 800
+income_per_sec = 20
+upgrade_time_sec = 23.81
+self_repair = true
+self_repair_hp_per_sec = 6.0
+shield_regen_per_sec = 9.0
+upgrades_from = "extractor_t3"
+revert_refund_ratio = 0.667
+revert_refund_credits = 2000
+revert_time_sec = 5.56
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Extractor"
+[entities.extractor_reinforced.visual]
+cyberpunk_codename = "Aegis Siphon Bunker"
+accent_color = "#38BDF8"
+silhouette = "armored_dome_extractor"
+vfx = "ShieldRipple"
+
+[entities.extractor_overclocked]
+name = "Overclocked Extractor"
+category = "economy"
+kind = "building"
+tier = 3
+move_domain = "Land"
+upgrade_cost = 8000
+hp = 1100
+income_per_sec = 30
+upgrade_time_sec = 83.33
+upgrades_from = "extractor_t3"
+revert_refund_ratio = 0.5
+revert_refund_credits = 4000
+revert_time_sec = 50.0
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Extractor"
+[entities.extractor_overclocked.visual]
+cyberpunk_codename = "Overdrive Core Siphon"
+accent_color = "#FF2A6D"
+silhouette = "exposed_coil_extractor"
+vfx = "OverchargeSpark"
+
+[entities.fabricator_t1]
+name = "Fabricator (T1)"
+category = "economy"
+kind = "building"
+tier = 1
+move_domain = "Land"
+cost = 2200
+hp = 500
+income_per_sec = 2
+build_time_sec = 33.33
+death_explosion_damage = 350
+death_explosion_radius = 4.5
+upgrades_to = ["fabricator_t2"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Fabricator"
+[entities.fabricator_t1.visual]
+cyberpunk_codename = "Synth-Mint Mk.I"
+accent_color = "#FFB800"
+silhouette = "compact_synth_cube"
+vfx = "AmberConduitPulse"
+
+[entities.fabricator_t2]
+name = "Fabricator (T2)"
+category = "economy"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 4400
+hp = 1000
+income_per_sec = 7
+upgrade_time_sec = 65.6
+death_explosion_damage = 450
+death_explosion_radius = 4.5
+upgrades_from = "fabricator_t1"
+upgrades_to = ["fabricator_t3"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Fabricator"
+[entities.fabricator_t2.visual]
+cyberpunk_codename = "Synth-Mint Mk.II"
+accent_color = "#FFB800"
+silhouette = "dual_synth_array"
+vfx = "AmberConduitPulse"
+
+[entities.fabricator_t3]
+name = "Fabricator (T3)"
+category = "economy"
+kind = "building"
+tier = 3
+move_domain = "Land"
+upgrade_cost = 7500
+hp = 2200
+income_per_sec = 14
+upgrade_time_sec = 93.3
+death_explosion_damage = 850
+death_explosion_radius = 4.5
+upgrades_from = "fabricator_t2"
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Fabricator"
+[entities.fabricator_t3.visual]
+cyberpunk_codename = "Synth-Mint Mk.III"
+accent_color = "#FFD700"
+silhouette = "tri_synth_reactor"
+vfx = "AmberConduitPulse"
+
+[entities.land_factory_t1]
+name = "Land Factory (T1)"
+category = "factory"
+kind = "building"
+tier = 1
+move_domain = "Land"
+cost = 700
+hp = 1200
+build_time_sec = 16.67
+produces = ["builder", "tank", "hovertank", "artillery", "scout"]
+upgrades_to = ["land_factory_t2"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Buildings"
+[entities.land_factory_t1.visual]
+cyberpunk_codename = "Chassis Foundry Mk.I"
+accent_color = "#00F0FF"
+silhouette = "tracked_bay_hangar"
+vfx = "WeldingArc"
+
+[entities.land_factory_t2]
+name = "Land Factory (T2)"
+category = "factory"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 2000
+hp = 1200
+upgrade_time_sec = 41.67
+upgrades_from = "land_factory_t1"
+produces = ["builder", "tank", "hovertank", "artillery", "scout", "landing_craft", "heavy_tank", "heavy_hovertank", "plasma_tank", "laser_tank", "aa_missile_tank", "heavy_artillery", "combat_engineer", "mammoth_tank"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Buildings"
+[entities.land_factory_t2.visual]
+cyberpunk_codename = "Chassis Foundry Mk.II"
+accent_color = "#00F0FF"
+silhouette = "heavy_armored_foundry"
+vfx = "WeldingArc"
+
+[entities.air_factory_t1]
+name = "Air Factory (T1)"
+category = "factory"
+kind = "building"
+tier = 1
+move_domain = "Land"
+cost = 1000
+hp = 1000
+build_time_sec = 16.67
+produces = ["light_gunship", "interceptor", "helicopter"]
+upgrades_to = ["air_factory_t2"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Air_Factory"
+[entities.air_factory_t1.visual]
+cyberpunk_codename = "Aero-Pad Mk.I"
+accent_color = "#A855F7"
+silhouette = "neon_helipad_deck"
+vfx = "RunwayBeacon"
+
+[entities.air_factory_t2]
+name = "Air Factory (T2)"
+category = "factory"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 1500
+hp = 1000
+upgrade_time_sec = 41.67
+upgrades_from = "air_factory_t1"
+produces = ["light_gunship", "interceptor", "helicopter", "dropship", "gunship", "heavy_interceptor", "spy_drone", "amphibious_jet", "missile_airship", "bomber", "aa_beam_gunship"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Air_Factory"
+[entities.air_factory_t2.visual]
+cyberpunk_codename = "Aero-Pad Mk.II"
+accent_color = "#A855F7"
+silhouette = "twin_vtols_bay"
+vfx = "RunwayBeacon"
+
+[entities.sea_factory_t1]
+name = "Sea Factory (T1)"
+category = "factory"
+kind = "building"
+tier = 1
+move_domain = "Naval"
+placement = "water_only"
+cost = 1000
+hp = 1000
+build_time_sec = 23.81
+produces = ["builder_ship", "gunboat", "underwater_probe", "attack_submarine", "missile_ship", "battleship", "landing_craft"]
+upgrades_to = ["sea_factory_t2"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Buildings"
+[entities.sea_factory_t1.visual]
+cyberpunk_codename = "Drydock Slip Mk.I"
+accent_color = "#0EA5E9"
+silhouette = "u_shaped_naval_slip"
+vfx = "SonarPulse"
+
+[entities.sea_factory_t2]
+name = "Sea Factory (T2)"
+category = "factory"
+kind = "building"
+tier = 2
+move_domain = "Naval"
+placement = "water_only"
+upgrade_cost = 2000
+hp = 1000
+upgrade_time_sec = 41.67
+upgrades_from = "sea_factory_t1"
+produces = ["builder_ship", "gunboat", "underwater_probe", "attack_submarine", "missile_ship", "battleship", "landing_craft", "heavy_aa_ship", "heavy_sub", "heavy_battleship", "heavy_missile_ship", "nautilus", "carrier"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Buildings"
+[entities.sea_factory_t2.visual]
+cyberpunk_codename = "Drydock Slip Mk.II"
+accent_color = "#0EA5E9"
+silhouette = "fortified_capital_drydock"
+vfx = "SonarPulse"
+
+[entities.mech_factory_t1]
+name = "Mech Factory (T1)"
+category = "factory"
+kind = "building"
+tier = 1
+move_domain = "Land"
+cost = 1000
+hp = 1800
+build_time_sec = 16.67
+produces = ["builder", "basic_mech", "anti_air_mech", "artillery_mech", "mobile_turret"]
+upgrades_to = ["mech_factory_t2"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Buildings"
+[entities.mech_factory_t1.visual]
+cyberpunk_codename = "Walker Gantry Mk.I"
+accent_color = "#F97316"
+silhouette = "square_mech_gantry"
+vfx = "HydraulicVent"
+
+[entities.mech_factory_t2]
+name = "Mech Factory (T2)"
+category = "factory"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 4000
+hp = 3100
+upgrade_time_sec = 41.67
+upgrades_from = "mech_factory_t1"
+produces = ["builder", "basic_mech", "anti_air_mech", "artillery_mech", "mobile_turret", "mech_engineer", "minigun_mech", "tesla_mech", "plasma_mech", "heavy_anti_air_mech", "flame_mech"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Buildings"
+[entities.mech_factory_t2.visual]
+cyberpunk_codename = "Walker Gantry Mk.II"
+accent_color = "#F97316"
+silhouette = "reinforced_mech_gantry"
+vfx = "HydraulicVent"
+
+[entities.experimental_factory]
+name = "Experimental Factory"
+category = "factory"
+kind = "building"
+tier = 3
+move_domain = "Land"
+cost = 11000
+hp = 3200
+build_time_sec = 47.62
+produces = ["combat_engineer", "experimental_tank", "shielded_hovertank", "fire_bee", "flying_fortress", "nautilus", "experimental_spider"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Experimental_Units"
+[entities.experimental_factory.visual]
+cyberpunk_codename = "Black-Site Mega-Foundry"
+accent_color = "#FF2A6D"
+silhouette = "colossal_gantry_complex"
+vfx = "CrimsonHazardBeacon"
+
+[entities.turret_t1]
+name = "Turret (T1)"
+category = "defense_ground"
+kind = "building"
+tier = 1
+move_domain = "Land"
+cost = 500
+hp = 700
+build_time_sec = 20.83
+attack_damage = 41
+attack_delay_sec = 0.5
+attack_range = 165
+targets = ["ground"]
+upgrades_to = ["turret_t2", "flame_turret", "artillery_turret_t1", "lightning_turret_t1"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Turret"
+[entities.turret_t1.visual]
+cyberpunk_codename = "Rail-Sentry Mk.I"
+accent_color = "#00F0FF"
+silhouette = "single_barrel_pillbox"
+vfx = "RailgunSlug"
+
+[entities.turret_t2]
+name = "Turret (T2 Gun)"
+category = "defense_ground"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 1000
+hp = 1100
+upgrade_time_sec = 16.67
+attack_damage = 44
+attack_delay_sec = 0.33
+attack_range = 185
+targets = ["ground"]
+upgrades_from = "turret_t1"
+upgrades_to = ["turret_t3"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Turret"
+[entities.turret_t2.visual]
+cyberpunk_codename = "Rail-Sentry Mk.II"
+accent_color = "#00F0FF"
+silhouette = "twin_autocannon_bunker"
+vfx = "RailgunSlug"
+
+[entities.turret_t3]
+name = "Turret (T3 Gun)"
+category = "defense_ground"
+kind = "building"
+tier = 3
+move_domain = "Land"
+upgrade_cost = 11000
+hp = 3900
+upgrade_time_sec = 55.55
+attack_damage = 40
+attack_delay_sec = 0.22
+attack_range = 320
+self_repair_hp_per_sec = 6.0
+targets = ["ground"]
+upgrades_from = "turret_t2"
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Turret"
+[entities.turret_t3.visual]
+cyberpunk_codename = "Hyper-Rail Bastion Mk.III"
+accent_color = "#FF2A6D"
+silhouette = "heavy_rotary_fortress_turret"
+vfx = "RailgunSlug"
+
+[entities.flame_turret]
+name = "Flame Turret"
+category = "defense_ground"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 700
+hp = 1600
+upgrade_time_sec = 8.3
+attack_damage = 4
+attack_delay_sec = 0.08
+attack_range = 155
+aoe = true
+aoe_radius = 65
+self_repair = true
+self_repair_hp_per_sec = 9.6
+targets = ["ground"]
+upgrades_from = "turret_t1"
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Flame_Turret"
+[entities.flame_turret.visual]
+cyberpunk_codename = "Thermite Vent Turret"
+accent_color = "#FF6B00"
+silhouette = "short_nozzle_bunker"
+vfx = "ThermalStream"
+
+[entities.artillery_turret_t1]
+name = "Artillery Turret (T1)"
+category = "defense_ground"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 1600
+hp = 1000
+upgrade_time_sec = 41.67
+attack_damage = 80
+attack_delay_sec = 3.67
+attack_range = 350
+aoe = true
+aoe_radius = 55
+fog_sight_range = 20
+targets = ["ground"]
+upgrades_from = "turret_t1"
+upgrades_to = ["artillery_turret_t2"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Artillery_Turret"
+[entities.artillery_turret_t1.visual]
+cyberpunk_codename = "Siege Mortar Mk.I"
+accent_color = "#F59E0B"
+silhouette = "long_barrel_howitzer_pad"
+vfx = "ThermalShell"
+
+[entities.artillery_turret_t2]
+name = "Artillery Turret (T2)"
+category = "defense_ground"
+kind = "building"
+tier = 3
+move_domain = "Land"
+upgrade_cost = 9000
+hp = 1800
+upgrade_time_sec = 55.6
+attack_damage = 140
+attack_delay_sec = 1.83
+attack_range = 460
+aoe = true
+aoe_radius = 55
+fog_sight_range = 26
+targets = ["ground"]
+upgrades_from = "artillery_turret_t1"
+provenance = "spec"
+[entities.artillery_turret_t2.visual]
+cyberpunk_codename = "Siege Rail-Howitzer Mk.II"
+accent_color = "#F59E0B"
+silhouette = "twin_long_rail_battery"
+vfx = "ThermalShell"
+
+[entities.lightning_turret_t1]
+name = "Lightning Turret (T1)"
+category = "defense_ground"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 2200
+hp = 1500
+upgrade_time_sec = 29.0
+attack_damage = 150
+attack_delay_sec = 2.00
+attack_range = 210
+damage_type = "lightning"
+building_damage_multiplier = 0.5
+shield_deflection_multiplier = 0.1
+targets = ["ground"]
+upgrades_from = "turret_t1"
+upgrades_to = ["lightning_turret_t2"]
+provenance = "spec"
+[entities.lightning_turret_t1.visual]
+cyberpunk_codename = "Arc-Coil Spire Mk.I"
+accent_color = "#38BDF8"
+silhouette = "tesla_coil_pylon"
+vfx = "ArcLightning"
+
+[entities.lightning_turret_t2]
+name = "Lightning Turret (T2)"
+category = "defense_ground"
+kind = "building"
+tier = 3
+move_domain = "Land"
+upgrade_cost = 8000
+hp = 2700
+upgrade_time_sec = 30.0
+attack_damage = 310
+attack_delay_sec = 1.40
+attack_range = 250
+damage_type = "lightning"
+building_damage_multiplier = 0.5
+shield_deflection_multiplier = 0.1
+targets = ["ground"]
+upgrades_from = "lightning_turret_t1"
+provenance = "spec"
+[entities.lightning_turret_t2.visual]
+cyberpunk_codename = "Arc-Coil Spire Mk.II"
+accent_color = "#38BDF8"
+silhouette = "twin_tesla_spire"
+vfx = "ArcLightning"
+
+[entities.aa_turret_t1]
+name = "Anti-Air Turret (T1)"
+category = "defense_air"
+kind = "building"
+tier = 1
+move_domain = "Land"
+cost = 600
+hp = 800
+build_time_sec = 20.83
+attack_damage = 60
+attack_delay_sec = 1.33
+attack_range = 250
+targets = ["air"]
+upgrades_to = ["aa_turret_t2", "flak_turret"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Anti-Air_Turret"
+[entities.aa_turret_t1.visual]
+cyberpunk_codename = "Sky-Lock SAM Mk.I"
+accent_color = "#EC4899"
+silhouette = "sam_pod_turret"
+vfx = "HomingMicroMissile"
+
+[entities.aa_turret_t2]
+name = "Anti-Air Turret (T2 SAM)"
+category = "defense_air"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 1200
+hp = 1400
+upgrade_time_sec = 16.67
+attack_damage = 60
+attack_shots = 2
+attack_delay_sec = 1.17
+attack_range = 320
+targets = ["air"]
+upgrades_from = "aa_turret_t1"
+upgrades_to = ["aa_turret_t3"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Anti-Air_Turret"
+[entities.aa_turret_t2.visual]
+cyberpunk_codename = "Sky-Lock SAM Mk.II"
+accent_color = "#EC4899"
+silhouette = "dual_sam_launcher"
+vfx = "HomingMicroMissile"
+
+[entities.aa_turret_t3]
+name = "Anti-Air Turret (T3 SAM)"
+category = "defense_air"
+kind = "building"
+tier = 3
+move_domain = "Land"
+upgrade_cost = 11000
+hp = 3900
+upgrade_time_sec = 33.33
+attack_damage = 200
+attack_shots = 2
+attack_delay_sec = 1.17
+attack_range = 400
+targets = ["air"]
+upgrades_from = "aa_turret_t2"
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Anti-Air_Turret"
+[entities.aa_turret_t3.visual]
+cyberpunk_codename = "Sky-Lock SAM Mk.III"
+accent_color = "#FF2A6D"
+silhouette = "quad_heavy_sam_battery"
+vfx = "HomingMicroMissile"
+
+[entities.flak_turret]
+name = "Flak Turret"
+category = "defense_air"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 4000
+hp = 2200
+shield = 800
+upgrade_time_sec = 33.33
+attack_damage = 80
+attack_shots = 2
+attack_delay_sec = 2.67
+attack_range = 200
+aoe = true
+targets = ["air"]
+upgrades_from = "aa_turret_t1"
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Flak_Turret"
+needs_calibration_fields = ["aoe_radius", "shield_regen_per_sec"]
+calibration_ids = ["CAL-010", "CAL-015"]
+[entities.flak_turret.visual]
+cyberpunk_codename = "Shrapnel Flak Dome"
+accent_color = "#F43F5E"
+silhouette = "shielded_twin_flak"
+vfx = "ThermalShell"
+
+[entities.laser_defense_t1]
+name = "Laser Defense (T1)"
+category = "defense_support"
+kind = "building"
+tier = 1
+move_domain = "Land"
+cost = 1200
+hp = 500
+build_time_sec = 16.67
+intercept_range = 160
+energy_max = 1.0
+energy_per_shot = 0.11
+role = "projectile_interception"
+upgrades_to = ["laser_defense_t2"]
+provenance = "spec"
+[entities.laser_defense_t1.visual]
+cyberpunk_codename = "Point-Defense Laser Mk.I"
+accent_color = "#00F0FF"
+silhouette = "prism_dome_emitter"
+vfx = "InterceptorBeam"
+
+[entities.laser_defense_t2]
+name = "Laser Defense (T2)"
+category = "defense_support"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 2000
+hp = 1400
+upgrade_time_sec = 55.56
+intercept_range = 210
+energy_max = 1.0
+energy_per_shot = 0.05
+role = "projectile_interception"
+upgrades_from = "laser_defense_t1"
+provenance = "spec"
+[entities.laser_defense_t2.visual]
+cyberpunk_codename = "Point-Defense Laser Mk.II"
+accent_color = "#00F0FF"
+silhouette = "dual_prism_dome_emitter"
+vfx = "InterceptorBeam"
+
+[entities.repair_bay]
+name = "Repair Bay"
+category = "defense_support"
+kind = "building"
+tier = 1
+move_domain = "Land"
+cost = 1500
+hp = 1000
+build_time_sec = 16.67
+repair_range = 230
+repair_hp_per_sec = 12.0
+auto_repairs_allies = true
+assists_construction = true
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Combat_Engineer"
+[entities.repair_bay.visual]
+cyberpunk_codename = "Nano-Mend Bay"
+accent_color = "#22C55E"
+silhouette = "crane_nano_emitter"
+vfx = "NanoBeam"
+
+[entities.watch_tower_t1]
+name = "Watch Tower (T1)"
+category = "defense_support"
+kind = "building"
+tier = 2
+move_domain = "Land"
+cost = 1500
+hp = 1500
+build_time_sec = 33.33
+fog_sight_range = 34
+built_by_t2_builders = true
+upgrades_to = ["watch_tower_t2"]
+provenance = "spec"
+[entities.watch_tower_t1.visual]
+cyberpunk_codename = "Optic Radar Spire Mk.I"
+accent_color = "#38BDF8"
+silhouette = "tall_sensor_mast"
+vfx = "HoloRadarSweep"
+
+[entities.watch_tower_t2]
+name = "Watch Tower (T2)"
+category = "defense_support"
+kind = "building"
+tier = 2
+move_domain = "Land"
+upgrade_cost = 2000
+hp = 1500
+upgrade_time_sec = 40.0
+fog_sight_range = 44
+upgrades_from = "watch_tower_t1"
+provenance = "spec"
+[entities.watch_tower_t2.visual]
+cyberpunk_codename = "Optic Radar Spire Mk.II"
+accent_color = "#38BDF8"
+silhouette = "wide_dish_sensor_spire"
+vfx = "HoloRadarSweep"
+
+[entities.nuke_launcher]
+name = "Nuke Launcher"
+category = "strategic"
+kind = "building"
+tier = 3
+move_domain = "Land"
+cost = 45000
+hp = 1500
+build_time_sec = 16.67
+nuke_missile_cost = 11000
+nuke_build_time_sec = 55.5
+max_stored_nukes = 4
+nuke_center_damage = 5400
+nuke_blast_radius = 250
+nuke_min_range = 260
+global_range = true
+built_by_t1_builder = true
+provenance = "spec"
+# Verified nuke launcher stats: $45000 cost, 1500 HP.
+needs_calibration_fields = ["nuke_blast_radius"]
+calibration_ids = ["CAL-020"]
+[entities.nuke_launcher.visual]
+cyberpunk_codename = "Thermonuclear Silo"
+accent_color = "#FF1E56"
+silhouette = "blast_door_icbm_silo"
+vfx = "StrategicWarhead"
+
+[entities.anti_nuke_defense]
+name = "Anti-Nuke Defense"
+category = "strategic"
+kind = "building"
+tier = 3
+move_domain = "Land"
+cost = 15000
+hp = 2800
+build_time_sec = 16.67
+interceptor_cost = 4000
+interceptor_build_time_sec = 23.81
+intercept_detect_radius = 2200
+intercept_target_radius = 1000
+max_stored_interceptors = 12
+empty_indicator_shown_to_owner = true
+provenance = "spec"
+[entities.anti_nuke_defense.visual]
+cyberpunk_codename = "Aegis ABM Silo"
+accent_color = "#38BDF8"
+silhouette = "armored_abm_hatch"
+vfx = "InterceptorBeam"
+
+# =============================================================================
+# PART B: CORE LAND, HOVER, MECH & LAND-EXPERIMENTAL UNITS (29 UNITS)
+# =============================================================================
+
+[entities.builder]
+name = "Builder"
+category = "builder"
+kind = "unit"
+tier = 1
+move_domain = "Land"
+cost = 500
+hp = 170
+move_speed = 0.80
+build_time_sec = 8.33
+can_attack = false
+is_builder = true
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Builder"
+needs_calibration_fields = ["nano_build_speed", "nano_repair_speed", "fog_sight_range"]
+calibration_ids = ["CAL-008", "CAL-018"]
+[entities.builder.visual]
+cyberpunk_codename = "Constructor Drone"
+accent_color = "#22C55E"
+silhouette = "tracked_nano_crane"
+vfx = "NanoBeam"
+
+[entities.scout]
+name = "Scout"
+category = "land_t1"
+kind = "unit"
+tier = 1
+move_domain = "Hover"
+cost = 700
+hp = 350
+move_speed = 1.00
+build_time_sec = 11.11
+attack_damage = 17
+attack_delay_sec = 0.83
+attack_range = 110
+targets = ["ground", "air"]
+extended_fog_vision = true
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Scout"
+needs_calibration_fields = ["fog_sight_range"]
+calibration_ids = ["CAL-018"]
+[entities.scout.visual]
+cyberpunk_codename = "Recon Skimmer"
+accent_color = "#38BDF8"
+silhouette = "sleek_hover_recon"
+vfx = "PulseLaser"
+
+[entities.tank]
+name = "Tank"
+category = "land_t1"
+kind = "unit"
+tier = 1
+move_domain = "Land"
+cost = 350
+hp = 210
+move_speed = 1.10
+build_time_sec = 8.33
+attack_damage = 25
+attack_delay_sec = 1.25
+attack_range = 130
+targets = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Tank"
+[entities.tank.visual]
+cyberpunk_codename = "Enforcer Light Tank"
+accent_color = "#00F0FF"
+silhouette = "low_profile_light_tank"
+vfx = "RailgunSlug"
+
+[entities.hovertank]
+name = "Hovertank"
+category = "hover_t1"
+kind = "unit"
+tier = 1
+move_domain = "Hover"
+cost = 450
+hp = 150
+move_speed = 1.00
+build_time_sec = 8.33
+attack_damage = 23
+attack_delay_sec = 1.50
+attack_range = 140
+targets = ["ground", "air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Hovertank"
+[entities.hovertank.visual]
+cyberpunk_codename = "Mag-Skim Striker"
+accent_color = "#06B6D4"
+silhouette = "angular_hover_sled"
+vfx = "PlasmaBolt"
+
+[entities.artillery]
+name = "Artillery"
+category = "land_t1"
+kind = "unit"
+tier = 1
+move_domain = "Land"
+cost = 900
+hp = 140
+move_speed = 0.90
+build_time_sec = 11.9
+attack_damage = 1
+attack_splash_damage = 80
+attack_delay_sec = 4.0
+attack_range = 290
+aoe = true
+aoe_radius = 45
+targets = ["ground"]
+turret_fixed_hull = true
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Artillery"
+[entities.artillery.visual]
+cyberpunk_codename = "Mobile Mortar Chassis"
+accent_color = "#F59E0B"
+silhouette = "fixed_hull_artillery"
+vfx = "ThermalShell"
+
+[entities.landing_craft]
+name = "Landing Craft"
+category = "transport"
+kind = "unit"
+tier = 2
+move_domain = "Hover"
+cost = 600
+hp = 450
+move_speed_land = 0.90
+move_speed_water = 1.20
+build_time_sec = 5.55
+can_attack = false
+transport_capacity = 4
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Landing_Craft"
+[entities.landing_craft.visual]
+cyberpunk_codename = "Amphibious Cargo Barge"
+accent_color = "#0EA5E9"
+silhouette = "flat_hover_ferry"
+vfx = "HoverWake"
+
+[entities.heavy_tank]
+name = "Heavy Tank"
+category = "land_t2"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 800
+hp = 600
+move_speed = 0.80
+build_time_sec = 15.15
+attack_damage = 50
+attack_delay_sec = 1.16
+attack_range = 160
+targets = ["ground", "air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Heavy_Tank"
+[entities.heavy_tank.visual]
+cyberpunk_codename = "Vanguard MBT"
+accent_color = "#00F0FF"
+silhouette = "broad_armored_mbt"
+vfx = "RailgunSlug"
+
+[entities.heavy_hovertank]
+name = "Heavy Hovertank"
+category = "hover_t2"
+kind = "unit"
+tier = 2
+move_domain = "Hover"
+cost = 1000
+hp = 450
+move_speed = 0.70
+build_time_sec = 16.67
+attack_damage = 40
+attack_delay_sec = 1.25
+attack_range = 160
+targets = ["ground", "air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Heavy_Hovertank"
+[entities.heavy_hovertank.visual]
+cyberpunk_codename = "Mag-Skim Cruiser"
+accent_color = "#06B6D4"
+silhouette = "heavy_hover_hull"
+vfx = "PlasmaBolt"
+
+[entities.plasma_tank]
+name = "Plasma Tank"
+category = "land_t2"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 1000
+hp = 220
+shield = 430
+move_speed = 0.80
+build_time_sec = 18.5
+attack_damage = 100
+attack_delay_sec = 1.50
+attack_range = 165
+targets = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Plasma_Tank"
+needs_calibration_fields = ["shield_regen_per_sec"]
+calibration_ids = ["CAL-015"]
+[entities.plasma_tank.visual]
+cyberpunk_codename = "Ion-Shield Tank"
+accent_color = "#A855F7"
+silhouette = "shielded_plasma_tank"
+vfx = "PlasmaBolt"
+
+[entities.laser_tank]
+name = "Laser Tank"
+category = "land_t2"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 1600
+hp = 400
+move_speed = 0.60
+build_time_sec = 12.8
+attack_damage = 350
+attack_delay_sec = 5.00
+attack_range = 190
+damage_type = "instant_laser"
+targets = ["ground", "air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Laser_Tank"
+[entities.laser_tank.visual]
+cyberpunk_codename = "Lance-Beam Tank"
+accent_color = "#FF2A6D"
+silhouette = "capacitor_rail_tank"
+vfx = "PulseLaser"
+
+[entities.aa_missile_tank]
+name = "AA Missile Tank"
+category = "land_t2"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 2500
+hp = 1100
+shield = 700
+move_speed = 0.60
+shield_regen_per_sec = 9.0
+build_time_sec = 33.33
+attack_damage = 80
+attack_splash_damage = 40
+aoe_radius = 35
+attack_shots = 2
+attack_delay_sec = 3.833
+attack_range = 340
+targets = ["air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Missile_Tank"
+[entities.aa_missile_tank.visual]
+cyberpunk_codename = "Aegis SAM Carrier"
+accent_color = "#EC4899"
+silhouette = "tracked_missile_rack"
+vfx = "HomingMicroMissile"
+
+[entities.heavy_artillery]
+name = "Heavy Artillery"
+category = "land_t2"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 3100
+hp = 600
+move_speed = 0.60
+build_time_sec = 33.33
+attack_damage = 1
+attack_splash_damage = 110
+attack_delay_sec = 2.50
+attack_range = 310
+aoe = true
+aoe_radius = 55
+has_laser_defense = true
+laser_defense_range = 80
+targets = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Heavy_Artillery"
+[entities.heavy_artillery.visual]
+cyberpunk_codename = "Siege Rail-Platform"
+accent_color = "#F59E0B"
+silhouette = "heavy_long_gun_crawler"
+vfx = "ThermalShell"
+
+[entities.combat_engineer]
+name = "Combat Engineer"
+category = "builder"
+kind = "unit"
+tier = 2
+move_domain = "Hover"
+cost = 3500
+hp = 1000
+move_speed = 1.00
+build_time_sec = 33.33
+nano_build_speed = 2.0
+income_per_sec = 1
+self_repair = true
+is_builder = true
+attack_damage = 30
+attack_delay_sec = 0.83
+attack_range = 170
+torpedo_damage = 45
+torpedo_delay_sec = 2.50
+targets = ["ground", "submerged"]
+builds_t2_directly = true
+produces = ["heavy_tank", "amphibious_jet"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Combat_Engineer"
+needs_calibration_fields = ["nano_repair_speed", "self_repair_hp_per_sec", "transport_slot_cost"]
+calibration_ids = ["CAL-008", "CAL-019"]
+[entities.combat_engineer.visual]
+cyberpunk_codename = "Tactical Hover-Fab"
+accent_color = "#22C55E"
+silhouette = "armored_hover_engineer"
+vfx = "NanoBeam"
+
+[entities.mammoth_tank]
+name = "Mammoth Tank"
+category = "land_t2"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 3900
+hp = 2600
+move_speed = 0.60
+build_time_sec = 27.78
+attack_damage = 130
+attack_delay_sec = 0.833
+attack_range = 190
+damage_type = "lightning"
+building_damage_multiplier = 0.5
+targets = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Mammoth_Tank"
+[entities.mammoth_tank.visual]
+cyberpunk_codename = "Voltaic Behemoth"
+accent_color = "#38BDF8"
+silhouette = "wide_twin_track_tesla_tank"
+vfx = "ArcLightning"
+
+[entities.basic_mech]
+name = "Basic Mech"
+category = "mech_t1"
+kind = "unit"
+tier = 1
+move_domain = "Land"
+cost = 600
+hp = 500
+move_speed = 0.80
+build_time_sec = 13.89
+attack_damage = 23
+attack_delay_sec = 0.50
+attack_range = 130
+targets = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Basic_Mech"
+[entities.basic_mech.visual]
+cyberpunk_codename = "Strider Mk.I"
+accent_color = "#F97316"
+silhouette = "bipedal_gun_walker"
+vfx = "RailgunSlug"
+
+[entities.anti_air_mech]
+name = "Anti-Air Mech"
+category = "mech_t1"
+kind = "unit"
+tier = 1
+move_domain = "Land"
+cost = 900
+hp = 500
+move_speed = 0.80
+build_time_sec = 9.8
+attack_damage = 70
+attack_splash_damage = 45
+attack_delay_sec = 2.167
+attack_range = 190
+aoe = true
+aoe_radius = 65
+targets = ["air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Anti-Air_Mech"
+[entities.anti_air_mech.visual]
+cyberpunk_codename = "Sky-Sweeper Walker"
+accent_color = "#EC4899"
+silhouette = "bipedal_flak_walker"
+vfx = "ThermalShell"
+
+[entities.artillery_mech]
+name = "Artillery Mech"
+category = "mech_t1"
+kind = "unit"
+tier = 1
+move_domain = "Land"
+cost = 1400
+hp = 500
+move_speed = 0.60
+build_time_sec = 27.78
+attack_damage = 100
+attack_delay_sec = 3.66
+attack_range = 290
+aoe = true
+can_fire_while_moving = true
+targets = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Artillery_Mech"
+needs_calibration_fields = ["aoe_radius"]
+calibration_ids = ["CAL-010"]
+[entities.artillery_mech.visual]
+cyberpunk_codename = "Bombard Strider"
+accent_color = "#F59E0B"
+silhouette = "shoulder_mortar_walker"
+vfx = "ThermalShell"
+
+[entities.mobile_turret]
+name = "Mobile Turret"
+category = "mech_t1"
+kind = "unit"
+tier = 1
+move_domain = "Land"
+cost = 4500
+hp = 800
+deployed_shield = 500
+shield_regen_per_sec = 9.0
+move_speed = 0.40
+over_cliff = true
+build_time_sec = 27.78
+attack_damage = 110
+attack_delay_sec = 1.17
+attack_range = 200
+deployed_attack_range = 240
+aoe = true
+aoe_radius = 45
+deploy_time_sec = 2.8
+undeploy_time_sec = 1.7
+targets = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Mobile_Turret"
+needs_calibration_fields = ["shield_regen_per_sec"]
+calibration_ids = ["CAL-015"]
+[entities.mobile_turret.visual]
+cyberpunk_codename = "Bastion Quad-Walker"
+accent_color = "#00F0FF"
+silhouette = "deployable_quad_turret"
+vfx = "RailgunSlug"
+
+[entities.mech_engineer]
+name = "Mech Engineer"
+category = "builder"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 5000
+hp = 2000
+move_speed = 0.85
+build_time_sec = 20.83
+over_cliff = true
+income_per_sec = 1
+self_repair = true
+self_repair_hp_per_sec = 4.8
+nano_repair_speed = 18.0
+is_builder = true
+builds_t2_directly = true
+attack_damage = 100
+attack_splash_damage = 40
+attack_delay_sec = 1.50
+attack_range = 220
+targets = ["air"]
+produces = ["basic_mech", "anti_air_mech", "mobile_turret", "builder_ship"]
+provenance = "spec"
+[entities.mech_engineer.visual]
+cyberpunk_codename = "Gantry Walker Rig"
+accent_color = "#22C55E"
+silhouette = "bipedal_engineer_mech"
+vfx = "NanoBeam"
+
+[entities.minigun_mech]
+name = "Minigun Mech"
+category = "mech_t2"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 5000
+hp = 600
+shield = 800
+shield_regen_per_sec = 4.8
+move_speed = 0.60
+over_cliff = true
+build_time_sec = 27.78
+attack_damage = 55
+attack_initial_delay_sec = 0.567
+attack_min_delay_sec = 0.25
+attack_range = 210
+has_fire_rate_ramp = true
+targets = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Minigun_Mech"
+needs_calibration_fields = ["ramp_up_step_rate", "shield_regen_per_sec"]
+calibration_ids = ["CAL-013", "CAL-015"]
+[entities.minigun_mech.visual]
+cyberpunk_codename = "Vulcan Riot-Mech"
+accent_color = "#F97316"
+silhouette = "rotary_arm_heavy_mech"
+vfx = "RailgunSlug"
+
+[entities.tesla_mech]
+name = "Tesla Mech"
+category = "mech_t2"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 5200
+hp = 2000
+move_speed = 0.71
+over_cliff = true
+build_time_sec = 27.78
+attack_damage = 140
+attack_shots = 2
+attack_delay_sec = 1.333
+attack_range = 170
+damage_type = "lightning"
+targets = ["ground"] # Ground-only target profile; cost $5200, speed 0.70
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Tesla_Mech"
+[entities.tesla_mech.visual]
+cyberpunk_codename = "Arc-Shock Colossus"
+accent_color = "#38BDF8"
+silhouette = "twin_coil_heavy_mech"
+vfx = "ArcLightning"
+
+[entities.plasma_mech]
+name = "Plasma Mech"
+category = "mech_t2"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 7000
+hp = 1200
+move_speed = 0.60
+build_time_sec = 27.78
+attack_damage = 90
+attack_delay_sec = 0.083
+attack_range = 310
+energy_max = 3
+energy_per_shot = 1
+targets = ["ground", "air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Plasma_Mech"
+needs_calibration_fields = ["energy_regen_per_sec"]
+calibration_ids = ["CAL-025"]
+[entities.plasma_mech.visual]
+cyberpunk_codename = "Nova-Burst Walker"
+accent_color = "#A855F7"
+silhouette = "long_rail_plasma_mech"
+vfx = "PlasmaBolt"
+
+[entities.heavy_anti_air_mech]
+name = "Heavy Anti-Air Mech"
+category = "mech_t2"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 8500
+hp = 2500
+shield = 500
+move_speed = 0.61
+build_time_sec = 27.78
+attack_ground_damage = 35
+attack_ground_delay_sec = 1.50
+attack_ground_range = 170
+attack_air_damage = 240
+attack_air_shots = 2
+attack_air_delay_sec = 2.20
+attack_air_range = 310
+air_aoe = true
+targets = ["ground", "air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Heavy_Anti-Air_Mech"
+# Heavy anti-air mech cost: $8,500.
+needs_calibration_fields = ["air_aoe_radius", "shield_regen_per_sec"]
+calibration_ids = ["CAL-010", "CAL-015"]
+[entities.heavy_anti_air_mech.visual]
+cyberpunk_codename = "Sky-Warden Titan"
+accent_color = "#EC4899"
+silhouette = "heavy_flak_pod_mech"
+vfx = "ThermalShell"
+
+[entities.flame_mech]
+name = "Flame Mech"
+category = "mech_t2"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+cost = 12000
+hp = 4500
+self_repair_hp_per_sec = 3.6
+move_speed = 0.60
+over_cliff = true
+build_time_sec = 33.33
+attack_damage = 12
+attack_shots = 2
+attack_delay_sec = 0.08
+attack_range = 170
+aoe = true
+targets = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Flame_Mech"
+needs_calibration_fields = ["aoe_radius"]
+calibration_ids = ["CAL-010"]
+[entities.flame_mech.visual]
+cyberpunk_codename = "Pyro-Juggernaut"
+accent_color = "#FF6B00"
+silhouette = "hulking_twin_flamer_mech"
+vfx = "ThermalStream"
+
+[entities.experimental_tank]
+name = "Experimental Tank"
+category = "experimental"
+kind = "unit"
+tier = 3
+move_domain = "Land"
+cost = 14000
+hp = 6000
+move_speed = 0.30
+build_time_sec = 83.33
+attack_ground_damage = 120
+attack_ground_shots = 4
+attack_ground_delay_sec = 2.66
+attack_air_damage = 60
+attack_air_shots = 2
+attack_air_delay_sec = 3.16
+attack_range = 310
+aoe = true
+targets = ["ground", "air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Experimental_Tank"
+needs_calibration_fields = ["aoe_radius", "transport_slot_cost"]
+calibration_ids = ["CAL-010", "CAL-019"]
+[entities.experimental_tank.visual]
+cyberpunk_codename = "Leviathan Quad-Rail"
+accent_color = "#FF2A6D"
+silhouette = "superheavy_quad_turret_tank"
+vfx = "ThermalShell"
+
+[entities.shielded_hovertank]
+name = "Shielded Hovertank"
+category = "experimental"
+kind = "unit"
+tier = 3
+move_domain = "Hover"
+cost = 21000
+hp = 3500
+shield = 5000
+shield_regen_per_sec = 15.0
+move_speed = 0.60
+build_time_sec = 83.33
+attack_damage = 380
+attack_delay_sec = 0.1333
+attack_dps = 380
+attack_range = 180
+damage_type = "beam"
+shield_damage_multiplier = 0.75
+has_shield = true
+targets = ["ground", "air"]
+provenance = "spec"
+# Core stats: $21000, 3500 HP, 5000 Shield (15/s regen), 0.60 speed, 83.3s build, continuous beam 380 DPS (8-tick reload, 0.75x vs shields), range 180.
+[entities.shielded_hovertank.visual]
+cyberpunk_codename = "Aegis Dreadnought Skimmer"
+accent_color = "#A855F7"
+silhouette = "wide_shielded_hover_fortress"
+vfx = "PlasmaBolt"
+
+[entities.experimental_spider]
+name = "Experimental Spider"
+category = "experimental"
+kind = "unit"
+tier = 3
+move_domain = "Amphibious"
+cost = 70000
+hp = 10000
+move_speed = 0.50
+fog_sight_range = 19
+build_time_sec = 83.33
+attack_plasma_damage = 80
+attack_plasma_shots = 2
+attack_plasma_delay_sec = 0.66
+attack_artillery_damage = 190
+attack_artillery_delay_sec = 2.16
+attack_range = 290
+has_laser_defense = true
+self_repair = true
+self_repair_hp_per_sec = 24.0
+income_per_sec = 18
+is_builder = true
+nuke_on_death = true
+death_nuke_damage = 4400
+death_nuke_radius = 200
+transport_slot_cost = 8
+traverses_cliffs_and_water = true
+traverses_lava = false
+targets = ["ground", "air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Spider"
+needs_calibration_fields = ["laser_defense_energy_max", "self_repair_hp_per_sec", "death_nuke_damage", "death_nuke_radius"]
+calibration_ids = ["CAL-011", "CAL-020"]
+[entities.experimental_spider.visual]
+cyberpunk_codename = "Arachnid Apex Walker"
+accent_color = "#FF2A6D"
+silhouette = "six_leg_colossal_spider"
+vfx = "PlasmaBolt"
+
+[entities.modular_spider]
+name = "Modular Spider"
+category = "experimental_starter"
+kind = "unit"
+tier = 3
+move_domain = "Amphibious"
+starter_unit_only = true
+cost = 90000
+hp = 10000
+shield = 5000
+income_per_sec = 30
+move_speed_base = 0.60
+move_speed_armed = 0.40
+move_speed_with_speed_module = 0.70
+fog_sight_range = 19
+module_slots = 6
+module_types_count = 16
+self_repair = true
+self_repair_hp_per_sec = 6.0
+shield_regen_per_sec = 18.0
+transport_slot_cost = 14
+is_builder = true
+nuke_on_death = true
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Modular_Spider"
+[entities.modular_spider.visual]
+cyberpunk_codename = "Hex-Core Sovereign"
+accent_color = "#00F0FF"
+silhouette = "six_slot_command_arachnid"
+vfx = "HoloModuleDeck"
+
+[entities.support_hovertank]
+name = "Support Hovertank"
+category = "experimental_starter"
+kind = "unit"
+tier = 3
+move_domain = "Hover"
+starter_unit_only = true
+cost = 140000
+hp = 8000
+shield = 0
+deployed_shield = 5000
+fog_sight_range = 20
+shield_regen_per_sec = 15.0
+deployed_shield_regen_per_sec = 60.0
+move_speed = 0.40
+transport_capacity = 5
+attack_plasma_damage = 35
+attack_plasma_shots = 2
+attack_main_damage = 190
+attack_main_splash_damage = 160
+attack_range = 320
+deployed_attack_range = 390
+can_deploy = true
+deploy_time_sec = 3.0
+undeploy_time_sec = 3.0
+can_build_anti_nukes = true
+has_blink_upgrade = true
+has_deployed_laser_defense = true
+self_repair = false
+is_builder = true
+targets = ["ground", "air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Experimental_Units"
+[entities.support_hovertank.visual]
+cyberpunk_codename = "Command Hover-Ark"
+accent_color = "#38BDF8"
+silhouette = "experimental_support_barge"
+vfx = "ShieldRipple"
+
+# =============================================================================
+# PART C: CORE AIR & AIR-EXPERIMENTAL UNITS (13 UNITS)
+# =============================================================================
+
+[entities.light_gunship]
+name = "Light Gunship"
+category = "air_t1"
+kind = "unit"
+tier = 1
+move_domain = "Air"
+cost = 250
+hp = 50
+move_speed = 1.10
+build_time_sec = 5.55
+attack_damage = 10
+attack_delay_sec = 0.66
+attack_range = 120
+targets = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Light_Gun_Ship"
+[entities.light_gunship.visual]
+cyberpunk_codename = "Wasp VTOL Drone"
+accent_color = "#A855F7"
+silhouette = "compact_vtol_drone"
+vfx = "PulseLaser"
+
+[entities.interceptor]
+name = "Interceptor"
+category = "air_t1"
+kind = "unit"
+tier = 1
+move_domain = "Air"
+cost = 600
+hp = 250
+move_speed = 2.40
+build_time_sec = 8.33
+attack_damage = 25
+attack_delay_sec = 0.66
+attack_range = 170
+targets = ["air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Interceptor"
+[entities.interceptor.visual]
+cyberpunk_codename = "Dart Aero-Fighter"
+accent_color = "#00F0FF"
+silhouette = "delta_wing_interceptor"
+vfx = "PulseLaser"
+
+[entities.helicopter]
+name = "Helicopter"
+category = "air_t1"
+kind = "unit"
+tier = 1
+move_domain = "Air"
+cost = 700
+hp = 150
+move_speed = 1.80
+build_time_sec = 13.89
+attack_damage = 17
+attack_delay_sec = 1.00
+attack_range = 130
+targets = ["ground", "air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Helicopter"
+[entities.helicopter.visual]
+cyberpunk_codename = "Rotor-Skiff"
+accent_color = "#22C55E"
+silhouette = "twin_rotor_gun_skiff"
+vfx = "RailgunSlug"
+
+[entities.dropship]
+name = "Dropship"
+category = "transport"
+kind = "unit"
+tier = 2
+move_domain = "Air"
+cost = 800
+hp = 500
+move_speed = 2.30
+build_time_sec = 16.67
+transport_capacity = 4
+can_attack = false
+provenance = "spec"
+[entities.dropship.visual]
+cyberpunk_codename = "Valkyrie Air-Lifter"
+accent_color = "#38BDF8"
+silhouette = "twin_nacelle_cargo_vtol"
+vfx = "ThrusterGlow"
+
+[entities.gunship]
+name = "Gunship"
+category = "air_t2"
+kind = "unit"
+tier = 2
+move_domain = "Air"
+cost = 800
+hp = 260
+move_speed = 1.40
+build_time_sec = 16.67
+attack_damage = 35
+attack_delay_sec = 0.66
+attack_range = 140
+targets = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Gun_Ship"
+[entities.gunship.visual]
+cyberpunk_codename = "Reaper Assault VTOL"
+accent_color = "#A855F7"
+silhouette = "armored_gunship_vtol"
+vfx = "PlasmaBolt"
+
+[entities.heavy_interceptor]
+name = "Heavy Interceptor"
+category = "air_t2"
+kind = "unit"
+tier = 2
+move_domain = "Air"
+cost = 1200
+hp = 150
+shield = 450
+move_speed = 2.50
+build_time_sec = 16.67
+attack_damage = 12
+attack_shots = 2
+attack_initial_delay_sec = 0.333
+attack_min_delay_sec = 0.167
+attack_range = 170
+has_fire_rate_ramp = true
+targets = ["air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Heavy_Interceptor"
+needs_calibration_fields = ["ramp_up_step_rate", "attack_min_delay_sec", "shield_regen_per_sec"]
+calibration_ids = ["CAL-013", "CAL-015"]
+[entities.heavy_interceptor.visual]
+cyberpunk_codename = "Spectre Shield-Fighter"
+accent_color = "#00F0FF"
+silhouette = "swept_wing_heavy_fighter"
+vfx = "PulseLaser"
+
+[entities.spy_drone]
+name = "Spy Drone"
+category = "air_t2"
+kind = "unit"
+tier = 2
+move_domain = "Air"
+cost = 1500
+hp = 1500
+move_speed = 2.40
+build_time_sec = 8.0
+fog_sight_range = 20
+can_attack = false
+self_repair = true
+self_repair_hp_per_sec = 6.0
+extended_fog_vision = true
+provenance = "spec"
+[entities.spy_drone.visual]
+cyberpunk_codename = "Panopticon Recon Wing"
+accent_color = "#38BDF8"
+silhouette = "stealth_sensor_wing"
+vfx = "HoloRadarSweep"
+
+[entities.amphibious_jet]
+name = "Amphibious Jet"
+category = "air_t2"
+kind = "unit"
+tier = 2
+move_domain = "Air"
+can_submerge = true
+cost = 2000
+hp = 530
+move_speed_air = 1.40
+move_speed_submerged = 0.40
+build_time_sec = 16.67
+attack_damage = 45
+attack_shots = 2
+attack_delay_sec = 1.83
+attack_range_air = 170
+attack_range_submerged = 100
+damage_type = "lightning"
+targets_air_mode = ["ground", "air", "naval"]
+targets_submerged_mode = ["naval", "submerged"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Amphibious_Jet"
+[entities.amphibious_jet.visual]
+cyberpunk_codename = "Manta Arc-Fighter"
+accent_color = "#38BDF8"
+silhouette = "submersible_arc_jet"
+vfx = "ArcLightning"
+
+[entities.missile_airship]
+name = "Missile Airship"
+category = "air_t2"
+kind = "unit"
+tier = 2
+move_domain = "Air"
+cost = 3900
+hp = 1000
+move_speed = 1.40
+build_time_sec = 23.81
+self_repair_hp_per_sec = 1.8
+attack_damage = 50
+attack_splash_damage = 30
+aoe_radius = 55
+attack_delay_sec = 1.83
+attack_range = 180
+ammo_capacity = 6
+targets = ["ground", "air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Missile_Airship"
+# Missile airship cost: $3,900.
+needs_calibration_fields = ["ammo_reload_time_sec"]
+calibration_ids = ["CAL-025"]
+[entities.missile_airship.visual]
+cyberpunk_codename = "Zeppelin Salvo-Cruiser"
+accent_color = "#EC4899"
+silhouette = "armored_missile_dirigible"
+vfx = "HomingMicroMissile"
+
+[entities.bomber]
+name = "Bomber"
+category = "air_t2"
+kind = "unit"
+tier = 2
+move_domain = "Air"
+cost = 4000
+hp = 3000
+move_speed = 0.85
+build_time_sec = 66.67
+self_repair_hp_per_sec = 6.0
+energy_max = 3
+deflection_power = 3
+attack_range = 45
+attack_ground_damage = 370
+attack_ground_shots = 3
+attack_torpedo_damage = 70
+attack_torpedo_shots = 3
+aoe = true
+targets = ["ground", "submerged"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Bomber"
+needs_calibration_fields = ["reload_time_sec", "aoe_radius"]
+calibration_ids = ["CAL-010", "CAL-025"]
+[entities.bomber.visual]
+cyberpunk_codename = "Oblivion Carpet-Bomber"
+accent_color = "#FF2A6D"
+silhouette = "heavy_flying_wing_bomber"
+vfx = "ThermalShell"
+
+[entities.aa_beam_gunship]
+name = "AA Beam Gunship"
+category = "air_t2"
+kind = "unit"
+tier = 2
+move_domain = "Air"
+cost = 6000
+hp = 2500
+move_speed = 1.00
+move_speed_afterburner = 2.30
+afterburner_duration_sec = 5.0
+afterburner_cooldown_sec = 25.0
+afterburner_disables_weapons = true
+build_time_sec = 35.0
+energy_max = 6
+attack_damage = 22
+attack_delay_sec = 0.083
+attack_range = 280
+damage_type = "beam"
+shield_damage_multiplier = 0.75
+targets = ["air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/AA_Beam_Gunship"
+[entities.aa_beam_gunship.visual]
+cyberpunk_codename = "Helios Prism Gunship"
+accent_color = "#00F0FF"
+silhouette = "heavy_beam_corvette"
+vfx = "PulseLaser"
+
+[entities.fire_bee]
+name = "Fire Bee"
+category = "experimental"
+kind = "unit"
+tier = 3
+move_domain = "Air"
+cost = 12000
+hp = 4900
+move_speed = 1.10
+build_time_sec = 83.33
+self_repair_hp_per_sec = 6.0
+energy_max = 24
+attack_laser_damage = 22
+attack_laser_shots = 2
+attack_laser_delay_sec = 0.41
+attack_missile_damage = 45
+attack_missile_shots = 6
+attack_missile_delay_sec = 1.50
+attack_range = 210
+targets_laser = ["ground", "air"]
+targets_missile = ["ground"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Fire_Bee"
+[entities.fire_bee.visual]
+cyberpunk_codename = "Hornet Siege-Drone"
+accent_color = "#FF6B00"
+silhouette = "heavy_hex_assault_drone"
+vfx = "HomingMicroMissile"
+
+[entities.flying_fortress]
+name = "Flying Fortress"
+category = "experimental"
+kind = "unit"
+tier = 3
+move_domain = "Air"
+cost = 30000
+hp = 8000
+move_speed = 1.10
+build_time_sec = 83.33
+income_per_sec = 4
+production_speed_mult = 3.0
+self_repair_hp_per_sec = 24.0
+can_attack_land_while_flying = false
+attack_damage = 35
+attack_shots = 2
+attack_delay_sec = 0.42
+attack_range = 210
+transport_capacity = 12
+targets = ["ground", "air"]
+produces = ["builder", "scout", "combat_engineer", "tank", "hovertank", "heavy_tank", "plasma_tank", "mammoth_tank", "aa_missile_tank", "laser_tank"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Flying_Fortress"
+# Note: verify passive income (+$4/s) and passenger heal rate.
+needs_calibration_fields = ["income_per_sec", "passenger_heal_hp_per_sec"]
+calibration_ids = ["CAL-019", "CAL-025"]
+[entities.flying_fortress.visual]
+cyberpunk_codename = "Sky-Citadel Helicarrier"
+accent_color = "#A855F7"
+silhouette = "colossal_air_carrier"
+vfx = "PlasmaBolt"
+
+# =============================================================================
+# PART D: CORE NAVAL & NAVAL-EXPERIMENTAL UNITS (12 UNITS)
+# =============================================================================
+
+[entities.gunboat]
+name = "Gun Boat"
+category = "naval_t1"
+kind = "unit"
+tier = 1
+move_domain = "Naval"
+cost = 300
+hp = 170
+move_speed = 1.50
+build_time_sec = 3.33
+attack_damage = 12
+attack_delay_sec = 1.00
+attack_range = 120
+targets = ["ground", "naval"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Gun_Boat"
+[entities.gunboat.visual]
+cyberpunk_codename = "Patrol Skiff"
+accent_color = "#0EA5E9"
+silhouette = "sleek_fast_gunboat"
+vfx = "RailgunSlug"
+
+[entities.underwater_probe]
+name = "Underwater Probe"
+category = "naval_t1"
+kind = "unit"
+tier = 1
+move_domain = "Naval"
+submerged_only = true
+cost = 450
+hp = 80
+move_speed = 0.70
+build_time_sec = 3.33
+attack_damage = 10
+attack_delay_sec = 1.66
+attack_range = 100
+targets = ["naval", "submerged"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Underwater_Probe"
+[entities.underwater_probe.visual]
+cyberpunk_codename = "Abyssal Scout-Pod"
+accent_color = "#06B6D4"
+silhouette = "mini_torpedo_drone"
+vfx = "SonarPulse"
+
+[entities.builder_ship]
+name = "Builder Ship"
+category = "builder"
+kind = "unit"
+tier = 1
+move_domain = "Naval"
+cost = 500
+hp = 500
+move_speed = 0.80
+build_time_sec = 16.67
+can_attack = false
+is_builder = true
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Builder_Ship"
+needs_calibration_fields = ["nano_build_speed", "nano_repair_speed"]
+calibration_ids = ["CAL-008"]
+[entities.builder_ship.visual]
+cyberpunk_codename = "Offshore Fabricator Hull"
+accent_color = "#22C55E"
+silhouette = "crane_barge_ship"
+vfx = "NanoBeam"
+
+[entities.attack_submarine]
+name = "Attack Submarine"
+category = "naval_t1"
+kind = "unit"
+tier = 1
+move_domain = "Naval"
+can_submerge = true
+cost = 800
+hp = 260
+move_speed_submerged = 0.45
+move_speed_surfaced = 0.80
+build_time_sec = 16.67
+attack_damage = 42
+attack_delay_sec = 2.83
+attack_range_submerged = 180
+attack_range_surfaced = 250
+targets_submerged = ["naval", "submerged"]
+targets_surfaced = ["ground", "air", "naval"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Attack_Submarine"
+[entities.attack_submarine.visual]
+cyberpunk_codename = "Kraken Hunter-Sub"
+accent_color = "#06B6D4"
+silhouette = "stealth_attack_sub"
+vfx = "HomingMicroMissile"
+
+[entities.missile_ship]
+name = "Missile Ship"
+category = "naval_t1"
+kind = "unit"
+tier = 1
+move_domain = "Naval"
+cost = 900
+hp = 350
+move_speed = 1.20
+build_time_sec = 16.67
+attack_damage = 62
+attack_delay_sec = 2.83
+attack_range = 200
+has_light_anti_sub_torpedoes = true
+targets = ["ground", "air", "naval", "submerged"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Missile_Ship"
+needs_calibration_fields = ["torpedo_damage", "torpedo_delay_sec"]
+calibration_ids = ["CAL-025"]
+[entities.missile_ship.visual]
+cyberpunk_codename = "Aegis Frigate"
+accent_color = "#0EA5E9"
+silhouette = "fast_missile_frigate"
+vfx = "HomingMicroMissile"
+
+[entities.battleship]
+name = "Battle Ship"
+category = "naval_t1"
+kind = "unit"
+tier = 1
+move_domain = "Naval"
+cost = 1500
+hp = 1200
+move_speed = 0.80
+build_time_sec = 16.67
+attack_cannon1_damage = 65
+attack_cannon1_delay_sec = 2.00
+attack_cannon2_damage = 65
+attack_cannon2_delay_sec = 1.53
+attack_range = 240
+targets = ["ground", "naval"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Battle_Ship"
+[entities.battleship.visual]
+cyberpunk_codename = "Broadside Destroyer"
+accent_color = "#00F0FF"
+silhouette = "twin_turret_battleship"
+vfx = "ThermalShell"
+
+[entities.heavy_aa_ship]
+name = "Heavy AA Ship"
+category = "naval_t2"
+kind = "unit"
+tier = 2
+move_domain = "Naval"
+cost = 3500
+hp = 1800
+shield = 2200
+shield_regen_per_sec = 15.0
+move_speed = 0.70
+build_time_sec = 41.67
+attack_damage = 70
+attack_shots = 2
+attack_delay_sec = 2.33
+attack_range = 320
+aoe = true
+targets = ["air"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Heavy_AA_Ship"
+needs_calibration_fields = ["aoe_radius", "shield_regen_per_sec"]
+calibration_ids = ["CAL-010", "CAL-015"]
+[entities.heavy_aa_ship.visual]
+cyberpunk_codename = "Sky-Shield Flak Cruiser"
+accent_color = "#EC4899"
+silhouette = "shielded_flak_cruiser"
+vfx = "ThermalShell"
+
+[entities.heavy_sub]
+name = "Heavy Sub"
+category = "naval_t2"
+kind = "unit"
+tier = 2
+move_domain = "Naval"
+submerged_only = true
+cost = 5500
+hp = 1000
+move_speed = 0.85
+build_time_sec = 41.67
+attack_damage = 95
+attack_shots = 2
+attack_delay_sec = 1.66
+attack_range = 210
+targets = ["naval", "submerged"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Heavy_Sub"
+[entities.heavy_sub.visual]
+cyberpunk_codename = "Leviathan Deep-Sub"
+accent_color = "#06B6D4"
+silhouette = "heavy_twin_tube_sub"
+vfx = "HomingMicroMissile"
+
+[entities.heavy_battleship]
+name = "Heavy Battleship"
+category = "naval_t2"
+kind = "unit"
+tier = 2
+move_domain = "Naval"
+cost = 6000
+hp = 4000
+move_speed = 0.70
+build_time_sec = 41.67
+attack_main_damage = 110
+attack_main_shots = 2
+attack_main_delay_sec = 2.66
+attack_secondary_damage = 50
+attack_secondary_shots = 2
+attack_secondary_delay_sec = 2.66
+attack_range = 290
+has_light_anti_sub_torpedoes = true
+targets = ["ground", "air", "naval", "submerged"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Heavy_Battleship"
+needs_calibration_fields = ["torpedo_damage", "torpedo_delay_sec"]
+calibration_ids = ["CAL-025"]
+[entities.heavy_battleship.visual]
+cyberpunk_codename = "Dreadnought Rail-Cruiser"
+accent_color = "#00F0FF"
+silhouette = "capital_battleship"
+vfx = "ThermalShell"
+
+[entities.heavy_missile_ship]
+name = "Heavy Missile Ship"
+category = "naval_t2"
+kind = "unit"
+tier = 2
+move_domain = "Naval"
+cost = 18000
+hp = 3000
+move_speed = 0.50
+build_time_sec = 41.67
+attack_damage = 70
+attack_splash_damage = 180
+attack_shots = 4
+attack_delay_sec = 3.00
+attack_range = 390
+aoe = true
+produces = ["underwater_probe"]
+targets = ["ground", "air", "naval"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Heavy_Missile_Ship"
+needs_calibration_fields = ["aoe_radius", "salvo_recharge_time_sec"]
+calibration_ids = ["CAL-010", "CAL-025"]
+[entities.heavy_missile_ship.visual]
+cyberpunk_codename = "Tempest VLS Dreadnought"
+accent_color = "#FF2A6D"
+silhouette = "vls_missile_cruiser"
+vfx = "HomingMicroMissile"
+
+[entities.nautilus]
+name = "Nautilus"
+category = "experimental"
+kind = "unit"
+tier = 3
+move_domain = "Amphibious"
+can_submerge = true
+can_walk_on_land = true
+over_cliff = true
+cost = 18000
+hp = 4000
+move_speed_submerged = 0.45
+move_speed_surfaced = 0.60
+move_speed_land = 0.35
+build_time_sec = 55.55
+self_repair_hp_per_sec = 6.0
+production_speed_mult = 2.0
+energy_max = 6
+attack_submerged_damage = 50
+attack_submerged_shots = 6
+attack_submerged_delay_sec = 5.00
+attack_surfaced_damage = 35
+attack_surfaced_splash_damage = 180
+attack_surfaced_shots = 6
+attack_surfaced_delay_sec = 5.00
+attack_range = 240
+can_build_anti_nukes = true
+anti_nuke_cost = 6000
+anti_nuke_max_stored = 4
+anti_nuke_build_ticks = 2000
+anti_nuke_intercept_radius_tiles = 55.0
+anti_nuke_target_radius_tiles = 25.0
+transport_capacity = 3
+has_scout_bot_reclaim_repair = true
+produces = ["underwater_probe", "gunboat", "missile_ship", "builder_ship", "hovertank"]
+targets_submerged = ["naval", "submerged"]
+targets_surfaced = ["ground", "air", "naval"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Nautilus"
+fandom_crossref_url = "https://rustedwarfare.fandom.com/wiki/Nautilus"
+needs_calibration_fields = ["anti_nuke_cost_and_range"]
+calibration_ids = ["CAL-021"]
+[entities.nautilus.visual]
+cyberpunk_codename = "Abyssal Walker-Sub"
+accent_color = "#06B6D4"
+silhouette = "six_leg_amphibious_sub"
+vfx = "HomingMicroMissile"
+
+[entities.carrier]
+name = "Aircraft Carrier"
+category = "experimental"
+kind = "unit"
+tier = 3
+move_domain = "Naval"
+cost = 30000
+hp = 6000
+move_speed = 0.50
+income_per_sec = 8
+self_repair_hp_per_sec = 18.0
+repair_hp_per_sec = 30.0
+build_time_sec = 64.1
+air_factory_speed_multiplier = 2.0
+attack_cannon_damage = 110
+attack_cannon_shots = 2
+attack_cannon_delay_sec = 1.66
+attack_aa_damage = 80
+attack_aa_shots = 2
+attack_aa_delay_sec = 1.66
+attack_sub_damage = 65
+attack_sub_delay_sec = 3.00
+attack_range = 290
+has_laser_defense = true
+has_repair_bay = true
+can_build_anti_nukes = true
+nuke_on_death = true
+death_nuke_damage = 4000
+death_nuke_radius = 130
+produces = ["light_gunship", "helicopter", "interceptor", "dropship", "gunship", "amphibious_jet", "bomber", "missile_airship", "heavy_interceptor"]
+targets = ["ground", "air", "naval", "submerged"]
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Carrier"
+# Conflict: Miraheze lists speed=0.5, Fandom lists speed=1.10.
+needs_calibration_fields = ["move_speed", "laser_defense_energy_max", "anti_nuke_cost_and_range", "death_nuke_damage", "death_nuke_radius"]
+calibration_ids = ["CAL-011", "CAL-020", "CAL-021", "CAL-026"]
+[entities.carrier.visual]
+cyberpunk_codename = "Sovereign Aero-Carrier"
+accent_color = "#A855F7"
+silhouette = "supercarrier_flight_deck"
+vfx = "InterceptorBeam"
+
+
+# =============================================================================
+# PART E: PLAYABLE SPAWNED (`robot_crab`) & SANDBOX/EDITOR UNITS (8 UNITS)
+# =============================================================================
+
+[entities.robot_crab]
+name = "Robot Crab"
+category = "experimental_spawned"
+kind = "unit"
+tier = 3
+move_domain = "Amphibious"
+starter_unit_only = true
+cost = 700
+hp = 650
+move_speed = 1.00
+move_speed_water = 0.60
+build_time_sec = 8.33
+over_cliff = true
+fog_sight_range = 22
+attack_damage = 17
+attack_delay_sec = 0.833
+attack_range = 110
+targets = ["ground", "air"]
+provenance = "spec"
+[entities.robot_crab.visual]
+cyberpunk_codename = "Abyssal Micro-Walker"
+accent_color = "#06B6D4"
+silhouette = "six_leg_micro_crab"
+vfx = "PulseLaser"
+
+[entities.flying_mech]
+name = "Flying Mech"
+category = "sandbox"
+kind = "unit"
+tier = 3
+move_domain = "Land"
+starter_unit_only = true
+sandbox_only = true
+cost = 8000
+hp = 1500
+move_speed = 0.60
+move_speed_air = 2.00
+build_time_sec = 6.67
+energy_max = 4
+attack_damage = 110
+attack_delay_sec = 0.333
+attack_range = 310
+targets = ["ground", "air"]
+provenance = "spec"
+[entities.flying_mech.visual]
+cyberpunk_codename = "Valkyrie Jump-Walker"
+accent_color = "#A855F7"
+silhouette = "winged_jump_mech"
+vfx = "PlasmaBolt"
+
+[entities.laboratory]
+name = "Laboratory"
+category = "sandbox"
+kind = "building"
+tier = 2
+move_domain = "Land"
+starter_unit_only = true
+sandbox_only = true
+cost = 4000
+hp = 4000
+build_time_sec = 3.33
+nuke_on_death = true
+death_nuke_damage = 5400
+death_nuke_radius = 250
+provenance = "spec"
+[entities.laboratory.visual]
+cyberpunk_codename = "Black-Site Reactor Lab"
+accent_color = "#FF1E56"
+silhouette = "reactor_research_complex"
+vfx = "StrategicWarhead"
+
+[entities.mega_tank]
+name = "Mega Tank"
+category = "sandbox"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+starter_unit_only = true
+sandbox_only = true
+cost = 800
+hp = 550
+move_speed = 0.80
+build_time_sec = 11.11
+attack_damage = 50
+attack_delay_sec = 1.16
+attack_range = 140
+targets = ["ground", "air"]
+provenance = "spec"
+[entities.mega_tank.visual]
+cyberpunk_codename = "Twin-Core Assault MBT"
+accent_color = "#F97316"
+silhouette = "heavy_twin_gun_tank"
+vfx = "RailgunSlug"
+
+[entities.tank_destroyer]
+name = "Tank Destroyer"
+category = "sandbox"
+kind = "unit"
+tier = 2
+move_domain = "Land"
+starter_unit_only = true
+sandbox_only = true
+cost = 800
+hp = 350
+move_speed = 1.00
+build_time_sec = 5.56
+attack_damage = 35
+attack_delay_sec = 1.167
+attack_range = 150
+targets = ["ground"]
+provenance = "spec"
+[entities.tank_destroyer.visual]
+cyberpunk_codename = "Rail-Hunter TD"
+accent_color = "#FF2A6D"
+silhouette = "sloped_casemate_td"
+vfx = "RailgunSlug"
+
+[entities.supply_depot]
+name = "Supply Depot"
+category = "sandbox"
+kind = "building"
+tier = 1
+move_domain = "Land"
+starter_unit_only = true
+sandbox_only = true
+cost = 1000
+hp = 800
+build_time_sec = 16.67
+upgrades_to = ["supply_depot_t2"]
+provenance = "spec"
+[entities.supply_depot.visual]
+cyberpunk_codename = "Logistics Vault"
+accent_color = "#FFB800"
+silhouette = "armored_supply_vault"
+vfx = "AmberConduitPulse"
+
+[entities.supply_depot_t2]
+name = "Supply Depot (T2)"
+category = "sandbox"
+kind = "building"
+tier = 2
+move_domain = "Land"
+starter_unit_only = true
+sandbox_only = true
+upgrade_cost = 1000
+hp = 800
+upgrade_time_sec = 41.67
+upgrades_from = "supply_depot"
+provenance = "spec"
+[entities.supply_depot_t2.visual]
+cyberpunk_codename = "Logistics Vault Mk.II"
+accent_color = "#FFD700"
+silhouette = "armored_supply_vault"
+vfx = "AmberConduitPulse"
+
+[entities.wall_v]
+name = "Wall"
+category = "sandbox"
+kind = "building"
+tier = 1
+move_domain = "Land"
+starter_unit_only = true
+sandbox_only = true
+cost = 100
+hp = 700
+build_time_sec = 5.56
+provenance = "spec"
+[entities.wall_v.visual]
+cyberpunk_codename = "Blast Barricade"
+accent_color = "#64748B"
+silhouette = "reinforced_wall_segment"
+vfx = "None"

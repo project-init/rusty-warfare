@@ -1,0 +1,10 @@
+id = "core"
+name = "Rusty Warfare Core — Cyberpunk Dystopia"
+version = "1.0.0"
+description = "Core Rusty Warfare game content (121 units & structures, weapons, abilities, game modes, and deterministic Luau scripts) styled in a cohesive cyberpunk dystopian theme."
+author = "Rusty Warfare Contributors"
+entry_luau = "scripts/core_abilities.luau"
+runtime_scripts = ["scripts/game_modes.luau"]
+
+[unit_defaults]
+speed_scale = 3.0

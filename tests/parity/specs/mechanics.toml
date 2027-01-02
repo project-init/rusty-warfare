@@ -1,0 +1,370 @@
+[meta]
+spec_version = "0.1.0-clean-slate"
+canonical_sim_hz = 60
+game_target = "Rusty Warfare mechanics specification"
+theme = "cyberpunk_dystopian"
+desktop_only = true
+no_campaign = false
+toml_luau_mods_only = true
+no_mobile_touch = true
+sources = [
+  "https://rustedwarfare.miraheze.org/wiki/Landing_Craft",
+  "https://rustedwarfare.miraheze.org/wiki/Attack_Submarine",
+  "https://rustedwarfare.miraheze.org/wiki/Nautilus",
+  "https://rustedwarfare.fandom.com/wiki/Flying_Fortress",
+  "https://rustedwarfare.fandom.com/wiki/Modular_Spider",
+  "https://rustedwarfare.fandom.com/wiki/Spider",
+]
+
+# =============================================================================
+# 1. SIMULATION TIMESTEP & DETERMINISM
+# =============================================================================
+[simulation]
+canonical_sim_hz = 60
+tick_budget_ms = 16.67
+render_interpolation_min_hz = 144
+fixed_point_format = "Q16.16"
+passive_economy_cycle_ticks = 40
+passive_economy_payout_interval_ticks = 10
+passive_economy_per_sec_multiplier = 1.5
+default_unit_stance = "HoldPosition"
+supported_stances = ["HoldPosition", "ReturnFire", "Aggressive", "Defensive", "HoldFire", "Scout"]
+ai_income_multipliers_pct = [40, 70, 100, 140, 180, 370]
+reclaim_completed_friendly_refund_pct = 80
+unit_cap_counts_factory_queues = true
+max_units_per_team_setting = 10000
+max_units_provenance = "spec"
+
+# =============================================================================
+# 2. TURRET TRACKING & TARGETING
+# =============================================================================
+[turrets]
+max_turrets_per_unit = 30
+default_can_attack_max_angle_deg = 5.0
+omnidirectional_turret_angle_deg = 181.0
+default_aim_offset_spread = 0.6
+default_should_reset_turret = true
+default_turret_rotate_with_body = true
+multi_targeting_supported = true
+slave_and_linked_delay_supported = true
+warmup_ramp_up_supported = true # Used by Minigun Mech & Heavy Interceptor
+recoil_supported = true
+provenance = "spec"
+needs_calibration_fields = [
+  "per_unit_turret_turn_speed_deg_per_sec",
+  "minigun_mech_ramp_curve",
+  "heavy_interceptor_ramp_curve",
+]
+calibration_ids = ["CAL-012", "CAL-013"]
+
+# =============================================================================
+# 3. PROJECTILES, SPLASH & LASER DEFENSE INTERCEPTION
+# =============================================================================
+[projectiles]
+kinds = ["Ballistic", "Homing", "Beam", "InstantHit", "Nuke", "AntiNuke"]
+default_deflection_power = 1.0
+undeflectable_deflection_power = -1.0
+lead_targeting_enabled_by_default = true
+area_damage_falloff_enabled_by_default = true
+splash_falloff_formula = "min(1.0, (1.0 - dist/R) + 0.1)"
+area_damage_no_falloff_supported = true
+area_hits_air_and_land_simultaneously_default = false
+friendly_fire_default = false
+beam_move_with_parent_supported = true
+artillery_shells_non_homing_aoe = true
+laser_defense_t1_range_tiles = 8.0
+laser_defense_t1_shot_cost = 0.11
+laser_defense_t1_recharge_per_tick = 0.0004
+laser_defense_t2_range_tiles = 10.5
+laser_defense_t2_shot_cost = 0.05
+laser_defense_t2_recharge_per_tick = 0.0006
+laser_defense_deflection_damage = 1.01
+provenance = "spec"
+
+# =============================================================================
+# 4. SHIELDS, ARMOUR & REGENERATION
+# =============================================================================
+[shields_and_regen]
+default_shield_damage_multiplier = 1.0
+default_shield_deflection_multiplier = 1.0
+default_hull_damage_multiplier = 1.0
+default_armour_min_damage_to_keep = 1
+armour_formula_supported = true
+shield_regen_delay_ticks = 0
+core_units_use_flat_armour = false # Core units default to 0 flat hull armour
+lightning_bypasses_shields = true
+lightning_turret_shield_deflection_multiplier = 0.1
+provenance = "spec"
+
+# =============================================================================
+# 5. MOVEMENT DOMAINS, SUBMERGING & TERRAIN
+# =============================================================================
+[movement_and_terrain]
+domains = ["Land", "Naval", "Hover", "Amphibious", "Air"]
+default_air_target_height = 35.0
+default_air_height_drift = 1.5
+default_reverse_speed_percentage = 0.6
+default_exit_move_away_amount = 70.0
+hover_crosses_water = true
+hover_crosses_standard_cliffs_max_elevation = 3
+hover_crosses_lava = false
+over_cliff_crosses_all_cliff_elevations = true
+experimental_spider_crosses_cliffs_and_water = true
+experimental_spider_crosses_lava = false
+submerged_units_hidden_from_most_non_torpedo_attacks = true
+submerged_units_can_surface_to_hit_land_and_air = true
+amphibious_jet_can_fly_and_dive = true
+nautilus_modes = ["submerged", "surfaced", "land_walking"]
+provenance = "verified_wiki"
+wiki_source_url = "https://rustedwarfare.miraheze.org/wiki/Nautilus"
+needs_calibration_fields = [
+  "speed_unit_to_tiles_per_sec_conversion",
+  "unit_acceleration_and_turn_rates",
+  "submerge_surface_transition_time_sec",
+]
+calibration_ids = ["CAL-016", "CAL-017"]
+
+# =============================================================================
+# 6. FOG OF WAR, SHROUD & STEALTH
+# =============================================================================
+[fog_and_stealth]
+fog_modes = ["none", "regular", "los"]
+fog_shared_between_allies = true
+incomplete_buildings_have_reduced_sight_range = true
+newly_captured_buildings_reveal_fog = true
+stealth_mechanism = "isVisibleToEnemies=false + showOnMinimapToEnemies=false + detector/tag reveal"
+watch_tower_longest_vision = true
+scout_and_spy_drone_extended_vision = true
+provenance = "spec"
+default_unit_fog_sight_radius_tiles = 15
+scout_fog_sight_radius_tiles = 22
+spy_drone_fog_sight_radius_tiles = 20
+watch_tower_t1_t2_fog_sight_radius_tiles = [34, 44]
+revealed_map_option_supported = true
+nuke_impact_fog_reveal_radius_tiles = 15
+nuke_impact_fog_reveal_ticks = 360
+
+# =============================================================================
+# 7. TRANSPORTS
+# =============================================================================
+[transports]
+kill_passengers_on_transport_death_default = true
+block_nested_transports_default = true
+cannot_unload_over_liquid_or_moving_default = true
+can_transport_air_or_sea_units = false
+# Verified slot capacities & slot costs:
+landing_craft_capacity = 4
+dropship_capacity = 4
+flying_fortress_capacity = 12
+nautilus_capacity = 3
+support_hovertank_capacity = 5
+large_mech_slot_cost = 2
+experimental_spider_slot_cost = 8
+modular_spider_slot_cost = 14
+dropship_requires_landing_descent_to_unload = true
+dropship_requires_landing_descent_to_load = true
+unload_interval_ticks = 30
+unload_exit_offset_tiles = 3.3
+bomber_overflight_ticks = 30
+# Repair-capable units toggle between repair and load on damaged transports.
+repair_or_load_toggle_supported = true
+provenance = "verified_wiki"
+wiki_source_urls = [
+  "https://rustedwarfare.miraheze.org/wiki/Landing_Craft",
+  "https://rustedwarfare.fandom.com/wiki/Flying_Fortress",
+  "https://rustedwarfare.fandom.com/wiki/Nautilus",
+]
+
+# =============================================================================
+# 8. NUKES & ANTI-NUKES
+# =============================================================================
+[nukes_and_anti_nukes]
+nuke_global_range = true
+nuke_min_launch_range_tiles = 13.0
+nuke_shows_on_minimap_when_fired = true
+nuke_expanding_blast_wave_supported = true
+nuke_expanding_wave_ticks = 75
+nuke_flight_speed_tiles_per_sec = 8.1
+nuke_blast_radius_tiles = 12.5
+nuke_can_be_disabled_in_match_options = true
+death_nuke_disabled_when_no_nukes_default = true
+command_center_max_damage_per_hit = 2500
+units_with_death_nuke = ["experimental_spider", "modular_spider", "carrier", "laboratory"]
+fabricator_death_explosion_damage = [350, 450, 850]
+fabricator_death_explosion_radius_tiles = 4.5
+fabricator_death_explosion_friendly_fire = true
+nuke_launcher_cost = 45000
+nuke_launcher_hp = 1500
+nuke_launcher_max_stored = 4
+nuke_missile_cost = 11000
+nuke_missile_build_time_sec = 55.55
+nuke_center_damage = 5400
+nuke_hits_surface_and_air_not_submerged = true
+anti_nuke_cost = 15000
+anti_nuke_hp = 2800
+anti_nuke_interceptor_cost = 4000
+anti_nuke_interceptor_build_ticks = 1429
+anti_nuke_interceptor_speed_tiles_per_sec = 19.5
+anti_nuke_scan_interval_ticks = 15
+anti_nuke_max_stored = 12
+anti_nuke_empty_indicator_shown_to_owner = true
+anti_nuke_intercept_detect_radius_tiles = 110.0
+anti_nuke_intercept_target_radius_tiles = 50.0
+anti_nuke_envelope_logic = "AND"
+modular_spider_anti_nuke_module_missile_cost = 3000
+modular_spider_anti_nuke_module_detect_radius_tiles = 75.0
+support_hovertank_anti_nuke_missile_cost = 5000
+carrier_anti_nuke_missile_cost = 6000
+nautilus_anti_nuke_missile_cost = 6000
+nautilus_anti_nuke_max_stored = 4
+nautilus_anti_nuke_build_ticks = 2000
+nautilus_anti_nuke_detect_radius_tiles = 55.0
+nautilus_anti_nuke_target_radius_tiles = 25.0
+anti_nuke_climb_gate_height_tiles = 2.5
+provenance = "verified_wiki"
+wiki_source_urls = [
+  "https://rustedwarfare.fandom.com/wiki/Modular_Spider",
+  "https://rustedwarfare.fandom.com/wiki/Spider",
+  "https://rustedwarfare.fandom.com/wiki/Carrier",
+]
+
+# =============================================================================
+# 9. WRECKS & DEATH EFFECTS
+# =============================================================================
+[wrecks]
+darkened_unit_wreckages_rendered = true
+wrecks_draw_layer = "wrecks"
+explode_on_death_default = true
+shrapnel_and_scorch_marks_on_death = true
+wreck_decay_ticks = 10800
+wreck_reclaimable_in_core = true
+provenance = "spec"
+
+# =============================================================================
+# 10. UNIT ORDERS, DESKTOP CONTROLS & HOTKEYS (PC-ONLY, NO MOBILE/TOUCH)
+# =============================================================================
+[desktop_controls]
+platform = "desktop_pc_only"
+camera_pan_keys = ["WASD", "ArrowKeys", "MiddleMouseDrag", "EdgeScroll"]
+zoom_input = "MouseWheel"
+select_box = "LeftDrag"
+add_to_selection_modifier = "Shift"
+select_same_type_modifier = "Ctrl"
+deselect_all = "Esc"
+jump_to_last_event = "Space"
+control_groups = "0-9 (Ctrl+N assign, N select, double-tap N focus)"
+attack_move = "A + LeftClick (or optional Double-RightClick)"
+patrol = "P + Click (loops waypoints, attacks enemies, assists build/repair)"
+guard = "G + Click (follows/defends target, repairs/builds if builder)"
+waypoint_queue_modifier = "Shift"
+building_line_drag_placement = true
+rally_point = "RightClick with factory selected"
+sidebar_unit_type_filter = "LeftClick isolate type, Shift+LeftClick remove type, RightClick / Tab focus subgroup"
+context_map_pings = ["alert", "attack", "defend", "build", "upgrade", "ok", "no", "happy", "sad", "retreat", "nuke"]
+strategic_zoom_icons = true
+provenance = "spec"
+
+# =============================================================================
+# 11. SERVERLESS P2P MULTIPLAYER & LOBBY OPTIONS (NO CENTRAL GAME SERVER)
+# =============================================================================
+[multiplayer_and_lobby]
+architecture = "serverless_pure_rust_p2p"
+discovery_and_signaling = ["LanDiscovery (UDP broadcast)", "DirectTicket (rw1: offline/VPN)", "NostrP2p (public Nostr relays + direct QUIC/UDP hole-punching)"]
+lockstep_sim_hz = 60
+default_input_delay_ticks = 6 # 100 ms at 60 Hz
+per_subsystem_checksums = ["overall", "units", "economy", "projectiles", "rng", "mod_state"]
+# Standard skirmish lobby ruleset options:
+team_layouts = ["FFA", "2v2", "3v3", "4v4", "5v5", "Custom", "Shuffle"]
+win_condition_default = "all_factories_and_builders"
+starting_credits_range = [0, 200000]
+income_multiplier_options = [1.0, 1.5, 2.0, 2.5]
+fog_options = ["none", "regular", "los"]
+no_nukes_toggle = true
+shared_ally_control_toggle = true
+afk_disconnect_auto_shared_control = true
+spectator_slots_supported = true
+surrender_vote_supported = true
+host_pause_supported = true
+room_lock_supported = true
+per_slot_ai_difficulty_and_starting_unit_override = true
+registry_and_map_hash_verified_on_join = true
+rules_provenance = "spec"
+
+# =============================================================================
+# 12. SANDBOX MODE, REPLAY MODE & HEADLESS MCP MODE
+# =============================================================================
+[sandbox_mode]
+spawn_any_unit_for_any_team = true
+instant_credits_grant = true
+switch_active_team = true
+pause_and_single_step = true
+hide_ui_toggle = true
+live_mod_hot_reload = true
+record_and_playback_replays_in_sandbox = true
+sandbox_commands = [
+  "SandboxBrush",
+  "SandboxCloneAt",
+  "SandboxCompleteConstruction",
+  "SandboxCycleAlliance",
+  "SandboxDeleteAt",
+  "SandboxDestroyUnit",
+  "SandboxDropNuke",
+  "SandboxFinishQueueAt",
+  "SandboxGrantCredits",
+  "SandboxKillAt",
+  "SandboxRevealFog",
+  "SandboxSetFreezeAi",
+  "SandboxSetHealth",
+  "SandboxSetInvincible",
+  "SandboxSetTeam",
+  "SandboxSetUnitTeamAt",
+  "SandboxSpawnUnit",
+  "SandboxStockpileOrdnance",
+]
+starting_units_presets = [
+  "Default",
+  "SmallArmy",
+  "ThreeEngineers",
+  "ThreeEngineersNoCc",
+  "ExperimentalSpider",
+  "ModularSpider",
+  "FlyingFortress",
+  "SupportHovertank",
+  "CustomNone",
+]
+provenance = "spec"
+
+[replay_mode]
+deterministic_command_log = true
+playback_speed_multipliers = [0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0]
+max_playback_speed = 64.0
+save_from_any_replay_tick = true
+stats_and_history_graphs = true
+hide_ui_toggle = true
+desync_subsystem_diagnostics = true
+provenance = "spec"
+
+[headless_mcp_mode]
+protocol = "JSON-RPC 2.0 MCP over stdio"
+crate = "rw-headless"
+tools = [
+  "close_match",
+  "create_match",
+  "inspect_map",
+  "inspect_state",
+  "issue_commands",
+  "load_match",
+  "render_frame",
+  "save_match",
+  "step_ticks",
+  "verify_replay",
+]
+resources = [
+  "rw://catalog",
+  "rw://controls",
+  "rw://modding-api",
+  "rw://typedefs.d.luau",
+]
+target_soak_speed_small_min_x = 500
+target_soak_speed_10p_min_x = 20
+max_headless_ram_mb = 64

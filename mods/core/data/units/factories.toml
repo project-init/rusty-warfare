@@ -1,0 +1,367 @@
+# Rusty Warfare Core — Factories Roster
+# Core factory structure stats sourced from `tests/parity/specs/units_roster.toml` & `economy.toml`.
+
+# Core factory stats
+[[units]]
+code_name = "land_factory_t1"
+builtin_building_contact = true
+role = "factory"
+tech_tier = 1
+tech_level = 1
+is_structure = true
+footprint_tiles = [3, 3]
+construction_padding = [0, 0, 0, 2]
+display_name = "Land Factory (T1) — Chassis Foundry Mk.I"
+move_domain = "land"
+max_hp = 1200
+cost_credits = 700
+build_time_seconds = 16.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.50
+sight_range = 15.0
+can_produce = ["builder", "tank", "hovertank", "artillery", "scout"]
+upgrade_to = ["land_factory_t2"]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.00
+trail_style = "None"
+strategic_icon = "Factory"
+scale = 1.25
+
+# Core factory stats
+[[units]]
+code_name = "land_factory_t2"
+builtin_building_contact = true
+upgrade_rate = 0.0004
+role = "factory"
+tech_tier = 2
+tech_level = 1
+show_in_editor = false
+is_structure = true
+footprint_tiles = [3, 3]
+construction_padding = [0, 0, 0, 2]
+display_name = "Land Factory (T2) — Chassis Foundry Mk.II"
+move_domain = "land"
+max_hp = 1200
+cost_credits = 2000
+cumulative_cost = 2700
+build_time_seconds = 41.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.50
+sight_range = 15.0
+direct_build_time_seconds = 33.333333
+can_produce = [
+    "builder",
+    "tank",
+    "hovertank",
+    "artillery",
+    "scout",
+    "landing_craft",
+    "heavy_tank",
+    "heavy_hovertank",
+    "plasma_tank",
+    "laser_tank",
+    "aa_missile_tank",
+    "heavy_artillery",
+    "combat_engineer",
+    "mammoth_tank",
+]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Factory"
+scale = 1.25
+
+# Core factory stats
+[[units]]
+code_name = "air_factory_t1"
+builtin_building_contact = true
+role = "factory"
+tech_tier = 1
+tech_level = 1
+is_structure = true
+footprint_tiles = [3, 3]
+construction_padding = [0, 0, 0, 1]
+display_name = "Air Factory (T1) — Aero-Pad Mk.I"
+move_domain = "land"
+max_hp = 1000
+cost_credits = 1000
+build_time_seconds = 16.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.50
+sight_range = 15.0
+can_produce = ["light_gunship", "interceptor", "helicopter"]
+upgrade_to = ["air_factory_t2"]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#A855F7"
+emissive_intensity = 1.00
+trail_style = "None"
+strategic_icon = "Factory"
+scale = 1.25
+
+# Core factory stats
+[[units]]
+code_name = "air_factory_t2"
+builtin_building_contact = true
+upgrade_rate = 0.0004
+role = "factory"
+tech_tier = 2
+tech_level = 1
+show_in_editor = false
+is_structure = true
+footprint_tiles = [3, 3]
+construction_padding = [0, 0, 0, 1]
+display_name = "Air Factory (T2) — Aero-Pad Mk.II"
+move_domain = "land"
+max_hp = 1000
+cost_credits = 1500
+cumulative_cost = 2500
+build_time_seconds = 41.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.50
+sight_range = 15.0
+direct_build_time_seconds = 33.333333
+can_produce = [
+    "light_gunship",
+    "interceptor",
+    "helicopter",
+    "dropship",
+    "gunship",
+    "heavy_interceptor",
+    "spy_drone",
+    "amphibious_jet",
+    "missile_airship",
+    "bomber",
+    "aa_beam_gunship",
+]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#A855F7"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Factory"
+scale = 1.25
+
+# Core factory stats
+[[units]]
+code_name = "sea_factory_t1"
+builtin_building_contact = true
+role = "factory"
+tech_tier = 1
+tech_level = 1
+is_structure = true
+footprint_tiles = [3, 4]
+footprint_anchor = [1, 1]
+origin_half_tiles = [1, 1]
+construction_padding = [1, 0, 1, 2]
+display_name = "Sea Factory (T1) — Drydock Slip Mk.I"
+move_domain = "naval"
+max_hp = 1000
+cost_credits = 1000
+build_time_seconds = 23.81
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 2.25
+sight_range = 15.0
+can_produce = [
+    "builder_ship",
+    "gunboat",
+    "underwater_probe",
+    "attack_submarine",
+    "missile_ship",
+    "battleship",
+    "landing_craft",
+]
+upgrade_to = ["sea_factory_t2"]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#0EA5E9"
+emissive_intensity = 1.00
+trail_style = "None"
+strategic_icon = "Factory"
+scale = 1.25
+
+# Core factory stats
+[[units]]
+code_name = "sea_factory_t2"
+builtin_building_contact = true
+upgrade_rate = 0.0004
+role = "factory"
+tech_tier = 2
+tech_level = 1
+show_in_editor = false
+is_structure = true
+footprint_tiles = [3, 4]
+footprint_anchor = [1, 1]
+origin_half_tiles = [1, 1]
+construction_padding = [1, 0, 1, 2]
+display_name = "Sea Factory (T2) — Drydock Slip Mk.II"
+move_domain = "naval"
+max_hp = 1000
+cost_credits = 2000
+cumulative_cost = 3000
+build_time_seconds = 41.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 2.25
+sight_range = 15.0
+direct_build_time_seconds = 47.616667
+can_produce = [
+    "builder_ship",
+    "gunboat",
+    "underwater_probe",
+    "attack_submarine",
+    "missile_ship",
+    "battleship",
+    "landing_craft",
+    "heavy_aa_ship",
+    "heavy_sub",
+    "heavy_battleship",
+    "heavy_missile_ship",
+    "nautilus",
+    "carrier",
+]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#0EA5E9"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Factory"
+scale = 1.25
+
+# Core factory stats
+[[units]]
+code_name = "mech_factory_t1"
+role = "factory"
+tech_tier = 1
+tech_level = 1
+is_structure = true
+footprint_tiles = [3, 3]
+construction_padding = [0, 0, 0, 2]
+display_name = "Mech Factory (T1) — Walker Gantry Mk.I"
+move_domain = "land"
+max_hp = 1800
+cost_credits = 1000
+build_time_seconds = 16.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.75
+sight_range = 15.0
+can_produce = ["builder", "basic_mech", "anti_air_mech", "artillery_mech", "mobile_turret"]
+upgrade_to = ["mech_factory_t2"]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#F97316"
+emissive_intensity = 1.00
+trail_style = "None"
+strategic_icon = "Factory"
+scale = 1.25
+
+# Core factory stats
+[[units]]
+code_name = "mech_factory_t2"
+upgrade_rate = 0.0004
+role = "factory"
+tech_tier = 2
+tech_level = 2
+show_in_editor = false
+is_structure = true
+footprint_tiles = [3, 3]
+construction_padding = [0, 0, 0, 2]
+display_name = "Mech Factory (T2) — Walker Gantry Mk.II"
+move_domain = "land"
+max_hp = 3100
+cost_credits = 4000
+cumulative_cost = 5000
+build_time_seconds = 41.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.75
+sight_range = 15.0
+direct_build_time_seconds = 66.666667
+can_produce = [
+    "builder",
+    "basic_mech",
+    "anti_air_mech",
+    "artillery_mech",
+    "mobile_turret",
+    "mech_engineer",
+    "minigun_mech",
+    "tesla_mech",
+    "plasma_mech",
+    "heavy_anti_air_mech",
+    "flame_mech",
+]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#F97316"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Factory"
+scale = 1.25
+
+# Experimental Factory ($11000, 3200 HP, 47.62s)
+[[units]]
+code_name = "experimental_factory"
+builtin_building_contact = true
+extra_exit_ticks = 40
+role = "factory"
+tech_tier = 3
+tech_level = 1
+is_structure = true
+footprint_tiles = [5, 5]
+construction_padding = [0, 0, 0, 2]
+display_name = "Experimental Factory — Black-Site Mega-Foundry"
+move_domain = "land"
+max_hp = 3200
+cost_credits = 11000
+build_time_seconds = 47.62
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 2.75
+sight_range = 15.0
+direct_build_time_seconds = 95.233333
+can_produce = [
+    "combat_engineer",
+    "experimental_tank",
+    "shielded_hovertank",
+    "fire_bee",
+    "flying_fortress",
+    "nautilus",
+    "experimental_spider",
+    "modular_spider",
+    "support_hovertank",
+]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF2A6D"
+emissive_intensity = 1.45
+trail_style = "None"
+strategic_icon = "Factory"
+scale = 1.85

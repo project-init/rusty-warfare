@@ -1,0 +1,509 @@
+# Per-update work fractions for products whose reciprocal is not an integer.
+# Integer-duration products use the registry's ordinary reciprocal.
+["core:anti_air_mech"]
+build_rate = 0.0017
+reverse_speed_percentage = 1.0
+turret_rotate_with_body = false
+motion = { speed_px = 0.8, turn_rate_deg = 7.0, turn_accel_deg = 0.5, accel = 0.07, decel = 0.17, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+turrets.torso_pivot = { turn_speed_deg = 4.5 }
+turrets.missile_pod = { turn_speed_deg = 4.0 }
+rig.limbs.leg1 = { x = -8.0, y = 0.0, speed = 2.8, warmup = 6.0, turn_rate = 7.0, height_speed = 0.65, reset_angle = 25.0, hold = 5.0, neighbor_hold = 20.0, prediction = 0.8, landing_effect = false, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 8.0, neighbors = ["leg1"] }
+["core:artillery"]
+build_rate = 0.0014
+motion = { speed_px = 0.9, turn_rate_deg = 1.7, turn_accel_deg = 0.05, accel = 0.05, decel = 0.12, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+["core:artillery_mech"]
+build_rate = 0.0006
+reverse_speed_percentage = 1.0
+turret_rotate_with_body = false
+motion = { speed_px = 0.6, turn_rate_deg = 5.0, turn_accel_deg = 0.5, accel = 0.07, decel = 0.17, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+rig.limbs.leg1 = { x = -15.0, y = 0.0, speed = 2.1, turn_rate = 7.0, height_speed = 0.8, reset_angle = 25.0, hold = 21.0, neighbor_hold = 36.0, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 15.0, y = 0.0, neighbors = ["leg1"] }
+["core:basic_mech"]
+turrets.torso_gun = { stationary_only = true, sweep = [20, 100, 0.3, 50] }
+build_rate = 0.0012
+reverse_speed_percentage = 1.0
+turret_rotate_with_body = false
+motion = { speed_px = 0.8, turn_rate_deg = 7.0, turn_accel_deg = 0.5, accel = 0.07, decel = 0.07, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+rig.limbs.leg1 = { x = -8.0, y = 0.0, speed = 2.8, warmup = 6.0, turn_rate = 7.0, height_speed = 0.65, reset_angle = 25.0, hold = 5.0, neighbor_hold = 20.0, prediction = 0.8, landing_effect = false, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 8.0, neighbors = ["leg1"] }
+["core:carrier"]
+interceptor_mount_px = [0,-20,1]
+build_rate = 0.00026
+reverse_speed_percentage = 1.0
+anti_nuke_build_rate = 0.00025
+factory_speed = 2.0
+resource_multiplier = 0
+tool = { forward = -32, right = -16, speed = 1.5 }
+motion = { speed_px = 0.5, turn_rate_deg = 0.7, turn_accel_deg = 0.05, accel = 0.02, decel = 0.05, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+turrets.flak_pivot = { reset = false, idle_spin_deg = 0.5, turn_speed_deg = 1.5 }
+["core:heavy_anti_air_mech"]
+build_rate = 0.0006
+# Built-in hulls have base level in the field, independent of menu tier.
+motion = { speed_px = 0.61, turn_rate_deg = 1.0, turn_accel_deg = 0.5, accel = 0.07, decel = 0.17, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+rig.limbs.leg1 = { x = -18.0, y = 15.0, speed = 2.9, turn_rate = 7.0, reset_angle = 25.0, hold = 5.0, neighbor_hold = 19.0, prediction = 0.7, landing_effect = false, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 18.0, y = 15.0, neighbors = ["leg1"] }
+rig.limbs.leg3 = { copy_from = 1, x = -18.0, y = -15.0, neighbors = ["leg4"] }
+rig.limbs.leg4 = { copy_from = 1, x = 18.0, y = -15.0, neighbors = ["leg3"] }
+["core:amphibious_jet"]
+construction_level = 1
+turret_rotate_with_body = false
+motion = { speed_px = 1.4, turn_rate_deg = 3.8, turn_accel_deg = 0.3, accel = 0.03, decel = 0.1, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+["core:heavy_hovertank"]
+construction_level = 1
+motion = { speed_px = 0.7, turn_rate_deg = 20.0, turn_accel_deg = -1.0, accel = 0.06, decel = 0.09, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+turrets.heavy_hover_gun = { turn_speed_deg = 2.4 }
+["core:heavy_tank"]
+construction_level = 1
+build_rate = 0.0011
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.8, turn_rate_deg = 1.9, turn_accel_deg = 0.2, accel = 0.05, decel = 0.1, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+["core:landing_craft"]
+build_rate = 0.003
+motion = { speed_px = 0.9, turn_rate_deg = 1.4, turn_accel_deg = 0.1, accel = 0.03, decel = 0.05, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+cargo_exit = { additive_exit = true, forward = 7.0, right = 0.0, facing_delta = -180.0, alternating_side = 9.0, move_distance = 70.0, move_from_carrier = false, fan_angle = 9.0, dropship_x_both = false, reset_turrets = true, require_low_altitude = false, require_water = false, forbid_water = true, interval_ticks = 30 }
+hover_bob = { base_px = 3.0, amp_px = 1.5, phase_step_deg = 4.0, rate_px = 0.1 }
+["core:laser_tank"]
+build_rate = 0.0013
+reverse_speed_percentage = 0.75
+motion = { speed_px = 0.6, turn_rate_deg = 1.8, turn_accel_deg = 0.5, accel = 0.07, decel = 0.17, reverse_pct = 0.75, gliding = false, independent_bearing = false }
+["core:mammoth_tank"]
+build_rate = 0.0006
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.6, turn_rate_deg = 1.4, turn_accel_deg = 0.15, accel = 0.04, decel = 0.06, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+["core:minigun_mech"]
+build_rate = 0.0006
+reverse_speed_percentage = 1.0
+turret_rotate_with_body = false
+motion = { speed_px = 0.6, turn_rate_deg = 5.0, turn_accel_deg = 0.5, accel = 0.07, decel = 0.17, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+rig.limbs.leg1 = { x = -15.0, y = 0.0, speed = 2.1, turn_rate = 7.0, height_speed = 0.8, reset_angle = 25.0, hold = 21.0, neighbor_hold = 36.0, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 15.0, y = 0.0, neighbors = ["leg1"] }
+["core:mobile_turret"]
+deploy_heading = 0.0
+turrets.bunker_cannon = { deployed_reset = false, stationary_only = true, sweep = [20, 210, 0.2, 50] }
+build_rate = 0.0006
+deploy_rate = 0.006
+undeploy_rate = 0.010
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.4, turn_rate_deg = 1.0, turn_accel_deg = 0.5, accel = 0.07, decel = 0.17, reverse_pct = 1.0, gliding = true, independent_bearing = true }
+rig.limbs.leg1 = { x = -22.0, y = 15.0, speed = 1.9, warmup = 6.0, turn_rate = 7.0, reset_angle = 25.0, hold = 5.0, neighbor_hold = 19.0, prediction = 0.7, landing_effect = false, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 22.0, y = 15.0, neighbors = ["leg1"] }
+rig.limbs.leg3 = { copy_from = 1, x = -22.0, y = -15.0, neighbors = ["leg4"] }
+rig.limbs.leg4 = { copy_from = 1, x = 22.0, y = -15.0, neighbors = ["leg3"] }
+["core:nautilus"]
+interceptor_mount_px = [7,20,1]
+cargo_policy = { movements = ["water", "hover", "over_cliff_water"] }
+submerged_cargo_policy = { movements = ["water", "hover", "over_cliff_water"], required_tags = ["nonexistent"] }
+build_rate = 0.0003
+anti_nuke_build_rate = 0.00025
+factory_speed = 2.0
+embark_on_produce_on_land = true
+motion = { speed_px = 0.35, turn_rate_deg = 0.5, turn_accel_deg = 0.2, accel = 0.05, decel = 0.05, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+cargo_exit = { forward = 30.0, right = 0.0, facing_delta = 0.0, alternating_side = 7.0, move_distance = 110.0, move_from_carrier = false, fan_angle = 7.0, dropship_x_both = false, reset_turrets = true, require_low_altitude = false, require_water = true, forbid_water = false, allow_moving_unload = true, interval_ticks = 30 }
+rig.limbs.leg1 = { x = -20.0, y = 0.0, speed = 1.5, reset_angle = 20.0, hold = 10.0, neighbor_hold = 20.0 }
+rig.limbs.leg2 = { copy_from = 1, x = 20.0, y = 0.0 }
+rig.limbs.leg3 = { copy_from = 1, x = -20.0, y = 34.0 }
+rig.limbs.leg4 = { copy_from = 1, x = 20.0, y = 34.0 }
+rig.limbs.leg5 = { copy_from = 1, x = -14.0, y = -25.0 }
+rig.limbs.leg6 = { copy_from = 1, x = 14.0, y = -25.0 }
+water_rig.limbs.leg1 = { x = -6.0, y = 0.0, speed = 0.3, reset_angle = 20.0, hold = 10.0, neighbor_hold = 20.0, locked = true }
+water_rig.limbs.leg2 = { copy_from = 1, x = 6.0, y = 0.0 }
+water_rig.limbs.leg3 = { copy_from = 1, x = -6.0, y = 34.0 }
+water_rig.limbs.leg4 = { copy_from = 1, x = 6.0, y = 34.0 }
+water_rig.limbs.leg5 = { copy_from = 1, x = -4.0, y = -25.0 }
+water_rig.limbs.leg6 = { copy_from = 1, x = 4.0, y = -25.0 }
+submerged_rig_none = true
+["core:plasma_mech"]
+build_rate = 0.0006
+reverse_speed_percentage = 1.0
+turret_rotate_with_body = false
+motion = { speed_px = 0.6, turn_rate_deg = 5.0, turn_accel_deg = 0.5, accel = 0.07, decel = 0.17, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+rig.limbs.leg1 = { x = -20.0, y = 0.0, speed = 1.9, warmup = 6.0, turn_rate = 7.0, height_speed = 0.7, reset_angle = 25.0, hold = 22.0, neighbor_hold = 42.0, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 20.0, y = 0.0, neighbors = ["leg1"] }
+["core:plasma_tank"]
+build_rate = 0.0009
+reverse_speed_percentage = 0.75
+motion = { speed_px = 0.8, turn_rate_deg = 3.4, turn_accel_deg = 0.1, accel = 0.05, decel = 0.1, reverse_pct = 0.75, gliding = false, independent_bearing = false }
+["core:scout"]
+build_rate = 0.0015
+turret_rotate_with_body = false
+motion = { speed_px = 1.0, turn_rate_deg = 2.4, turn_accel_deg = 0.2, accel = 0.03, decel = 0.06, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+["core:tesla_mech"]
+build_rate = 0.0006
+reverse_speed_percentage = 1.0
+turret_rotate_with_body = false
+motion = { speed_px = 0.71, turn_rate_deg = 1.0, turn_accel_deg = 0.5, accel = 0.07, decel = 0.17, reverse_pct = 1.0, gliding = true, independent_bearing = true }
+rig.limbs.leg1 = { x = -20.0, y = 22.0, speed = 2.4, warmup = 1.8, turn_rate = 7.0, height_speed = 0.7, reset_angle = 25.0, hold = 22.0, neighbor_hold = 45.0, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 20.0, y = 22.0, neighbors = ["leg1"] }
+rig.limbs.leg3 = { copy_from = 1, x = -20.0, y = -22.0, neighbors = ["leg4"] }
+rig.limbs.leg4 = { copy_from = 1, x = 20.0, y = -22.0, neighbors = ["leg3"] }
+
+["core:extractor_t1"]
+hide_scorch_mark = true
+["core:extractor_t2"]
+hide_scorch_mark = true
+["core:extractor_t3"]
+hide_scorch_mark = true
+["core:extractor_reinforced"]
+hide_scorch_mark = true
+revert_rate = 0.003
+["core:extractor_overclocked"]
+hide_scorch_mark = true
+revert_seconds = 50.0
+
+# Positions and distances in pixels, angles in degrees.
+["core:mech_factory_t1"]
+exit = { y = -1, distance = 120 }
+["core:mech_factory_t2"]
+exit = { y = -1, distance = 120 }
+["core:bug_nest"]
+exit = { y = -1, distance = 70 }
+soft_collision_on_all = 3
+["core:flying_fortress"]
+exit = { y = 10, distance = 140, direction = 0 }
+lift = {}
+start_falling_when_starting_unit = true
+soft_collision_on_all = 3
+motion = { speed_px = 1.1, turn_rate_deg = 1.3, turn_accel_deg = 0.05, accel = 0.01, decel = 0.01, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+cargo_exit = { forward = 10.0, right = 0.0, facing_delta = 0.0, alternating_side = 7.0, move_distance = 140.0, move_from_carrier = false, fan_angle = 7.0, dropship_x_both = false, reset_turrets = true, require_low_altitude = false, require_water = false, forbid_water = true, interval_ticks = 30 }
+
+["core:bug_spore"]
+tool = { body = true, speed = 6.5, acceleration = 0.4 }
+soft_collision_on_all = 12
+reverse_speed_percentage = 0.0
+motion = { speed_px = 1.4, turn_rate_deg = 6.5, turn_accel_deg = 0.4, accel = 0.07, decel = 0.12, reverse_pct = 0.0, gliding = true, independent_bearing = true }
+["core:bug_fly"]
+tool = { body = true, speed = 6.5, acceleration = 0.4 }
+lift = { drift = 3 }
+soft_collision_on_all = 12
+motion = { speed_px = 1.4, turn_rate_deg = 6.5, turn_accel_deg = 0.4, accel = 0.07, decel = 0.12, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+["core:builder"]
+structures_only = true
+tool = { body = true, speed = 3.8, acceleration = 0.35 }
+motion = { speed_px = 0.8, turn_rate_deg = 3.8, turn_accel_deg = 0.35, accel = 0.04, decel = 0.1, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+["core:builder_ship"]
+structures_only = true
+tool = { forward = 8, speed = 3.5, acceleration = 0.25 }
+motion = { speed_px = 0.8, turn_rate_deg = 1.9, turn_accel_deg = 0.12, accel = 0.03, decel = 0.1, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+["core:combat_engineer"]
+tool = { body = true, speed = 3.5, acceleration = 0.05 }
+turret_rotate_with_body = false
+motion = { speed_px = 1.0, turn_rate_deg = 3.5, turn_accel_deg = 0.05, accel = 0.03, decel = 0.08, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+["core:mech_engineer"]
+tool = { forward = -5, speed = 3, acceleration = 0.2 }
+soft_collision_on_all = 3
+reverse_speed_percentage = 0.2
+motion = { speed_px = 0.85, turn_rate_deg = 1.5, turn_accel_deg = 1.0, accel = 0.02, decel = 0.2, reverse_pct = 0.2, gliding = true, independent_bearing = true }
+turrets.aa_pod = { turn_speed_deg = 3.0 }
+turrets.nano_turret = { turn_speed_deg = 3.0 }
+rig.limbs.leg1 = { x = -15.0, y = 15.0, speed = 2.9, warmup = 0.5, turn_rate = 9.0, height_speed = 0.8, reset_angle = 25.0, hold = 17.0, neighbor_hold = 50.0, hard_limit = 65.0, max_moving = 2, prediction = 0.8, landing_effect = false, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 15.0, y = 15.0, neighbors = ["leg1"] }
+rig.limbs.leg3 = { copy_from = 1, x = -15.0, y = -15.0, neighbors = ["leg4"] }
+rig.limbs.leg4 = { copy_from = 1, x = 15.0, y = -15.0, neighbors = ["leg3"] }
+["core:experimental_spider"]
+tool = { forward = 18, right = 14, idle = -50, speed = 4 }
+start_falling_when_starting_unit = true
+soft_collision_on_all = 3
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.5, turn_rate_deg = 0.5, turn_accel_deg = 0.2, accel = 0.05, decel = 0.05, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+rig.limbs.leg1 = { x = -40.0, y = 0.0, speed = 2.6, warmup = 4.0, height_speed = 0.6, reset_angle = 20.0, hold = 12.0, neighbor_hold = 25.0, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 40.0, y = 0.0, neighbors = ["leg1"] }
+rig.limbs.leg3 = { copy_from = 1, x = -35.0, y = 40.0, neighbors = ["leg4"] }
+rig.limbs.leg4 = { copy_from = 1, x = 35.0, y = 40.0, neighbors = ["leg3"] }
+rig.limbs.leg5 = { copy_from = 1, x = -35.0, y = -40.0, neighbors = ["leg6"] }
+rig.limbs.leg6 = { copy_from = 1, x = 35.0, y = -40.0, neighbors = ["leg5"] }
+["core:modular_spider"]
+tool = { forward = 18, speed = 4 }
+start_falling_when_starting_unit = true
+soft_collision_on_all = 3
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.6, turn_rate_deg = 0.4, turn_accel_deg = 0.1, accel = 0.015, decel = 0.015, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+rig.limbs.leg1 = { x = -50.0, y = 20.0, speed = 2.6, warmup = 4.0, height_speed = 0.6, reset_angle = 20.0, hold = 12.0, neighbor_hold = 25.0, max_moving = 5, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 50.0, y = 20.0, neighbors = ["leg1"] }
+rig.limbs.leg3 = { copy_from = 1, x = -35.0, y = 60.0, neighbors = ["leg4"] }
+rig.limbs.leg4 = { copy_from = 1, x = 35.0, y = 60.0, neighbors = ["leg3"] }
+rig.limbs.leg5 = { copy_from = 1, x = -50.0, y = -30.0, neighbors = ["leg6"] }
+rig.limbs.leg6 = { copy_from = 1, x = 50.0, y = -30.0, neighbors = ["leg5"] }
+rig.limbs.leg7 = { copy_from = 1, x = -35.0, y = -60.0, neighbors = ["leg8"] }
+rig.limbs.leg8 = { copy_from = 1, x = 35.0, y = -60.0, neighbors = ["leg7"] }
+["core:support_hovertank"]
+interceptor_mount_px = [0,-20,1]
+deployed_contact_mass = 180000
+resource_multiplier = 0
+tool = { forward = -4, right = 18, speed = 4 }
+soft_collision_on_all = 24
+anti_nuke_build_rate = 0.00023333333
+factory_speed = 3.0
+motion = { speed_px = 0.4, turn_rate_deg = 0.8, turn_accel_deg = 0.01, accel = 0.01, decel = 0.01, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+cargo_exit = { forward = 30.0, right = 0.0, facing_delta = 0.0, alternating_side = 7.0, move_distance = 140.0, move_from_carrier = false, fan_angle = 7.0, dropship_x_both = false, reset_turrets = true, require_low_altitude = false, require_water = false, forbid_water = true, allow_moving_unload = true, interval_ticks = 30 }
+turrets.plasma_left = { turn_speed_deg = 2.0, deployed_idle_angle_deg = -40 }
+turrets.plasma_right = { turn_speed_deg = 2.0, deployed_idle_angle_deg = 40 }
+turrets.heavy_main = { turn_speed_deg = 3.0 }
+
+["core:gunship"]
+construction_level = 1
+lift = { speed = 0.1, move_height = 15, always_airborne = true }
+motion = { speed_px = 0.0, turn_rate_deg = 4.0, turn_accel_deg = 0.4, accel = 0.2, decel = 0.1, reverse_pct = 0.6, gliding = true, independent_bearing = false }
+["core:light_gunship"]
+explode_on_death = false
+build_rate = 0.003
+lift = { drift = 1 }
+soft_collision_on_all = 3
+turret_rotate_with_body = false
+motion = { speed_px = 1.1, turn_rate_deg = 99.0, turn_accel_deg = 99.0, accel = 0.02, decel = 0.06, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+["core:interceptor"]
+lift = { drift = 1 }
+soft_collision_on_all = 3
+reverse_speed_percentage = 0.75
+motion = { speed_px = 2.4, turn_rate_deg = 5.7, turn_accel_deg = 0.5, accel = 0.1, decel = 0.1, reverse_pct = 0.75, gliding = true, independent_bearing = true }
+turrets.nose_pivot = { turn_speed_deg = 5.7 }
+["core:heavy_interceptor"]
+lift = { drift = 1 }
+reverse_speed_percentage = 0.75
+motion = { speed_px = 2.5, turn_rate_deg = 5.0, turn_accel_deg = 0.3, accel = 0.07, decel = 0.1, reverse_pct = 0.75, gliding = true, independent_bearing = true }
+turrets.nose_pivot = { turn_speed_deg = 3.7 }
+["core:helicopter"]
+build_rate = 0.0012
+lift = { drift = 2 }
+soft_collision_on_all = 24
+reverse_speed_percentage = 0.1
+turret_rotate_with_body = false
+motion = { speed_px = 1.8, turn_rate_deg = 6.0, turn_accel_deg = 0.4, accel = 0.03, decel = 0.06, reverse_pct = 0.1, gliding = true, independent_bearing = true }
+turrets.main = { turn_speed_deg = 15.0 }
+["core:aa_beam_gunship"]
+turrets.prism_beam = { sweep = [20, 100, 0.4, 5], disable_sweep_on_boost = true }
+lift = { drift = 1 }
+soft_collision_on_all = 24
+motion = { speed_px = 1.0, turn_rate_deg = 1.2, turn_accel_deg = 0.04, accel = 0.015, decel = 0.015, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+["core:fire_bee"]
+lift = { drift = 2 }
+soft_collision_on_all = 24
+reverse_speed_percentage = 0.8
+turret_rotate_with_body = false
+motion = { speed_px = 1.1, turn_rate_deg = 2.0, turn_accel_deg = 0.03, accel = 0.01, decel = 0.01, reverse_pct = 0.8, gliding = true, independent_bearing = true }
+turrets.hull_pivot = { turn_speed_deg = 1.0 }
+turrets.laser_l = { turn_speed_deg = 0.8 }
+turrets.laser_r = { turn_speed_deg = 0.8 }
+turrets.rocket_1 = { turn_speed_deg = 0.8 }
+turrets.rocket_2 = { turn_speed_deg = 0.8 }
+turrets.rocket_3 = { turn_speed_deg = 0.8 }
+turrets.rocket_4 = { turn_speed_deg = 0.8 }
+turrets.rocket_5 = { turn_speed_deg = 0.8 }
+turrets.rocket_6 = { turn_speed_deg = 0.8 }
+["core:spy_drone"]
+lift = {}
+soft_collision_on_all = 12
+joins_group_formations = false
+motion = { speed_px = 2.4, turn_rate_deg = 2.3, turn_accel_deg = 0.08, accel = 0.008, decel = 0.015, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+["core:bomber"]
+lift = { only_idle = true }
+soft_collision_on_all = 24
+joins_group_formations = false
+motion = { speed_px = 0.85, turn_rate_deg = 1.2, turn_accel_deg = 0.04, accel = 0.01, decel = 0.01, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+["core:missile_airship"]
+build_rate = 0.0007
+lift = {}
+soft_collision_on_all = 24
+reverse_speed_percentage = 0.0
+turret_rotate_with_body = false
+motion = { speed_px = 1.4, turn_rate_deg = 3.6, turn_accel_deg = 0.2, accel = 0.03, decel = 0.03, reverse_pct = 0.0, gliding = true, independent_bearing = true }
+turrets.missile_rack = { turn_speed_deg = 3.9 }
+
+["core:aa_missile_tank"]
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.6, turn_rate_deg = 2.1, turn_accel_deg = 0.5, accel = 0.06, decel = 0.17, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+turrets.main_pivot = { reset = false, idle_spin_deg = 1.5, turn_speed_deg = 2.5 }
+["core:battleship"]
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.8, turn_rate_deg = 1.8, turn_accel_deg = 0.08, accel = 0.03, decel = 0.1, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+["core:bug_bee"]
+soft_collision_on_all = 12
+motion = { speed_px = 1.3, turn_rate_deg = 6.5, turn_accel_deg = 0.4, accel = 0.07, decel = 0.12, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+["core:bug_extractor"]
+soft_collision_on_all = 3
+["core:bug_extractor_t2"]
+build_rate = 0.001
+soft_collision_on_all = 3
+["core:bug_generator"]
+soft_collision_on_all = 3
+["core:bug_generator_n"]
+soft_collision_on_all = 12
+reverse_speed_percentage = 0.0
+motion = { speed_px = 0.5, turn_rate_deg = 2.0, turn_accel_deg = 0.1, accel = 0.07, decel = 0.12, reverse_pct = 0.0, gliding = false, independent_bearing = false }
+rig.limbs.leg1 = { x = -6.0, y = 4.0, speed = 1.5, turn_rate = 6.0, height_speed = 0.8, reset_angle = 5.0, hold = 1.0, neighbor_hold = 1.0, landing_effect = false, neighbors = ["leg3"] }
+rig.limbs.leg2 = { copy_from = 1, x = 6.0, y = 4.0, neighbors = ["leg4"] }
+rig.limbs.leg3 = { copy_from = 1, x = -8.0, y = 0.0, neighbors = ["leg1", "leg5"] }
+rig.limbs.leg4 = { copy_from = 1, x = 8.0, y = 0.0, neighbors = ["leg2", "leg6"] }
+rig.limbs.leg5 = { copy_from = 1, x = -8.0, y = -4.0, neighbors = ["leg3"] }
+rig.limbs.leg6 = { copy_from = 1, x = 8.0, y = -4.0, neighbors = ["leg4"] }
+["core:bug_generator_n_t2"]
+upgrade_cannot_move = true
+soft_collision_on_all = 12
+reverse_speed_percentage = 0.0
+motion = { speed_px = 0.3, turn_rate_deg = 2.0, turn_accel_deg = 0.02, accel = 0.07, decel = 0.12, reverse_pct = 0.0, gliding = false, independent_bearing = false }
+rig.limbs.leg1 = { x = -8.0, y = 22.0, speed = 1.3, turn_rate = 6.0, height_speed = 0.8, reset_angle = 5.0, hold = 1.0, neighbor_hold = 1.0, landing_effect = false, neighbors = ["leg3"] }
+rig.limbs.leg2 = { copy_from = 1, x = 8.0, y = 22.0, neighbors = ["leg4"] }
+rig.limbs.leg3 = { copy_from = 1, x = -12.0, y = 15.0, neighbors = ["leg1", "leg5"] }
+rig.limbs.leg4 = { copy_from = 1, x = 12.0, y = 15.0, neighbors = ["leg2", "leg6"] }
+rig.limbs.leg5 = { copy_from = 1, x = -12.0, y = 8.0, neighbors = ["leg3"] }
+rig.limbs.leg6 = { copy_from = 1, x = 12.0, y = 8.0, neighbors = ["leg4"] }
+["core:bug_generator_t2"]
+build_rate = 0.001
+soft_collision_on_all = 3
+["core:bug_melee"]
+soft_collision_on_all = 12
+reverse_speed_percentage = 0.0
+motion = { speed_px = 1.5, turn_rate_deg = 8.5, turn_accel_deg = 0.5, accel = 0.07, decel = 0.12, reverse_pct = 0.0, gliding = true, independent_bearing = true }
+["core:bug_melee_large"]
+soft_collision_on_all = 12
+reverse_speed_percentage = 0.0
+motion = { speed_px = 1.7, turn_rate_deg = 8.5, turn_accel_deg = 0.5, accel = 0.07, decel = 0.12, reverse_pct = 0.0, gliding = true, independent_bearing = true }
+["core:bug_melee_small"]
+soft_collision_on_all = 12
+reverse_speed_percentage = 0.0
+motion = { speed_px = 1.4, turn_rate_deg = 8.5, turn_accel_deg = 0.5, accel = 0.07, decel = 0.12, reverse_pct = 0.0, gliding = true, independent_bearing = true }
+["core:bug_melee_t31"]
+reverse_speed_percentage = 0.0
+motion = { speed_px = 1.4, turn_rate_deg = 3.1, turn_accel_deg = 0.3, accel = 0.07, decel = 0.12, reverse_pct = 0.0, gliding = true, independent_bearing = true }
+rig.limbs.leg1 = { x = -20.0, y = 20.0, speed = 3.4, height_speed = 0.8, reset_angle = 5.0, hold = 11.0, neighbor_hold = 13.0, hard_limit = 22.0, neighbors = ["leg2", "leg3"] }
+rig.limbs.leg2 = { copy_from = 1, x = 20.0, y = 20.0, neighbors = ["leg1", "leg4"] }
+rig.limbs.leg3 = { copy_from = 1, x = -20.0, y = -20.0, neighbors = ["leg1", "leg4"] }
+rig.limbs.leg4 = { copy_from = 1, x = 20.0, y = -20.0, neighbors = ["leg2", "leg3"] }
+["core:bug_pickup"]
+lift = {}
+soft_collision_on_all = 12
+motion = { speed_px = 1.8, turn_rate_deg = 5.5, turn_accel_deg = 0.5, accel = 0.07, decel = 0.12, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+cargo_exit = { forward = 9.0, right = 0.0, facing_delta = 180.0, alternating_side = 7.0, move_distance = 70.0, move_from_carrier = false, fan_angle = 7.0, dropship_x_both = false, reset_turrets = true, require_low_altitude = false, require_water = false, forbid_water = true, interval_ticks = 30 }
+["core:bug_ranged"]
+soft_collision_on_all = 12
+motion = { speed_px = 1.1, turn_rate_deg = 5.5, turn_accel_deg = 0.5, accel = 0.07, decel = 0.12, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+["core:bug_ranged_t2"]
+soft_collision_on_all = 12
+motion = { speed_px = 1.1, turn_rate_deg = 2.5, turn_accel_deg = 0.5, accel = 0.04, decel = 0.12, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+rig.limbs.leg1 = { x = -25.0, y = -5.0, speed = 4.1, height_speed = 0.8, reset_angle = 20.0, hold = 18.0, neighbor_hold = 26.0, landing_effect = false, neighbors = ["leg3", "leg5"] }
+rig.limbs.leg2 = { copy_from = 1, x = 25.0, y = -5.0, neighbors = ["leg4", "leg6"] }
+rig.limbs.leg3 = { copy_from = 1, x = -20.0, y = 10.0, neighbors = ["leg1"] }
+rig.limbs.leg4 = { copy_from = 1, x = 20.0, y = 10.0, neighbors = ["leg2"] }
+rig.limbs.leg5 = { copy_from = 1, x = -20.0, y = -20.0, neighbors = ["leg1"] }
+rig.limbs.leg6 = { copy_from = 1, x = 20.0, y = -20.0, neighbors = ["leg2"] }
+["core:bug_turret"]
+soft_collision_on_all = 3
+["core:bug_wasp"]
+soft_collision_on_all = 12
+reverse_speed_percentage = 0.0
+motion = { speed_px = 1.9, turn_rate_deg = 5.5, turn_accel_deg = 0.5, accel = 0.04, decel = 0.07, reverse_pct = 0.0, gliding = true, independent_bearing = true }
+["core:experimental_tank"]
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.3, turn_rate_deg = 0.7, turn_accel_deg = 0.04, accel = 0.03, decel = 0.03, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+["core:flame_mech"]
+reverse_speed_percentage = 1.0
+turret_rotate_with_body = false
+motion = { speed_px = 0.6, turn_rate_deg = 5.0, turn_accel_deg = 0.5, accel = 0.07, decel = 0.17, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+rig.limbs.leg1 = { x = -20.0, y = 0.0, speed = 1.9, warmup = 6.0, turn_rate = 7.0, height_speed = 0.7, reset_angle = 25.0, hold = 22.0, neighbor_hold = 42.0, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 20.0, y = 0.0, neighbors = ["leg1"] }
+["core:flying_mech"]
+reverse_speed_percentage = 1.0
+turret_rotate_with_body = false
+motion = { speed_px = 0.6, turn_rate_deg = 5.0, turn_accel_deg = 0.5, accel = 0.07, decel = 0.17, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+air_form = { speed_px = 2.0, turn_rate_deg = 7.0, turn_accel_deg = 0.8, accel = 0.07, decel = 0.17, reverse_pct = 0.0, gliding = false, independent_bearing = false }
+rig.limbs.leg1 = { x = -15.0, y = 0.0, speed = 2.1, warmup = 6.0, turn_rate = 7.0, height_speed = 0.8, reset_angle = 25.0, hold = 5.0, neighbor_hold = 36.0, neighbors = ["leg2"] }
+rig.limbs.leg2 = { copy_from = 1, x = 15.0, y = 0.0, neighbors = ["leg1"] }
+["core:heavy_aa_ship"]
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.7, turn_rate_deg = 1.5, turn_accel_deg = 0.05, accel = 0.02, decel = 0.03, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+turrets.flak_pivot = { idle_spin_deg = 0.8, turn_speed_deg = 2.8 }
+["core:heavy_artillery"]
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.6, turn_rate_deg = 1.5, turn_accel_deg = 0.03, accel = 0.03, decel = 0.03, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+["core:heavy_battleship"]
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.7, turn_rate_deg = 1.0, turn_accel_deg = 0.05, accel = 0.02, decel = 0.05, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+["core:heavy_missile_ship"]
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.5, turn_rate_deg = 0.8, turn_accel_deg = 0.05, accel = 0.015, decel = 0.05, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+["core:missile_ship"]
+reverse_speed_percentage = 1.0
+motion = { speed_px = 1.2, turn_rate_deg = 1.9, turn_accel_deg = 0.2, accel = 0.05, decel = 0.1, reverse_pct = 1.0, gliding = false, independent_bearing = false }
+["core:robot_crab"]
+tool = { speed = 4 }
+reverse_speed_percentage = 0.0
+motion = { speed_px = 1.0, turn_rate_deg = 4.0, turn_accel_deg = 0.5, accel = 1.0, decel = 1.0, reverse_pct = 0.0, gliding = false, independent_bearing = false }
+rig.limbs.leg1 = { x = -13.0, y = 0.0, speed = 3.7, turn_rate = 7.0, height_speed = 1.0, hold = 5.0, neighbor_hold = 10.0, hard_limit = 28.0, max_moving = 6, prediction = 0.4, landing_effect = false, neighbors = ["leg3", "leg5"] }
+rig.limbs.leg2 = { copy_from = 1, x = 13.0, y = 0.0, neighbors = ["leg4", "leg6"] }
+rig.limbs.leg3 = { copy_from = 1, x = -13.0, y = 4.0, neighbors = ["leg1"] }
+rig.limbs.leg4 = { copy_from = 1, x = 13.0, y = 4.0, neighbors = ["leg2"] }
+rig.limbs.leg5 = { copy_from = 1, x = -13.0, y = -6.0, neighbors = ["leg1"] }
+rig.limbs.leg6 = { copy_from = 1, x = 13.0, y = -6.0, neighbors = ["leg2"] }
+["core:shielded_hovertank"]
+construction_level = 1
+reverse_speed_percentage = 1.0
+motion = { speed_px = 0.6, turn_rate_deg = 1.1, turn_accel_deg = 0.03, accel = 0.02, decel = 0.02, reverse_pct = 1.0, gliding = true, independent_bearing = true }
+hover_bob = { base_px = 4.0, amp_px = 2.0, phase_step_deg = 1.0, rate_px = 0.1 }
+
+["core:attack_submarine"]
+motion = { speed_px = 0.8, turn_rate_deg = 1.2, turn_accel_deg = 0.06, accel = 0.018, decel = 0.1, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+["core:dropship"]
+construction_level = 1
+motion = { speed_px = 2.3, turn_rate_deg = 1.4, turn_accel_deg = -1.0, accel = 0.03, decel = 0.05, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+cargo_exit = { additive_exit = true, forward = 9.0, right = 0.0, facing_delta = 180.0, alternating_side = 7.0, move_distance = 66.0, move_from_carrier = true, fan_angle = 0.0, dropship_x_both = true, reset_turrets = false, require_low_altitude = true, require_water = false, forbid_water = true, interval_ticks = 30 }
+["core:gunboat"]
+motion = { speed_px = 1.5, turn_rate_deg = 2.8, turn_accel_deg = 0.35, accel = 0.06, decel = 0.2, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+["core:heavy_sub"]
+motion = { speed_px = 0.85, turn_rate_deg = 1.5, turn_accel_deg = 0.05, accel = 0.015, decel = 0.05, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+submerge_bob = { target_px = -8.0, drift_px = 0.3, falling_accel = 0.03 }
+["core:hovertank"]
+motion = { speed_px = 1.0, turn_rate_deg = 180.0, turn_accel_deg = 0.5, accel = 0.04, decel = 0.09, reverse_pct = 0.6, gliding = true, independent_bearing = true }
+["core:ladybug"]
+motion = { speed_px = 1.7, turn_rate_deg = 5.5, turn_accel_deg = -1.0, accel = 0.07, decel = 0.12, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+["core:mega_tank"]
+build_rate = 0.0015
+motion = { speed_px = 0.8, turn_rate_deg = 1.2, turn_accel_deg = -1.0, accel = 0.05, decel = 0.1, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+turrets.main_cannon = { turn_speed_deg = 2.0 }
+turrets.aa_launcher = { turn_speed_deg = 2.0 }
+["core:tank"]
+motion = { speed_px = 1.1, turn_rate_deg = 4.1, turn_accel_deg = 0.25, accel = 0.07, decel = 0.17, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+["core:tank_destroyer"]
+build_rate = 0.003
+motion = { speed_px = 1.0, turn_rate_deg = 1.9, turn_accel_deg = -1.0, accel = 0.07, decel = 0.12, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+["core:underwater_probe"]
+motion = { speed_px = 0.7, turn_rate_deg = 2.5, turn_accel_deg = 0.05, accel = 0.02, decel = 0.03, reverse_pct = 0.6, gliding = false, independent_bearing = false }
+submerge_bob = { target_px = -8.0, drift_px = 0.4, falling_accel = 0.03 }
+["core:nuke_launcher"]
+nuke_build_rate = 0.0003
+["core:anti_nuke_defense"]
+anti_nuke_build_rate = 0.0007
+["core:experimental_factory"]
+build_rate = 0.00035
+construction_level = 2
+["core:sea_factory_t1"]
+build_rate = 0.0007
+["core:sea_factory_t2"]
+build_rate = 0.0007
+construction_level = 2
+["core:fabricator_t3"]
+build_rate = 0.0003
+["core:watch_tower_t2"]
+build_rate = 0.0003
+["core:wall_v"]
+build_rate = 0.003
+["core:supply_depot_t2"]
+build_rate = 0.001
+["core:flak_turret"]
+turrets.flak_pivot = { reset = false, idle_spin_deg = 0.5, turn_speed_deg = 6.0 }
+["core:aa_turret_t1"]
+turrets.main = { idle_spin_deg = 0.8, turn_speed_deg = 6.0 }
+["core:aa_turret_t2"]
+turrets.aa_pivot = { idle_spin_deg = 0.8, turn_speed_deg = 6.0 }
+["core:aa_turret_t3"]
+turrets.aa_pivot = { idle_spin_deg = 0.8, turn_speed_deg = 6.0 }
+["core:lightning_turret_t1"]
+turrets.main = { idle_spin_deg = 0.8, turn_speed_deg = 3.0 }
+["core:lightning_turret_t2"]
+turrets.main = { idle_spin_deg = 0.8, turn_speed_deg = 3.0 }
+
+["core:turret_t1"]
+turrets.main = { reset = true, sweep = [20, 210, 0.2, 20] }
+["core:turret_t2"]
+turrets.main = { reset = true, sweep = [20, 120, 0.2, 5] }
+["core:turret_t3"]
+turrets.hyper_rail = { reset = true, sweep = [30, 60, 0.5, 5] }

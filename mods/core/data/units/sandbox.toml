@@ -1,0 +1,336 @@
+# Rusty Warfare Core — Playable Spawned (`robot_crab`) & Sandbox/Editor Roster
+# Core sandbox unit stats.
+
+# Playable skirmish unit spawned by Nautilus `launch_scout_bot` (2 ballistic pods, 2000t timed lifetime)
+[[units]]
+code_name = "robot_crab"
+contact_mass = 0.5
+role = "combat"
+tech_tier = 1
+tech_level = 1
+show_in_editor = false
+reclaim_price = 0
+move_acceleration = 1.0
+move_deceleration = 1.0
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Robot Crab — Abyssal Micro-Walker"
+move_domain = "amphibious"
+max_hp = 650
+cost_credits = 700
+build_time_seconds = 8.33
+move_speed = 1.00
+water_speed = 0.60
+turn_rate_deg_per_sec = 240.0
+radius = 0.55
+sight_range = 22.0
+over_cliff = true
+starter_unit_only = true
+can_reclaim = true
+can_build_structures = false
+repair_per_sec = 24.0
+build_range = 5.50
+nano_warmup_ticks = 30
+max_energy = 1.0
+energy_regen = -0.03
+energy_decay_kills_unit = true
+weapons = ["robot_crab_cannon"]
+build_power = 1
+build_power_pct = 40
+is_builder_for_victory = true
+reclaim_power_pct = 40
+[[units.turrets]]
+name = "main"
+weapon = "robot_crab_cannon"
+turn_rate_deg_per_sec = 240.0
+recoil_offset_px = -2.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 7.0
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#06B6D4"
+emissive_intensity = 1.15
+trail_style = "SlagSpark"
+strategic_icon = "Infantry"
+scale = 0.72
+
+# Sandbox/Editor Unit (`flying_mech`: landed / airborne forms)
+[[units]]
+code_name = "flying_mech"
+contact_mass = 6
+vertical_flight = true
+role = "combat"
+tech_tier = 3
+tech_level = 2
+move_acceleration = 0.07
+move_deceleration = 0.17
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 1.75
+display_name = "Flying Mech — Valkyrie Jump-Walker"
+move_domain = "land"
+max_hp = 1500
+cost_credits = 8000
+build_time_seconds = 6.67
+move_speed = 0.60
+turn_rate_deg_per_sec = 300.0
+radius = 1.25
+sight_range = 15.0
+starter_unit_only = true
+sandbox_only = true
+max_energy = 4.0
+energy_regen = 0.60
+needs_full_recharge = true
+weapons = ["flying_mech_rifle"]
+abilities = ["flying_mech_transform"]
+[[units.turrets]]
+name = "valkyrie_torso"
+offset_x = 2.45
+offset_y = 0.65
+weapon = "flying_mech_rifle"
+turn_rate_deg_per_sec = 174.0
+recoil_distance = 0.20
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#A855F7"
+emissive_intensity = 1.30
+trail_style = "ContrailCyan"
+strategic_icon = "AirFighter"
+scale = 1.10
+
+# Sandbox/Editor Unit (`laboratory`, nuke_on_death)
+[[units]]
+code_name = "laboratory"
+role = "turret"
+tech_tier = 2
+tech_level = 2
+footprint_tiles = [5, 5]
+origin_half_tiles = [1, 0]
+display_name = "Laboratory — Black-Site Reactor Lab"
+move_domain = "land"
+max_hp = 4000
+cost_credits = 4000
+build_time_seconds = 3.33
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 2.50
+sight_range = 15.0
+is_structure = true
+starter_unit_only = true
+sandbox_only = true
+nuke_on_death = true
+nuke_on_death_damage = 5400
+nuke_on_death_radius = 12.5
+direct_build_time_seconds = 6.666667
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF1E56"
+emissive_intensity = 1.35
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.50
+
+# Sandbox/Editor Unit (`mega_tank`)
+[[units]]
+code_name = "mega_tank"
+contact_mass = 7
+role = "combat"
+tech_tier = 2
+tech_level = 1
+show_in_editor = false
+move_acceleration = 0.05
+move_deceleration = 0.1
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Mega Tank — Twin-Core Assault MBT"
+move_domain = "land"
+max_hp = 550
+cost_credits = 800
+build_time_seconds = 11.11
+move_speed = 0.80
+turn_rate_deg_per_sec = 72.0
+radius = 0.60
+sight_range = 15.0
+starter_unit_only = true
+sandbox_only = true
+advance_rng_on_discharge = false
+advance_rng_on_projectile = false
+weapons = ["mega_tank_cannon", "mega_tank_aa"]
+[[units.turrets]]
+name = "main_cannon"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "mega_tank_cannon"
+turn_rate_deg_per_sec = 120.0
+recoil_distance = 0.20
+barrel_y_px = 12.0
+link_reload_with = 1
+[[units.turrets]]
+name = "aa_launcher"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "mega_tank_aa"
+turn_rate_deg_per_sec = 120.0
+recoil_distance = 0.15
+link_reload_with = 0
+[units.visual]
+silhouette = "TrackedHull"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#F97316"
+emissive_intensity = 1.20
+trail_style = "SlagSpark"
+strategic_icon = "Tank"
+scale = 1.10
+
+# Sandbox/Editor Unit (`tank_destroyer`)
+[[units]]
+code_name = "tank_destroyer"
+contact_mass = 3
+role = "combat"
+tech_tier = 2
+tech_level = 1
+show_in_editor = false
+move_acceleration = 0.07
+move_deceleration = 0.12
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Tank Destroyer — Rail-Hunter TD"
+move_domain = "land"
+max_hp = 350
+cost_credits = 800
+build_time_seconds = 5.56
+move_speed = 1.00
+turn_rate_deg_per_sec = 114.0
+radius = 0.55
+sight_range = 15.0
+starter_unit_only = true
+sandbox_only = true
+weapons = ["tank_destroyer_cannon"]
+[[units.turrets]]
+name = "hunter_cannon"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "tank_destroyer_cannon"
+turn_rate_deg_per_sec = 180.0
+recoil_distance = 0.20
+barrel_y_px = 10.0
+[units.visual]
+silhouette = "TrackedHull"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF2A6D"
+emissive_intensity = 1.15
+trail_style = "SlagSpark"
+strategic_icon = "Tank"
+scale = 0.95
+
+# Sandbox/Editor Unit (`supply_depot`)
+[[units]]
+code_name = "supply_depot"
+builtin_building_contact = true
+role = "turret"
+tech_tier = 1
+tech_level = 1
+show_in_editor = false
+footprint_tiles = [2, 2]
+origin_half_tiles = [1, 1]
+display_name = "Supply Depot — Logistics Vault"
+move_domain = "land"
+max_hp = 800
+cost_credits = 1000
+build_time_seconds = 16.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.00
+sight_range = 15.0
+is_structure = true
+starter_unit_only = true
+sandbox_only = true
+upgrade_to = ["supply_depot_t2"]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FFB800"
+emissive_intensity = 1.05
+trail_style = "None"
+strategic_icon = "Resource"
+scale = 1.15
+
+# Sandbox/Editor Unit (`supply_depot_t2` upgrade: +$1000, 41.67s)
+[[units]]
+code_name = "supply_depot_t2"
+builtin_building_contact = true
+upgrade_rate = 0.0004
+role = "turret"
+tech_tier = 2
+tech_level = 1
+show_in_editor = false
+footprint_tiles = [2, 2]
+origin_half_tiles = [1, 1]
+display_name = "Supply Depot (T2) — Logistics Vault Mk.II"
+move_domain = "land"
+max_hp = 800
+cost_credits = 1000
+cumulative_cost = 2000
+declared_price = 1000
+build_time_seconds = 41.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.00
+sight_range = 15.0
+is_structure = true
+starter_unit_only = true
+sandbox_only = true
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FFD700"
+emissive_intensity = 1.25
+trail_style = "None"
+strategic_icon = "Resource"
+scale = 1.20
+
+# Sandbox/Editor Unit (`wall_v`)
+[[units]]
+code_name = "wall_v"
+builtin_building_contact = true
+role = "turret"
+tech_tier = 1
+tech_level = 1
+show_in_editor = false
+footprint_tiles = [2, 1]
+footprint_anchor = [0, 0]
+origin_half_tiles = [1, 1]
+display_name = "Wall — Blast Barricade"
+move_domain = "land"
+max_hp = 700
+cost_credits = 100
+build_time_seconds = 5.56
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.75
+sight_range = 15.0
+is_structure = true
+starter_unit_only = true
+sandbox_only = true
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#64748B"
+emissive_intensity = 0.80
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 0.85

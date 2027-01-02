@@ -1,0 +1,806 @@
+# Rusty Warfare Core — Land T2 Roster
+# Core T2 land unit stats sourced from `tests/parity/specs/units_roster.toml` & `economy.toml`.
+
+[[units]]
+code_name = "heavy_tank"
+advance_rng_on_discharge = false
+advance_rng_on_projectile = false
+steering_model = "heavy_tracked"
+contact_mass = 7
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.05
+move_deceleration = 0.1
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Heavy Tank — Vanguard MBT"
+move_domain = "land"
+max_hp = 600
+cost_credits = 800
+build_time_seconds = 15.15
+move_speed = 0.80
+turn_rate_deg_per_sec = 114.0
+radius = 0.75
+sight_range = 15.0
+weapons = ["heavy_tank_cannon", "heavy_tank_aa"]
+shield_regen_per_sec = 15.0
+[[units.turrets]]
+name = "main"
+weapon = "heavy_tank_cannon"
+turn_rate_deg_per_sec = 180.0
+turn_accel_deg = 0.12
+recoil_distance = 0.2
+barrel_y_px = 21.0
+recoil_offset_px = -2.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 12.0
+link_reload_with = 1
+[[units.turrets]]
+name = "secondary"
+weapon = "heavy_tank_aa"
+turn_rate_deg_per_sec = 180.0
+turn_accel_deg = 0.12
+offset_x = 0.0
+offset_y = 0.0
+recoil_distance = 0.12
+barrel_y_px = 21.0
+recoil_offset_px = -2.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 12.0
+link_reload_with = 0
+[units.visual]
+silhouette = "HeavyTrackedHull"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.20
+trail_style = "SlagSpark"
+strategic_icon = "Tank"
+scale = 1.00
+
+# Calibration reference: CAL-015 (provenance: verified_wiki)
+[[units]]
+code_name = "plasma_tank"
+contact_mass = 10
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.05
+move_deceleration = 0.1
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Plasma Tank — Ion-Shield Tank"
+move_domain = "land"
+max_hp = 220
+max_shield = 430
+cost_credits = 1000
+shield_regen_per_sec = 3.6
+build_time_seconds = 18.50
+move_speed = 0.80
+turn_rate_deg_per_sec = 204.0
+radius = 0.75
+sight_range = 15.0
+weapons = ["plasma_tank_cannon"]
+[[units.turrets]]
+name = "main"
+weapon = "plasma_tank_cannon"
+turn_rate_deg_per_sec = 240.0
+turn_accel_deg = 0.30
+barrel_y_px = 18.0
+warmup_ticks = 10
+recoil_offset_px = -2.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 20.0
+[units.visual]
+silhouette = "TrackedHull"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#A855F7"
+emissive_intensity = 1.20
+trail_style = "SlagSpark"
+strategic_icon = "Tank"
+scale = 1.00
+
+[[units]]
+code_name = "laser_tank"
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.07
+move_deceleration = 0.17
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Laser Tank — Lance-Beam Tank"
+move_domain = "land"
+max_hp = 400
+cost_credits = 1600
+build_time_seconds = 12.80
+move_speed = 0.60
+turn_rate_deg_per_sec = 108.0
+radius = 0.75
+sight_range = 15.0
+weapons = ["laser_tank_laser"]
+[[units.turrets]]
+name = "turret_barrel"
+parent = "turret_base"
+slave = true
+offset_fwd_tiles = 0.00
+offset_lat_tiles = 0.00
+weapon = "laser_tank_laser"
+turn_rate_deg_per_sec = 0.0
+turn_accel_deg = 1.00
+barrel_y_px = 19.0
+warmup_ticks = 60
+recoil_offset_px = -2.5
+recoil_out_ticks = 2.0
+recoil_return_ticks = 18.0
+reload_delay_ticks_f32 = 300.0
+[[units.turrets]]
+name = "turret_base"
+can_shoot = false
+offset_fwd_tiles = -0.05
+offset_lat_tiles = 0.00
+weapon = "laser_tank_laser"
+turn_rate_deg_per_sec = 180.0
+turn_accel_deg = 1.00
+barrel_y_px = 19.0
+recoil_offset_px = -0.5
+recoil_out_ticks = 2.0
+recoil_return_ticks = 18.0
+reload_delay_ticks_f32 = 300.0
+[units.visual]
+silhouette = "TrackedHull"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF2A6D"
+emissive_intensity = 1.20
+trail_style = "SlagSpark"
+strategic_icon = "Tank"
+scale = 1.00
+
+# Calibration reference: CAL-015, CAL-026 (provenance: verified_wiki)
+[[units]]
+code_name = "aa_missile_tank"
+contact_mass = 9
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.06
+move_deceleration = 0.17
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "AA Missile Tank — Aegis SAM Carrier"
+move_domain = "land"
+max_hp = 1100
+max_shield = 700
+cost_credits = 2500
+shield_regen_per_sec = 9.0
+build_time_seconds = 33.33
+move_speed = 0.60
+turn_rate_deg_per_sec = 126.0
+radius = 0.85
+sight_range = 20.0
+weapons = ["aa_missile_tank_sam"]
+[[units.turrets]]
+name = "main_pivot"
+can_shoot = false
+offset_fwd_tiles = -0.10
+offset_lat_tiles = 0.00
+weapon = "aa_missile_tank_sam"
+turn_rate_deg_per_sec = 150.0
+barrel_y_px = 1.0
+recoil_offset_px = -3.0
+recoil_out_ticks = 5.0
+recoil_return_ticks = 7.0
+reload_delay_ticks_f32 = 230.0
+[[units.turrets]]
+name = "pod_right"
+parent = "main_pivot"
+slave = true
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.35
+weapon = "aa_missile_tank_sam"
+turn_rate_deg_per_sec = 150.0
+barrel_y_px = 1.0
+warmup_ticks = 2
+reload_delay_ticks_f32 = 230.0
+[[units.turrets]]
+name = "pod_left"
+parent = "main_pivot"
+slave = true
+offset_fwd_tiles = 0.30
+offset_lat_tiles = -0.35
+weapon = "aa_missile_tank_sam"
+turn_rate_deg_per_sec = 150.0
+barrel_y_px = 1.0
+warmup_ticks = 15
+link_delay_master = 1
+reload_delay_ticks_f32 = 230.0
+[units.visual]
+silhouette = "TrackedHull"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#EC4899"
+emissive_intensity = 1.20
+trail_style = "SlagSpark"
+strategic_icon = "AntiAir"
+scale = 1.00
+
+# Calibration reference: CAL-010, CAL-011 (provenance: verified_wiki)
+[[units]]
+code_name = "heavy_artillery"
+contact_mass = 21
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.03
+move_deceleration = 0.03
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Heavy Artillery — Siege Rail-Platform"
+move_domain = "land"
+max_hp = 600
+cost_credits = 3100
+build_time_seconds = 33.33
+move_speed = 0.60
+turn_rate_deg_per_sec = 90.0
+radius = 0.95
+sight_range = 15.0
+transport_slot_cost = 1
+weapons = ["heavy_artillery_artillery"]
+laser_defense_cooldown_ticks = 1
+laser_defense_recharge_ticks = 917
+[units.laser_defense]
+radius = 4.0
+max_energy = 2
+energy_per_shot = 1
+needs_full_recharge = false
+max_energy_micros = 2000000
+energy_per_shot_micros = 1100000
+recharge_per_tick_micros = 1000
+offset_x_px = -7.0
+offset_y_px = 14.0
+barrel_px = 1.0
+[[units.turrets]]
+name = "laser_mount"
+can_shoot = false
+offset_fwd_tiles = 0.70
+offset_lat_tiles = -0.35
+weapon = "heavy_artillery_artillery"
+turn_rate_deg_per_sec = 120.0
+barrel_y_px = 1.0
+[[units.turrets]]
+name = "siege_cannon"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "heavy_artillery_artillery"
+turn_rate_deg_per_sec = 120.0
+turn_accel_deg = 0.9
+recoil_distance = 0.30
+barrel_y_px = 32.0
+recoil_offset_px = -4.0
+recoil_out_ticks = 9.0
+recoil_return_ticks = 18.0
+[units.visual]
+silhouette = "TrackedHull"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#F59E0B"
+emissive_intensity = 1.20
+trail_style = "SlagSpark"
+strategic_icon = "Artillery"
+scale = 1.00
+
+[[units]]
+code_name = "mammoth_tank"
+contact_mass = 14
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.04
+move_deceleration = 0.06
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Mammoth Tank — Voltaic Behemoth"
+move_domain = "land"
+max_hp = 2600
+cost_credits = 3900
+build_time_seconds = 27.78
+move_speed = 0.60
+turn_rate_deg_per_sec = 84.0
+radius = 1.10
+sight_range = 15.0
+weapons = ["mammoth_tank_lightning"]
+[[units.turrets]]
+name = "main_barrel"
+parent = "turret_base"
+slave = true
+offset_x = 0.00
+offset_y = 0.00
+weapon = "mammoth_tank_lightning"
+turn_rate_deg_per_sec = 0.0
+barrel_y_px = 20.0
+warmup_ticks = 30
+recoil_offset_px = -1.5
+recoil_out_ticks = 3.0
+recoil_return_ticks = 17.0
+reload_delay_ticks_f32 = 50.0
+[[units.turrets]]
+name = "turret_base"
+can_shoot = false
+offset_x = 0.00
+offset_y = 0.00
+weapon = "mammoth_tank_lightning"
+turn_rate_deg_per_sec = 150.0
+turn_accel_deg = 0.18
+turn_decel_deg = 0.35
+barrel_y_px = 20.0
+recoil_offset_px = -0.75
+recoil_out_ticks = 3.0
+recoil_return_ticks = 17.0
+reload_delay_ticks_f32 = 50.0
+[units.visual]
+silhouette = "HeavyTrackedHull"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#38BDF8"
+emissive_intensity = 1.20
+trail_style = "SlagSpark"
+strategic_icon = "Tank"
+scale = 1.00
+
+# Mech Engineer ($5000, 2000 HP, 0.85 speed, AA + self-repair + built-in fabricator)
+[[units]]
+code_name = "mech_engineer"
+contact_mass = 8
+role = "builder"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.02
+move_deceleration = 0.2
+move_sliding_mode = true
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Mech Engineer — Gantry Walker Rig"
+move_domain = "land"
+max_hp = 2000
+cost_credits = 5000
+build_time_seconds = 20.83
+move_speed = 0.85
+turn_rate_deg_per_sec = 90.0
+radius = 0.95
+sight_range = 16.0
+over_cliff = true
+income_per_sec = 1
+build_range = 7.0
+build_power = 2
+can_reclaim = true
+repair_per_sec = 18.0
+auto_repair_aura = true
+self_repair_per_sec = 4.8
+transport_slot_cost = 3
+weapons = ["mech_engineer_cannon"]
+can_build_nuke = true
+nano_warmup_ticks = 0
+can_force_nano_build = true
+produces_deployed = true
+produces_deployed_units = ["mobile_turret"]
+can_build = [
+    "extractor_t1",
+    "extractor_t2",
+    "fabricator_t1",
+    "mech_factory_t1",
+    "mech_factory_t2",
+    "air_factory_t2",
+    "sea_factory_t2",
+    "experimental_factory",
+    "turret_t1",
+    "aa_turret_t1",
+    "laser_defense_t1",
+    "repair_bay",
+    "watch_tower_t1",
+    "nuke_launcher",
+    "anti_nuke_defense",
+]
+can_produce = ["basic_mech", "anti_air_mech", "mobile_turret", "builder_ship"]
+[[units.turrets]]
+name = "aa_pod"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "mech_engineer_cannon"
+turn_rate_deg_per_sec = 180.0
+turn_accel_deg = 0.2
+barrel_x_px = -14.0
+barrel_y_px = 7.0
+recoil_distance = 0.20
+warmup_ticks = 2
+[[units.turrets]]
+name = "nano_turret"
+parent = "aa_pod"
+can_shoot = false
+is_main_nano_turret = true
+offset_fwd_tiles = -0.25
+offset_lat_tiles = 0.00
+turn_rate_deg_per_sec = 180.0
+turn_accel_deg = 0.2
+recoil_distance = 0.00
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#22C55E"
+emissive_intensity = 1.20
+trail_style = "SlagSpark"
+strategic_icon = "Builder"
+scale = 1.00
+
+# Calibration reference: CAL-013, CAL-015 (provenance: verified_wiki)
+[[units]]
+code_name = "minigun_mech"
+contact_mass = 6
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.07
+move_deceleration = 0.17
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Minigun Mech — Vulcan Riot-Mech"
+move_domain = "land"
+max_hp = 600
+max_shield = 800
+cost_credits = 5000
+shield_regen_per_sec = 4.8
+build_time_seconds = 27.78
+move_speed = 0.60
+turn_rate_deg_per_sec = 300.0
+radius = 1.15
+sight_range = 20.0
+over_cliff = true
+weapons = ["minigun_mech_cannon"]
+[[units.turrets]]
+name = "rotary_torso"
+can_shoot = false
+offset_x = 0.00
+offset_y = 0.00
+weapon = "minigun_mech_cannon"
+turn_rate_deg_per_sec = 174.0
+turn_accel_deg = 0.30
+recoil_distance = 0.00
+[[units.turrets]]
+name = "rotary_gun"
+parent = "rotary_torso"
+slave = true
+offset_fwd_tiles = 1.30
+offset_lat_tiles = 0.30
+weapon = "minigun_mech_cannon"
+turn_rate_deg_per_sec = 240.0
+turn_accel_deg = 1.00
+recoil_distance = 0.00
+warmup_ticks = 200
+warmup_no_reset = true
+warmup_calldown_pct = 100
+warmup_calldown_rate = 1.0
+warmup_shoot_delay_transfer = 19.0
+reload_delay_ticks_f32 = 34.0
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#F97316"
+emissive_intensity = 1.20
+trail_style = "PlasmaExhaust"
+strategic_icon = "Tank"
+scale = 1.00
+
+# Tesla Mech ($5200, 0.70 speed)
+[[units]]
+code_name = "tesla_mech"
+contact_mass = 6
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.07
+move_deceleration = 0.17
+move_sliding_mode = true
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Tesla Mech — Arc-Shock Colossus"
+move_domain = "land"
+max_hp = 2000
+cost_credits = 5200
+build_time_seconds = 27.78
+move_speed = 0.71
+turn_rate_deg_per_sec = 60.0
+radius = 1.25
+sight_range = 15.0
+over_cliff = true
+transport_slot_cost = 2
+weapons = ["tesla_mech_lightning"]
+[[units.turrets]]
+name = "torso_pivot"
+can_shoot = false
+offset_x = 0.00
+offset_y = 0.00
+weapon = "tesla_mech_lightning"
+turn_rate_deg_per_sec = 198.0
+turn_accel_deg = 0.22
+turn_decel_deg = 0.30
+barrel_y_px = 20.0
+recoil_distance = 0.00
+recoil_offset_px = -1.5
+recoil_out_ticks = 3.0
+recoil_return_ticks = 17.0
+reload_delay_ticks_f32 = 80.0
+[[units.turrets]]
+name = "arc_right"
+parent = "torso_pivot"
+slave = true
+offset_fwd_tiles = 0.65
+offset_lat_tiles = 0.80
+weapon = "tesla_mech_lightning"
+turn_rate_deg_per_sec = 300.0
+barrel_y_px = 0.0
+recoil_distance = 0.20
+warmup_ticks = 35
+warmup_calldown_pct = 30
+warmup_calldown_rate = 0.3
+reload_delay_ticks_f32 = 80.0
+[[units.turrets]]
+name = "arc_left"
+parent = "torso_pivot"
+slave = true
+offset_fwd_tiles = 0.65
+offset_lat_tiles = -0.75
+weapon = "tesla_mech_lightning"
+turn_rate_deg_per_sec = 300.0
+barrel_y_px = 0.0
+recoil_distance = 0.20
+warmup_ticks = 35
+warmup_calldown_pct = 30
+warmup_calldown_rate = 0.3
+link_delay_master = 1
+reload_delay_ticks_f32 = 80.0
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#38BDF8"
+emissive_intensity = 1.20
+trail_style = "PlasmaExhaust"
+strategic_icon = "Tank"
+scale = 1.00
+
+# Calibration reference: CAL-025 (provenance: verified_wiki)
+[[units]]
+code_name = "plasma_mech"
+contact_mass = 6
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.07
+move_deceleration = 0.17
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Plasma Mech — Nova-Burst Walker"
+move_domain = "land"
+max_hp = 1200
+cost_credits = 7000
+build_time_seconds = 27.78
+move_speed = 0.60
+turn_rate_deg_per_sec = 300.0
+radius = 1.25
+sight_range = 20.0
+over_cliff = true
+transport_slot_cost = 2
+max_energy = 3.0
+energy_regen = 0.66
+needs_full_recharge = true
+weapons = ["plasma_mech_cannon"]
+[[units.turrets]]
+name = "plasma_torso"
+can_shoot = false
+offset_x = 0.00
+offset_y = 0.00
+weapon = "plasma_mech_cannon"
+turn_rate_deg_per_sec = 174.0
+turn_accel_deg = 0.07
+barrel_y_px = 20.0
+recoil_distance = 0.00
+recoil_offset_px = -1.0
+recoil_out_ticks = 2.0
+recoil_return_ticks = 3.0
+reload_delay_ticks_f32 = 5.0
+[[units.turrets]]
+name = "plasma_cannon"
+parent = "plasma_torso"
+slave = true
+offset_fwd_tiles = 2.45
+offset_lat_tiles = 0.65
+weapon = "plasma_mech_cannon"
+turn_rate_deg_per_sec = 240.0
+turn_accel_deg = 1.00
+barrel_y_px = 0.0
+recoil_distance = 0.20
+warmup_ticks = 15
+reload_delay_ticks_f32 = 5.0
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#A855F7"
+emissive_intensity = 1.20
+trail_style = "PlasmaExhaust"
+strategic_icon = "Tank"
+scale = 1.00
+
+# Calibration reference: CAL-010, CAL-015, CAL-026 (provenance: verified_wiki)
+[[units]]
+code_name = "heavy_anti_air_mech"
+max_attack_range_px = 310.0
+turret_multi_targeting = true
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.07
+move_deceleration = 0.17
+move_sliding_mode = true
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Heavy Anti-Air Mech — Sky-Warden Titan"
+move_domain = "land"
+max_hp = 2500
+max_shield = 500
+cost_credits = 8500
+shield_regen_per_sec = 4.8
+build_time_seconds = 27.78
+move_speed = 0.61
+turn_rate_deg_per_sec = 60.0
+radius = 1.10
+sight_range = 15.0
+over_cliff = true
+transport_slot_cost = 2
+weapons = ["heavy_aa_mech_flak", "heavy_aa_mech_gun"]
+[[units.turrets]]
+name = "coax_gun"
+offset_fwd_tiles = 0.65
+offset_lat_tiles = 0.25
+idle_angle_deg = -90
+weapon = "heavy_aa_mech_gun"
+turn_rate_deg_per_sec = 180.0
+recoil_distance = 0.12
+barrel_y_px = 20.0
+limiting_range_px = 170.0
+recoil_offset_px = -1.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 6.0
+reload_delay_ticks_f32 = 90.0
+[[units.turrets]]
+name = "flak_pivot"
+can_shoot = false
+offset_fwd_tiles = -0.60
+offset_lat_tiles = 0.00
+weapon = "heavy_aa_mech_flak"
+turn_rate_deg_per_sec = 270.0
+turn_accel_deg = 0.30
+recoil_distance = 0.00
+barrel_y_px = 20.0
+recoil_offset_px = -2.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 12.0
+reload_delay_ticks_f32 = 130.0
+[[units.turrets]]
+name = "flak_right"
+parent = "flak_pivot"
+slave = true
+offset_fwd_tiles = 0.75
+offset_lat_tiles = 0.65
+weapon = "heavy_aa_mech_flak"
+turn_rate_deg_per_sec = 240.0
+turn_accel_deg = 1.00
+recoil_distance = 0.25
+barrel_y_px = 0.0
+warmup_ticks = 2
+reload_delay_ticks_f32 = 130.0
+[[units.turrets]]
+name = "flak_left"
+parent = "flak_pivot"
+slave = true
+offset_fwd_tiles = 0.75
+offset_lat_tiles = -0.65
+weapon = "heavy_aa_mech_flak"
+turn_rate_deg_per_sec = 240.0
+turn_accel_deg = 1.00
+recoil_distance = 0.25
+barrel_y_px = 0.0
+warmup_ticks = 20
+link_delay_master = 2
+reload_delay_ticks_f32 = 130.0
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#EC4899"
+emissive_intensity = 1.20
+trail_style = "PlasmaExhaust"
+strategic_icon = "AntiAir"
+scale = 1.00
+
+# Calibration reference: CAL-010 (provenance: verified_wiki)
+[[units]]
+code_name = "flame_mech"
+contact_mass = 6
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.07
+move_deceleration = 0.17
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Flame Mech — Pyro-Juggernaut"
+move_domain = "land"
+max_hp = 4500
+cost_credits = 12000
+build_time_seconds = 33.33
+move_speed = 0.60
+turn_rate_deg_per_sec = 300.0
+radius = 1.25
+sight_range = 15.0
+over_cliff = true
+transport_slot_cost = 2
+self_repair_per_sec = 3.6
+weapons = ["flame_mech_flamer"]
+[[units.turrets]]
+name = "torso_pivot"
+can_shoot = false
+offset_x = 0.00
+offset_y = 0.00
+weapon = "flame_mech_flamer"
+turn_rate_deg_per_sec = 174.0
+turn_accel_deg = 0.17
+turn_decel_deg = 0.35
+recoil_distance = 0.00
+[[units.turrets]]
+name = "left_flamer"
+parent = "torso_pivot"
+slave = true
+offset_fwd_tiles = 1.50
+offset_lat_tiles = 0.75
+weapon = "flame_mech_flamer"
+arc_degrees = 90.0
+turn_rate_deg_per_sec = 480.0
+turn_accel_deg = 1.00
+recoil_distance = 0.00
+reload_delay_ticks_f32 = 5.0
+[[units.turrets]]
+name = "right_flamer"
+parent = "torso_pivot"
+slave = true
+offset_fwd_tiles = 1.50
+offset_lat_tiles = -0.75
+weapon = "flame_mech_flamer"
+arc_degrees = 90.0
+turn_rate_deg_per_sec = 480.0
+turn_accel_deg = 1.00
+recoil_distance = 0.00
+reload_delay_ticks_f32 = 5.0
+warmup_ticks = 1
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF6B00"
+emissive_intensity = 1.20
+trail_style = "PlasmaExhaust"
+strategic_icon = "Tank"
+scale = 1.00

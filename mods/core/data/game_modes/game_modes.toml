@@ -1,0 +1,147 @@
+# Rusty Warfare Core — Skirmish, Multiplayer & Sandbox Game Modes
+# Encodes core economy & ruleset constants from
+# `tests/parity/specs/economy.toml` and `tests/parity/specs/mechanics.toml`.
+
+[[game_modes]]
+code_name = "standard_skirmish"
+allow_no_hq_start = false
+is_sandbox = false
+allow_nukes = true
+experimental_wars = false
+display_name = "Standard Skirmish (Annihilation)"
+description = "Standard skirmish ruleset: eliminate all enemy Command Centers, factories, and builders."
+starting_credits = 4000
+income_multiplier_pct = 100
+fog_of_war = true
+nukes_enabled = true
+max_players = 10
+tech_level_cap = 3
+win_condition = "all_factories_and_builders"
+
+[[game_modes]]
+code_name = "hq_assassination"
+is_sandbox = false
+allow_nukes = true
+experimental_wars = false
+display_name = "HQ Assassination"
+description = "Eliminate the enemy Nexus Core HQ (Command Center) to win instantly."
+starting_credits = 4000
+income_multiplier_pct = 100
+fog_of_war = true
+nukes_enabled = true
+max_players = 10
+tech_level_cap = 3
+win_condition = "hq_kill"
+allow_no_hq_start = true
+
+[[game_modes]]
+code_name = "sudden_death"
+allow_no_hq_start = false
+is_sandbox = false
+allow_nukes = true
+experimental_wars = false
+display_name = "Sudden Death Escalation"
+description = "High-tempo match with accelerated 1.5x economy and nuclear hazard escalation after 20 minutes."
+starting_credits = 8000
+income_multiplier_pct = 150
+fog_of_war = true
+nukes_enabled = true
+max_players = 10
+tech_level_cap = 3
+win_condition = "sudden_death"
+
+[game_modes.extra_rules]
+sudden_death_tick = "72000"
+escalation_interval_ticks = "3600"
+escalation_credit_bonus = "2500"
+
+[[game_modes]]
+code_name = "income_wars"
+allow_no_hq_start = false
+is_sandbox = false
+allow_nukes = true
+experimental_wars = false
+display_name = "Income Wars (2.0x Boom)"
+description = "Doubled credit income plus periodic syndicate dividend payouts to all active commanders."
+starting_credits = 10000
+income_multiplier_pct = 200
+fog_of_war = true
+nukes_enabled = true
+max_players = 10
+tech_level_cap = 3
+win_condition = "all_factories_and_builders"
+
+[game_modes.extra_rules]
+dividend_interval_ticks = "1800"
+dividend_credits = "1500"
+
+[[game_modes]]
+code_name = "no_nukes_tactical"
+allow_no_hq_start = false
+is_sandbox = false
+allow_nukes = false
+experimental_wars = false
+display_name = "No-Nukes Tactical"
+description = "Pure conventional warfare with strategic thermonuclear silos and death-nukes disabled."
+starting_credits = 4000
+income_multiplier_pct = 100
+fog_of_war = true
+nukes_enabled = false
+max_players = 10
+tech_level_cap = 3
+win_condition = "all_factories_and_builders"
+
+[[game_modes]]
+code_name = "sandbox"
+allow_no_hq_start = false
+is_sandbox = true
+allow_nukes = true
+experimental_wars = false
+display_name = "Cyberpunk Sandbox Lab"
+description = "Unrestricted testing arena with massive starting credits, full vision, and live mod hot-reload."
+starting_credits = 200000
+income_multiplier_pct = 250
+fog_of_war = false
+nukes_enabled = true
+max_players = 10
+tech_level_cap = 3
+win_condition = "none"
+
+[[game_modes]]
+code_name = "experimental_wars"
+allow_no_hq_start = false
+is_sandbox = false
+allow_nukes = true
+experimental_wars = true
+display_name = "Experimental Wars"
+description = "Start with 20,000 credits and unlock starter-only units at the Experimental Factory."
+starting_credits = 20000
+income_multiplier_pct = 100
+fog_of_war = true
+nukes_enabled = true
+max_players = 10
+tech_level_cap = 3
+win_condition = "all_factories_and_builders"
+
+[[game_modes]]
+code_name = "survival"
+allow_no_hq_start = false
+is_sandbox = false
+allow_nukes = true
+experimental_wars = false
+display_name = "Survival Waves"
+description = "Hold the line against escalating hostile waves until your Command Center falls."
+starting_credits = 2100
+income_multiplier_pct = 100
+fog_of_war = true
+nukes_enabled = true
+max_players = 10
+tech_level_cap = 3
+win_condition = "hq_kill"
+
+[game_modes.extra_rules]
+is_survival = "true"
+survival_classic_waves = "false"
+survival_difficulty = "0"
+survival_normal_roster = "core:scout:0.7,core:tank:2.1,core:basic_mech:1.0,core:light_gunship:2.8,core:hovertank:1.9,core:helicopter:0.8,core:heavy_tank:1.0,core:heavy_hovertank:0.8,core:gunship:0.7,core:plasma_tank:0.6,core:missile_airship:0.4"
+survival_boss_roster = "core:experimental_tank:1.0,core:shielded_hovertank:0.5"

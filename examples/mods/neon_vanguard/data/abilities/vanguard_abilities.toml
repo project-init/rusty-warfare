@@ -1,0 +1,8 @@
+# Neon Vanguard — Declarative Abilities
+
+[[abilities]]
+code_name = "vanguard_overdrive"
+effect = "script"
+cooldown_seconds = 20.0
+energy_cost = 100
+range = 0.0

@@ -1,0 +1,3056 @@
+[meta]
+spec_version = "0.3.0-48-skirmish"
+canonical_sim_hz = 60
+game_target = "Rusty Warfare Complete 48-Map Skirmish Roster"
+theme = "classic_terrain_with_cyberpunk_units_and_hud"
+biomes = [
+  "NeonRidge",
+  "AshDesert",
+  "SlagCaldera",
+  "AcidWetlands",
+  "DarkArchipelago",
+  "ToxicHighlands",
+]
+total_maps = 48
+total_playable_maps = 70
+scenario_category_counts = { skirmish = 48, survival = 5, challenge = 7, campaign = 10 }
+player_tier_counts = { p2 = 9, p3 = 2, p4 = 10, p6 = 3, p8 = 15, p10 = 9 }
+connectivity_rules = "All 48 skirmish maps specify dimensions (100x100 to 350x350, including 270x80 and 270x110), biomes, resource pool counts, Hover-passable (elev=2) vs tall OverCliff-only (elev=4) cliffs, Air-only lava divides, asymmetric 2v1 Hercules, 0-natural-pool Desert, and custom starting armies on Beach Landing & Nuclear War."
+
+# =============================================================================
+# 2-PLAYER SKIRMISH MAPS (9)
+# =============================================================================
+
+[[maps]]
+id = "dune_arena"
+name = "Beach landing"
+rw_display_name = "Beach landing (2p)"
+player_count = 2
+team_layout = "1v1"
+biome = "DarkArchipelago"
+size_tiles = [200, 160]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 2
+expected_hover_groups = 1
+expected_overcliff_groups = 2
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "central_island_beach_landing"
+starting_units = "builder:3,hovercraft:2,seaFactory:1"
+extra_starting_units = "builder:2,hovercraft:2,seaFactory:1"
+cyberpunk_theme_notes = "Grassland central island ringed by open ocean with opposing coastal beachheads and custom starting armies (3 builders, 2 hovercraft, 1 naval factory per team)."
+spawns = [
+  { slot = 1, team = 1, x = 171.00, y = 78.00 },
+  { slot = 2, team = 2, x = 28.00, y = 69.00 },
+]
+resource_pools = [
+  { x = 2.00, y = 2.00, tier = "contested" },
+  { x = 157.00, y = 13.00, tier = "contested" },
+  { x = 113.00, y = 24.00, tier = "contested" },
+  { x = 170.00, y = 30.00, tier = "contested" },
+  { x = 85.00, y = 33.00, tier = "contested" },
+  { x = 35.00, y = 34.00, tier = "expansion" },
+  { x = 111.00, y = 53.00, tier = "contested" },
+  { x = 26.00, y = 58.00, tier = "natural" },
+  { x = 89.00, y = 67.00, tier = "contested" },
+  { x = 172.00, y = 70.00, tier = "natural" },
+  { x = 26.00, y = 78.00, tier = "natural" },
+  { x = 170.00, y = 85.00, tier = "natural" },
+  { x = 118.00, y = 91.00, tier = "contested" },
+  { x = 31.00, y = 94.00, tier = "expansion" },
+  { x = 86.00, y = 96.00, tier = "contested" },
+  { x = 124.00, y = 127.00, tier = "contested" },
+  { x = 77.00, y = 132.00, tier = "contested" },
+  { x = 176.00, y = 135.00, tier = "contested" },
+  { x = 44.00, y = 142.00, tier = "contested" },
+  { x = 195.00, y = 157.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "200x160 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=2, HoverGroups=1, OverCliffGroups=2, NavalGroups=1, Water=55.8%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=926, TallOverCliffObstacles(elev=4)=1092"
+resource_distribution = "20 total resource pools (4 natural, 2 expansion, 14 contested)"
+
+[[maps]]
+id = "central_atoll"
+name = "Big Island"
+rw_display_name = "Big Island (2p)"
+player_count = 2
+team_layout = "1v1"
+biome = "DarkArchipelago"
+size_tiles = [180, 180]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "central_big_island"
+cyberpunk_theme_notes = "Large lush central island with inland cove, outer expansion islets, and perimeter ocean lanes for combined land, naval, hover, and air warfare."
+spawns = [
+  { slot = 1, team = 1, x = 149.00, y = 153.00 },
+  { slot = 2, team = 2, x = 27.00, y = 24.00 },
+]
+resource_pools = [
+  { x = 148.00, y = 13.00, tier = "contested" },
+  { x = 87.00, y = 20.00, tier = "contested" },
+  { x = 20.00, y = 39.00, tier = "natural" },
+  { x = 16.00, y = 62.00, tier = "expansion" },
+  { x = 50.00, y = 63.00, tier = "contested" },
+  { x = 143.00, y = 67.00, tier = "contested" },
+  { x = 98.00, y = 73.00, tier = "contested" },
+  { x = 86.00, y = 96.00, tier = "contested" },
+  { x = 134.00, y = 100.00, tier = "contested" },
+  { x = 163.00, y = 117.00, tier = "expansion" },
+  { x = 45.00, y = 126.00, tier = "contested" },
+  { x = 155.00, y = 142.00, tier = "natural" },
+  { x = 85.00, y = 147.00, tier = "contested" },
+  { x = 23.00, y = 167.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "180x180 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=45.9%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=1556, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "14 total resource pools (2 natural, 2 expansion, 10 contested)"
+
+[[maps]]
+id = "twin_bridges"
+name = "Dire Straight"
+rw_display_name = "Dire Straight (2p)"
+player_count = 2
+team_layout = "1v1"
+biome = "NeonRidge"
+size_tiles = [110, 110]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "diagonal_isthmus_strait"
+cyberpunk_theme_notes = "Diagonal NW-SE grassland isthmus framed by navigable ocean straits, coastal cliffs, and direct land approaches across the central strait."
+spawns = [
+  { slot = 1, team = 1, x = 89.00, y = 85.00 },
+  { slot = 2, team = 2, x = 23.00, y = 18.00 },
+]
+resource_pools = [
+  { x = 101.00, y = 6.00, tier = "contested" },
+  { x = 32.00, y = 27.00, tier = "natural" },
+  { x = 52.00, y = 49.00, tier = "contested" },
+  { x = 65.00, y = 54.00, tier = "expansion" },
+  { x = 83.00, y = 77.00, tier = "natural" },
+  { x = 12.00, y = 95.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "110x110 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=39.5%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=479, TallOverCliffObstacles(elev=4)=304"
+resource_distribution = "6 total resource pools (2 natural, 1 expansion, 3 contested)"
+
+[[maps]]
+id = "fire_bridge"
+name = "Fire Bridge"
+rw_display_name = "Fire Bridge (2p)"
+player_count = 2
+team_layout = "1v1"
+biome = "SlagCaldera"
+size_tiles = [120, 120]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 2
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "volcanic_bridge_canyon"
+cyberpunk_theme_notes = "Diagonal volcanic arena split by molten lava fissures spanned by fortified land causeways, flanked by coastal perimeter bays and cliff ridges."
+spawns = [
+  { slot = 1, team = 1, x = 27.00, y = 105.00 },
+  { slot = 2, team = 2, x = 92.00, y = 15.00 },
+]
+resource_pools = [
+  { x = 4.00, y = 5.00, tier = "contested" },
+  { x = 107.00, y = 15.00, tier = "natural" },
+  { x = 19.00, y = 29.00, tier = "contested" },
+  { x = 55.00, y = 55.00, tier = "contested" },
+  { x = 63.00, y = 64.00, tier = "contested" },
+  { x = 100.00, y = 88.00, tier = "contested" },
+  { x = 15.00, y = 107.00, tier = "natural" },
+  { x = 114.00, y = 115.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "120x120 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=2, Water=18.6%, Lava=11.2%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=1081"
+resource_distribution = "8 total resource pools (2 natural, 0 expansion, 6 contested)"
+
+[[maps]]
+id = "dual_ridge"
+name = "Hills"
+rw_display_name = "Hills (2p)"
+player_count = 2
+team_layout = "1v1"
+biome = "NeonRidge"
+size_tiles = [130, 130]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 0
+hazard_terrain = "MegastructureCliff"
+primary_domains = ["land", "air"]
+secondary_domains = ["hover"]
+topology_archetype = "highland_plateau_hills"
+cyberpunk_theme_notes = "Expansive highland 1v1 meadow sculpted by steep cliff plateaus (reachable via OverCliff mechs or dropships) and open valley approaches."
+spawns = [
+  { slot = 1, team = 1, x = 13.00, y = 64.00 },
+  { slot = 2, team = 2, x = 116.00, y = 64.00 },
+]
+resource_pools = [
+  { x = 20.00, y = 6.00, tier = "contested" },
+  { x = 109.00, y = 6.00, tier = "contested" },
+  { x = 64.00, y = 24.00, tier = "contested" },
+  { x = 60.00, y = 32.00, tier = "contested" },
+  { x = 69.00, y = 32.00, tier = "contested" },
+  { x = 52.00, y = 37.00, tier = "contested" },
+  { x = 77.00, y = 37.00, tier = "contested" },
+  { x = 16.00, y = 55.00, tier = "natural" },
+  { x = 113.00, y = 55.00, tier = "natural" },
+  { x = 60.00, y = 64.00, tier = "contested" },
+  { x = 69.00, y = 64.00, tier = "contested" },
+  { x = 16.00, y = 74.00, tier = "natural" },
+  { x = 113.00, y = 74.00, tier = "natural" },
+  { x = 52.00, y = 92.00, tier = "contested" },
+  { x = 77.00, y = 92.00, tier = "contested" },
+  { x = 60.00, y = 97.00, tier = "contested" },
+  { x = 69.00, y = 97.00, tier = "contested" },
+  { x = 65.00, y = 105.00, tier = "contested" },
+  { x = 20.00, y = 123.00, tier = "contested" },
+  { x = 109.00, y = 123.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "130x130 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=0, Water=0.0%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=376"
+resource_distribution = "20 total resource pools (4 natural, 0 expansion, 16 contested)"
+
+[[maps]]
+id = "ice_island"
+name = "Ice Island"
+rw_display_name = "Ice Island (2p)"
+player_count = 2
+team_layout = "1v1"
+biome = "ToxicHighlands"
+size_tiles = [145, 145]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "single_glacial_island"
+cyberpunk_theme_notes = "Single continuous snow-and-ice island surrounded by arctic ocean with N/S spawns connected by both frozen mainland and perimeter naval waters."
+spawns = [
+  { slot = 1, team = 1, x = 63.00, y = 119.00 },
+  { slot = 2, team = 2, x = 69.00, y = 23.00 },
+]
+resource_pools = [
+  { x = 28.00, y = 20.00, tier = "expansion" },
+  { x = 79.00, y = 33.00, tier = "natural" },
+  { x = 101.00, y = 53.00, tier = "contested" },
+  { x = 66.00, y = 67.00, tier = "contested" },
+  { x = 37.00, y = 94.00, tier = "expansion" },
+  { x = 55.00, y = 109.00, tier = "natural" },
+  { x = 110.00, y = 114.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "145x145 ToxicHighlands (Snow / Ice / Alpine (crisp white snowfields, pale glacial ice shelves & dark arctic seas))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=48.3%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=694, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "7 total resource pools (2 natural, 2 expansion, 3 contested)"
+
+[[maps]]
+id = "central_lake"
+name = "Lake"
+rw_display_name = "Lake (2p)"
+player_count = 2
+team_layout = "1v1"
+biome = "AshDesert"
+size_tiles = [130, 130]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "desert_central_lake"
+cyberpunk_theme_notes = "Golden desert basin encircling a navigable freshwater central lake with N/S spawns, open sand rim highways, and lake naval access."
+spawns = [
+  { slot = 1, team = 1, x = 49.00, y = 100.00 },
+  { slot = 2, team = 2, x = 61.00, y = 10.00 },
+]
+resource_pools = [
+  { x = 56.00, y = 19.00, tier = "natural" },
+  { x = 118.00, y = 25.00, tier = "contested" },
+  { x = 7.00, y = 26.00, tier = "contested" },
+  { x = 11.00, y = 59.00, tier = "contested" },
+  { x = 62.00, y = 59.00, tier = "contested" },
+  { x = 109.00, y = 59.00, tier = "contested" },
+  { x = 118.00, y = 94.00, tier = "contested" },
+  { x = 6.00, y = 95.00, tier = "contested" },
+  { x = 58.00, y = 102.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "130x130 AshDesert (Desert / Sand (warm golden dunes, sandstone mesas, arid flats & oasis lakes))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=23.0%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=346, TallOverCliffObstacles(elev=4)=8"
+resource_distribution = "9 total resource pools (2 natural, 0 expansion, 7 contested)"
+
+[[maps]]
+id = "small_island"
+name = "Small Island"
+rw_display_name = "Small Island (2p)"
+player_count = 2
+team_layout = "1v1"
+biome = "ToxicHighlands"
+size_tiles = [110, 110]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "compact_glacial_island"
+cyberpunk_theme_notes = "Compact single snow-and-ice island in arctic sea where N/S opposing bases clash directly across tight frozen ground and surrounding waters."
+spawns = [
+  { slot = 1, team = 1, x = 49.00, y = 83.00 },
+  { slot = 2, team = 2, x = 46.00, y = 18.00 },
+]
+resource_pools = [
+  { x = 50.00, y = 13.00, tier = "natural" },
+  { x = 79.00, y = 52.00, tier = "contested" },
+  { x = 23.00, y = 53.00, tier = "expansion" },
+  { x = 53.00, y = 89.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "110x110 ToxicHighlands (Snow / Ice / Alpine (crisp white snowfields, pale glacial ice shelves & dark arctic seas))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=60.6%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=384, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "4 total resource pools (2 natural, 1 expansion, 1 contested)"
+
+[[maps]]
+id = "two_cold_sides"
+name = "Two cold sides"
+rw_display_name = "Two cold sides (2p)"
+player_count = 2
+team_layout = "1v1"
+biome = "ToxicHighlands"
+size_tiles = [135, 125]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "joined_arctic_halves"
+cyberpunk_theme_notes = "Two joined snow-and-ice coastal territories ringed by deep arctic sea, linking E/W bases via frozen land bridge and full perimeter naval lanes."
+spawns = [
+  { slot = 1, team = 1, x = 121.00, y = 73.00 },
+  { slot = 2, team = 2, x = 18.00, y = 55.00 },
+]
+resource_pools = [
+  { x = 28.00, y = 20.00, tier = "expansion" },
+  { x = 85.00, y = 25.00, tier = "contested" },
+  { x = 96.00, y = 34.00, tier = "contested" },
+  { x = 3.00, y = 58.00, tier = "natural" },
+  { x = 74.00, y = 64.00, tier = "contested" },
+  { x = 52.00, y = 75.00, tier = "expansion" },
+  { x = 129.00, y = 78.00, tier = "natural" },
+  { x = 43.00, y = 106.00, tier = "contested" },
+  { x = 64.00, y = 111.00, tier = "contested" },
+  { x = 110.00, y = 114.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "135x125 ToxicHighlands (Snow / Ice / Alpine (crisp white snowfields, pale glacial ice shelves & dark arctic seas))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=53.6%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=1344, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "10 total resource pools (2 natural, 2 expansion, 6 contested)"
+
+# =============================================================================
+# 3-PLAYER SKIRMISH MAPS (2)
+# =============================================================================
+
+[[maps]]
+id = "hercules_bastion"
+name = "Hercules (2vs1p)"
+rw_display_name = "Hercules (2vs1p)"
+player_count = 3
+team_layout = "2v1"
+biome = "NeonRidge"
+size_tiles = [120, 120]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "asymmetric_fortress_2v1"
+cyberpunk_theme_notes = "Asymmetric 2v1 coastal fortress showdown: solo northern defender starts with 4 natural pools behind strong cliff chokes against 2 southern allied attackers with 1 pool each and ocean access."
+spawns = [
+  { slot = 1, team = 1, x = 50.00, y = 110.00 },
+  { slot = 2, team = 2, x = 59.00, y = 12.00 },
+  { slot = 3, team = 1, x = 68.00, y = 110.00 },
+]
+resource_pools = [
+  { x = 49.00, y = 12.00, tier = "natural" },
+  { x = 69.00, y = 12.00, tier = "natural" },
+  { x = 55.00, y = 21.00, tier = "natural" },
+  { x = 63.00, y = 21.00, tier = "natural" },
+  { x = 59.00, y = 54.00, tier = "expansion" },
+  { x = 21.00, y = 58.00, tier = "contested" },
+  { x = 101.00, y = 61.00, tier = "contested" },
+  { x = 64.00, y = 67.00, tier = "contested" },
+  { x = 40.00, y = 110.00, tier = "natural" },
+  { x = 78.00, y = 110.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "120x120 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=41.4%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=213, TallOverCliffObstacles(elev=4)=1169"
+resource_distribution = "10 total resource pools (6 natural, 1 expansion, 3 contested)"
+
+[[maps]]
+id = "king_of_the_middle"
+name = "King of the Middle"
+rw_display_name = "King of the Middle (3p)"
+player_count = 3
+team_layout = "1v1v1_FFA"
+biome = "NeonRidge"
+size_tiles = [180, 180]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "three_arm_ocean_island"
+cyberpunk_theme_notes = "Three-arm lush peninsula island surrounded by open ocean, funneling 3 FFA commanders inward toward a contested central plateau and naval flanks."
+spawns = [
+  { slot = 1, team = 1, x = 148.00, y = 151.00 },
+  { slot = 2, team = 2, x = 24.00, y = 89.00 },
+  { slot = 3, team = 3, x = 136.00, y = 26.00 },
+]
+resource_pools = [
+  { x = 56.00, y = 31.00, tier = "contested" },
+  { x = 138.00, y = 37.00, tier = "natural" },
+  { x = 163.00, y = 83.00, tier = "contested" },
+  { x = 102.00, y = 91.00, tier = "contested" },
+  { x = 35.00, y = 94.00, tier = "natural" },
+  { x = 94.00, y = 96.00, tier = "contested" },
+  { x = 104.00, y = 100.00, tier = "contested" },
+  { x = 143.00, y = 140.00, tier = "natural" },
+  { x = 64.00, y = 154.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "180x180 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=58.4%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=1344, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "9 total resource pools (3 natural, 0 expansion, 6 contested)"
+
+# =============================================================================
+# 4-PLAYER SKIRMISH MAPS (10)
+# =============================================================================
+
+[[maps]]
+id = "depth_charges"
+name = "Depth charges"
+rw_display_name = "Depth charges (4p)"
+player_count = 4
+team_layout = "2v2_or_FFA"
+biome = "ToxicHighlands"
+size_tiles = [100, 100]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 4
+expected_hover_groups = 1
+expected_overcliff_groups = 4
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "arctic_central_island_sea"
+cyberpunk_theme_notes = "Compact 4-player snowy naval theater featuring four corner starter islands surrounding a large contested central snow island across open arctic seas."
+spawns = [
+  { slot = 1, team = 1, x = 25.00, y = 25.00 },
+  { slot = 2, team = 2, x = 81.00, y = 83.00 },
+  { slot = 3, team = 1, x = 23.00, y = 85.00 },
+  { slot = 4, team = 2, x = 79.00, y = 19.00 },
+]
+resource_pools = [
+  { x = 76.00, y = 23.00, tier = "natural" },
+  { x = 31.00, y = 29.00, tier = "natural" },
+  { x = 47.00, y = 42.00, tier = "expansion" },
+  { x = 58.00, y = 42.00, tier = "expansion" },
+  { x = 91.00, y = 52.00, tier = "expansion" },
+  { x = 11.00, y = 53.00, tier = "expansion" },
+  { x = 58.00, y = 58.00, tier = "expansion" },
+  { x = 46.00, y = 59.00, tier = "expansion" },
+  { x = 25.00, y = 75.00, tier = "natural" },
+  { x = 78.00, y = 78.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "100x100 ToxicHighlands (Snow / Ice / Alpine (crisp white snowfields, pale glacial ice shelves & dark arctic seas))"
+connectivity_summary = "LandGroups=4, HoverGroups=1, OverCliffGroups=4, NavalGroups=1, Water=63.4%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=163"
+resource_distribution = "10 total resource pools (4 natural, 6 expansion, 0 contested)"
+
+[[maps]]
+id = "sandstorm_basin"
+name = "Desert"
+rw_display_name = "Desert (4p)"
+player_count = 4
+team_layout = "2v2_or_FFA"
+biome = "AshDesert"
+size_tiles = [110, 110]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 0
+hazard_terrain = "MegastructureCliff"
+primary_domains = ["land", "air"]
+secondary_domains = ["hover"]
+topology_archetype = "open_desert_no_naturals"
+cyberpunk_theme_notes = "Classic wide-open golden desert flats with zero natural home pools—all 6 contested extractors lie 40-45 tiles away in the sunlit center, rewarding aggressive expansion."
+spawns = [
+  { slot = 1, team = 1, x = 11.00, y = 98.00 },
+  { slot = 2, team = 2, x = 17.00, y = 12.00 },
+  { slot = 3, team = 1, x = 101.00, y = 9.00 },
+  { slot = 4, team = 2, x = 102.00, y = 97.00 },
+]
+resource_pools = [
+  { x = 57.00, y = 9.00, tier = "expansion" },
+  { x = 58.00, y = 51.00, tier = "contested" },
+  { x = 101.00, y = 52.00, tier = "contested" },
+  { x = 5.00, y = 53.00, tier = "contested" },
+  { x = 53.00, y = 55.00, tier = "contested" },
+  { x = 56.00, y = 96.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "110x110 AshDesert (Desert / Sand (warm golden dunes, sandstone mesas, arid flats & oasis lakes))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=0, Water=0.0%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=10, TallOverCliffObstacles(elev=4)=10"
+resource_distribution = "6 total resource pools (0 natural, 1 expansion, 5 contested)"
+
+[[maps]]
+id = "ice_lake"
+name = "Ice Lake"
+rw_display_name = "Ice Lake (4p)"
+player_count = 4
+team_layout = "2v2_or_FFA"
+biome = "ToxicHighlands"
+size_tiles = [130, 120]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "frozen_lake_with_lava_corners"
+cyberpunk_theme_notes = "Snowy 4-corner perimeter enclosing a large navigable central ice lake with volcanic corner lava hazards and open snow highways around the shore."
+spawns = [
+  { slot = 1, team = 1, x = 111.00, y = 107.00 },
+  { slot = 2, team = 2, x = 19.00, y = 41.00 },
+  { slot = 3, team = 1, x = 111.00, y = 13.00 },
+  { slot = 4, team = 2, x = 12.00, y = 94.00 },
+]
+resource_pools = [
+  { x = 59.00, y = 1.00, tier = "contested" },
+  { x = 126.00, y = 10.00, tier = "natural" },
+  { x = 27.00, y = 26.00, tier = "natural" },
+  { x = 88.00, y = 30.00, tier = "expansion" },
+  { x = 46.00, y = 80.00, tier = "expansion" },
+  { x = 76.00, y = 92.00, tier = "expansion" },
+  { x = 125.00, y = 96.00, tier = "natural" },
+  { x = 16.00, y = 106.00, tier = "natural" },
+  { x = 69.00, y = 118.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "130x120 ToxicHighlands (Snow / Ice / Alpine (crisp white snowfields, pale glacial ice shelves & dark arctic seas))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=34.7%, Lava=2.5%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "9 total resource pools (4 natural, 3 expansion, 2 contested)"
+
+[[maps]]
+id = "island_freeze"
+name = "Island freeze"
+rw_display_name = "Island freeze (4p)"
+player_count = 4
+team_layout = "2v2_or_FFA"
+biome = "ToxicHighlands"
+size_tiles = [205, 200]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "massive_frozen_island"
+cyberpunk_theme_notes = "Massive single snow-and-ice island ringed by continuous arctic ocean, supporting full 4-player ground warfare alongside perimeter fleet combat."
+spawns = [
+  { slot = 1, team = 1, x = 49.00, y = 68.00 },
+  { slot = 2, team = 2, x = 155.00, y = 141.00 },
+  { slot = 3, team = 1, x = 147.00, y = 55.00 },
+  { slot = 4, team = 2, x = 50.00, y = 153.00 },
+]
+resource_pools = [
+  { x = 139.00, y = 43.00, tier = "natural" },
+  { x = 35.00, y = 66.00, tier = "natural" },
+  { x = 80.00, y = 72.00, tier = "expansion" },
+  { x = 132.00, y = 73.00, tier = "expansion" },
+  { x = 110.00, y = 90.00, tier = "contested" },
+  { x = 90.00, y = 95.00, tier = "contested" },
+  { x = 101.00, y = 99.00, tier = "contested" },
+  { x = 110.00, y = 103.00, tier = "contested" },
+  { x = 94.00, y = 111.00, tier = "contested" },
+  { x = 123.00, y = 122.00, tier = "expansion" },
+  { x = 65.00, y = 131.00, tier = "expansion" },
+  { x = 170.00, y = 141.00, tier = "natural" },
+  { x = 64.00, y = 159.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "205x200 ToxicHighlands (Snow / Ice / Alpine (crisp white snowfields, pale glacial ice shelves & dark arctic seas))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=51.3%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=1266, TallOverCliffObstacles(elev=4)=4"
+resource_distribution = "13 total resource pools (4 natural, 4 expansion, 5 contested)"
+
+[[maps]]
+id = "four_atolls"
+name = "Islands"
+rw_display_name = "Islands (4p)"
+player_count = 4
+team_layout = "2v2_or_FFA"
+biome = "ToxicHighlands"
+size_tiles = [110, 110]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 4
+expected_hover_groups = 1
+expected_overcliff_groups = 4
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "five_glacial_islands"
+cyberpunk_theme_notes = "Compact arctic archipelago of four snowy corner starter islands and a contested central ice island separated by deep navigable waters."
+spawns = [
+  { slot = 1, team = 1, x = 7.00, y = 12.00 },
+  { slot = 2, team = 2, x = 97.00, y = 2.00 },
+  { slot = 3, team = 1, x = 107.00, y = 96.00 },
+  { slot = 4, team = 2, x = 10.00, y = 92.00 },
+]
+resource_pools = [
+  { x = 19.00, y = 4.00, tier = "natural" },
+  { x = 92.00, y = 15.00, tier = "natural" },
+  { x = 48.00, y = 46.00, tier = "contested" },
+  { x = 40.00, y = 52.00, tier = "contested" },
+  { x = 18.00, y = 97.00, tier = "natural" },
+  { x = 95.00, y = 98.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "110x110 ToxicHighlands (Snow / Ice / Alpine (crisp white snowfields, pale glacial ice shelves & dark arctic seas))"
+connectivity_summary = "LandGroups=4, HoverGroups=1, OverCliffGroups=4, NavalGroups=1, Water=55.8%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=552, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "6 total resource pools (4 natural, 0 expansion, 2 contested)"
+
+[[maps]]
+id = "lava_maze"
+name = "Lava Maze"
+rw_display_name = "Lava Maze (4p)"
+player_count = 4
+team_layout = "2v2_or_FFA"
+biome = "SlagCaldera"
+size_tiles = [110, 110]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 0
+hazard_terrain = "MoltenSlag"
+primary_domains = ["land", "air"]
+secondary_domains = ["hover"]
+topology_archetype = "volcanic_stone_labyrinth"
+cyberpunk_theme_notes = "Tight dark basalt labyrinth carved by glowing molten lava channels into winding stone corridors where chokepoint control rules ground combat."
+spawns = [
+  { slot = 1, team = 1, x = 10.00, y = 5.00 },
+  { slot = 2, team = 2, x = 10.00, y = 102.00 },
+  { slot = 3, team = 1, x = 104.00, y = 3.00 },
+  { slot = 4, team = 2, x = 100.00, y = 97.00 },
+]
+resource_pools = [
+  { x = 96.00, y = 11.00, tier = "natural" },
+  { x = 16.00, y = 13.00, tier = "natural" },
+  { x = 54.00, y = 21.00, tier = "contested" },
+  { x = 50.00, y = 50.00, tier = "contested" },
+  { x = 59.00, y = 55.00, tier = "contested" },
+  { x = 54.00, y = 80.00, tier = "contested" },
+  { x = 95.00, y = 94.00, tier = "natural" },
+  { x = 17.00, y = 95.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "110x110 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=0, Water=0.0%, Lava=30.7%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "8 total resource pools (4 natural, 0 expansion, 4 contested)"
+
+[[maps]]
+id = "volcanic_caldera"
+name = "Lava Vortex"
+rw_display_name = "Lava Vortex (4p)"
+player_count = 4
+team_layout = "2v2_or_FFA"
+biome = "SlagCaldera"
+size_tiles = [150, 150]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 0
+hazard_terrain = "MoltenSlag"
+primary_domains = ["land", "air"]
+secondary_domains = ["hover"]
+topology_archetype = "swirling_lava_vortex"
+cyberpunk_theme_notes = "High-intensity volcanic basalt vortex over half covered in molten magma, linking four corner bases through dramatic spiraling stone bridges."
+spawns = [
+  { slot = 1, team = 1, x = 23.00, y = 122.00 },
+  { slot = 2, team = 2, x = 119.00, y = 14.00 },
+  { slot = 3, team = 1, x = 133.00, y = 116.00 },
+  { slot = 4, team = 2, x = 19.00, y = 35.00 },
+]
+resource_pools = [
+  { x = 46.00, y = 7.00, tier = "expansion" },
+  { x = 112.00, y = 16.00, tier = "natural" },
+  { x = 69.00, y = 17.00, tier = "contested" },
+  { x = 13.00, y = 39.00, tier = "natural" },
+  { x = 91.00, y = 41.00, tier = "expansion" },
+  { x = 66.00, y = 48.00, tier = "contested" },
+  { x = 144.00, y = 53.00, tier = "contested" },
+  { x = 39.00, y = 56.00, tier = "expansion" },
+  { x = 17.00, y = 70.00, tier = "expansion" },
+  { x = 103.00, y = 72.00, tier = "contested" },
+  { x = 133.00, y = 73.00, tier = "contested" },
+  { x = 35.00, y = 82.00, tier = "expansion" },
+  { x = 110.00, y = 94.00, tier = "expansion" },
+  { x = 8.00, y = 97.00, tier = "expansion" },
+  { x = 78.00, y = 108.00, tier = "contested" },
+  { x = 48.00, y = 110.00, tier = "expansion" },
+  { x = 139.00, y = 117.00, tier = "natural" },
+  { x = 24.00, y = 134.00, tier = "natural" },
+  { x = 74.00, y = 135.00, tier = "contested" },
+  { x = 99.00, y = 144.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "150x150 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=0, Water=0.0%, Lava=51.1%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "20 total resource pools (4 natural, 8 expansion, 8 contested)"
+
+[[maps]]
+id = "magma_island"
+name = "Magma Island"
+rw_display_name = "Magma Island (4p)"
+player_count = 4
+team_layout = "2v2_or_FFA"
+biome = "DarkArchipelago"
+size_tiles = [180, 180]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "green_volcanic_island_sea"
+cyberpunk_theme_notes = "Lush green volcanic island surrounded by deep tropical ocean with a glowing central magma caldera and four interconnected coastal base quadrants."
+spawns = [
+  { slot = 1, team = 1, x = 46.00, y = 147.00 },
+  { slot = 2, team = 2, x = 54.00, y = 27.00 },
+  { slot = 3, team = 1, x = 133.00, y = 145.00 },
+  { slot = 4, team = 2, x = 135.00, y = 28.00 },
+]
+resource_pools = [
+  { x = 129.00, y = 38.00, tier = "natural" },
+  { x = 49.00, y = 40.00, tier = "natural" },
+  { x = 92.00, y = 56.00, tier = "contested" },
+  { x = 64.00, y = 73.00, tier = "contested" },
+  { x = 114.00, y = 74.00, tier = "contested" },
+  { x = 156.00, y = 84.00, tier = "contested" },
+  { x = 18.00, y = 93.00, tier = "contested" },
+  { x = 65.00, y = 107.00, tier = "contested" },
+  { x = 114.00, y = 110.00, tier = "expansion" },
+  { x = 90.00, y = 129.00, tier = "contested" },
+  { x = 118.00, y = 139.00, tier = "natural" },
+  { x = 56.00, y = 140.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "180x180 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=53.3%, Lava=4.7%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=1010, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "12 total resource pools (4 natural, 1 expansion, 7 contested)"
+
+[[maps]]
+id = "manipulation_basin"
+name = "Manipulation"
+rw_display_name = "Manipulation (4p)"
+player_count = 4
+team_layout = "2v2"
+biome = "NeonRidge"
+size_tiles = [170, 100]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = true
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 2
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "rectangular_highland_bays"
+cyberpunk_theme_notes = "Wide rectangular mountain-and-stone 2v2 arena framed by northern and southern naval bays, steep OverCliff/dropship plateaus, and an open central battlefield."
+spawns = [
+  { slot = 1, team = 1, x = 28.00, y = 25.00 },
+  { slot = 2, team = 2, x = 141.00, y = 25.00 },
+  { slot = 3, team = 1, x = 28.00, y = 74.00 },
+  { slot = 4, team = 2, x = 141.00, y = 74.00 },
+]
+resource_pools = [
+  { x = 6.00, y = 9.00, tier = "expansion" },
+  { x = 163.00, y = 9.00, tier = "expansion" },
+  { x = 5.00, y = 28.00, tier = "expansion" },
+  { x = 164.00, y = 28.00, tier = "expansion" },
+  { x = 71.00, y = 32.00, tier = "contested" },
+  { x = 98.00, y = 32.00, tier = "contested" },
+  { x = 42.00, y = 33.00, tier = "natural" },
+  { x = 127.00, y = 33.00, tier = "natural" },
+  { x = 42.00, y = 66.00, tier = "natural" },
+  { x = 127.00, y = 66.00, tier = "natural" },
+  { x = 71.00, y = 67.00, tier = "contested" },
+  { x = 98.00, y = 67.00, tier = "contested" },
+  { x = 5.00, y = 71.00, tier = "expansion" },
+  { x = 164.00, y = 71.00, tier = "expansion" },
+  { x = 6.00, y = 90.00, tier = "expansion" },
+  { x = 163.00, y = 90.00, tier = "expansion" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "170x100 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=2, Water=16.5%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=1448"
+resource_distribution = "16 total resource pools (4 natural, 8 expansion, 4 contested)"
+
+[[maps]]
+id = "nuclear_war"
+name = "Nuclear war"
+rw_display_name = "Nuclear war (4p)"
+player_count = 4
+team_layout = "2v2_or_FFA"
+biome = "DarkArchipelago"
+size_tiles = [100, 100]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 4
+expected_hover_groups = 1
+expected_overcliff_groups = 4
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "four_super_rich_islands"
+starting_units = "builder:2"
+extra_starting_units = "builder:1"
+cyberpunk_theme_notes = "Compact high-economy 4-island ocean theater packed with 48 resource pools (12 per island), open central sea, and 2 starting builders per team for rapid superweapon escalation."
+spawns = [
+  { slot = 1, team = 1, x = 8.00, y = 17.00 },
+  { slot = 2, team = 2, x = 94.00, y = 83.00 },
+  { slot = 3, team = 1, x = 7.00, y = 80.00 },
+  { slot = 4, team = 2, x = 92.00, y = 18.00 },
+]
+resource_pools = [
+  { x = 20.00, y = 1.00, tier = "natural" },
+  { x = 78.00, y = 1.00, tier = "expansion" },
+  { x = 18.00, y = 3.00, tier = "natural" },
+  { x = 22.00, y = 3.00, tier = "natural" },
+  { x = 76.00, y = 3.00, tier = "expansion" },
+  { x = 80.00, y = 3.00, tier = "natural" },
+  { x = 16.00, y = 5.00, tier = "natural" },
+  { x = 20.00, y = 5.00, tier = "natural" },
+  { x = 24.00, y = 5.00, tier = "natural" },
+  { x = 74.00, y = 5.00, tier = "expansion" },
+  { x = 78.00, y = 5.00, tier = "natural" },
+  { x = 82.00, y = 5.00, tier = "natural" },
+  { x = 18.00, y = 7.00, tier = "natural" },
+  { x = 22.00, y = 7.00, tier = "natural" },
+  { x = 26.00, y = 7.00, tier = "expansion" },
+  { x = 72.00, y = 7.00, tier = "expansion" },
+  { x = 76.00, y = 7.00, tier = "natural" },
+  { x = 80.00, y = 7.00, tier = "natural" },
+  { x = 20.00, y = 9.00, tier = "natural" },
+  { x = 24.00, y = 9.00, tier = "natural" },
+  { x = 74.00, y = 9.00, tier = "expansion" },
+  { x = 78.00, y = 9.00, tier = "natural" },
+  { x = 22.00, y = 11.00, tier = "natural" },
+  { x = 76.00, y = 11.00, tier = "natural" },
+  { x = 21.00, y = 88.00, tier = "natural" },
+  { x = 78.00, y = 88.00, tier = "natural" },
+  { x = 19.00, y = 90.00, tier = "natural" },
+  { x = 23.00, y = 90.00, tier = "natural" },
+  { x = 76.00, y = 90.00, tier = "natural" },
+  { x = 80.00, y = 90.00, tier = "natural" },
+  { x = 17.00, y = 92.00, tier = "natural" },
+  { x = 21.00, y = 92.00, tier = "natural" },
+  { x = 25.00, y = 92.00, tier = "expansion" },
+  { x = 74.00, y = 92.00, tier = "expansion" },
+  { x = 78.00, y = 92.00, tier = "natural" },
+  { x = 82.00, y = 92.00, tier = "natural" },
+  { x = 15.00, y = 94.00, tier = "natural" },
+  { x = 19.00, y = 94.00, tier = "natural" },
+  { x = 23.00, y = 94.00, tier = "expansion" },
+  { x = 76.00, y = 94.00, tier = "expansion" },
+  { x = 80.00, y = 94.00, tier = "natural" },
+  { x = 84.00, y = 94.00, tier = "natural" },
+  { x = 17.00, y = 96.00, tier = "natural" },
+  { x = 21.00, y = 96.00, tier = "expansion" },
+  { x = 78.00, y = 96.00, tier = "expansion" },
+  { x = 82.00, y = 96.00, tier = "natural" },
+  { x = 19.00, y = 98.00, tier = "expansion" },
+  { x = 80.00, y = 98.00, tier = "expansion" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "100x100 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=4, HoverGroups=1, OverCliffGroups=4, NavalGroups=1, Water=45.9%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=374"
+resource_distribution = "48 total resource pools (34 natural, 14 expansion, 0 contested)"
+
+# =============================================================================
+# 6-PLAYER SKIRMISH MAPS (3)
+# =============================================================================
+
+[[maps]]
+id = "crossing_six"
+name = "Crossing"
+rw_display_name = "Crossing (6p)"
+player_count = 6
+team_layout = "3v3"
+biome = "NeonRidge"
+size_tiles = [135, 125]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = true
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 2
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "central_land_crossing_bays"
+cyberpunk_theme_notes = "Classic 3v3 East-vs-West grassland battlefield featuring a broad contested central land crossing flanked by northern and southern naval seas."
+spawns = [
+  { slot = 1, team = 1, x = 122.00, y = 65.00 },
+  { slot = 2, team = 2, x = 11.00, y = 68.00 },
+  { slot = 3, team = 1, x = 120.00, y = 18.00 },
+  { slot = 4, team = 2, x = 16.00, y = 14.00 },
+  { slot = 5, team = 1, x = 128.00, y = 103.00 },
+  { slot = 6, team = 2, x = 12.00, y = 105.00 },
+]
+resource_pools = [
+  { x = 63.00, y = 10.00, tier = "contested" },
+  { x = 9.00, y = 13.00, tier = "natural" },
+  { x = 120.00, y = 13.00, tier = "natural" },
+  { x = 72.00, y = 56.00, tier = "contested" },
+  { x = 37.00, y = 67.00, tier = "expansion" },
+  { x = 95.00, y = 69.00, tier = "expansion" },
+  { x = 127.00, y = 69.00, tier = "natural" },
+  { x = 6.00, y = 71.00, tier = "natural" },
+  { x = 61.00, y = 80.00, tier = "contested" },
+  { x = 126.00, y = 111.00, tier = "natural" },
+  { x = 9.00, y = 112.00, tier = "natural" },
+  { x = 69.00, y = 116.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "135x125 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=2, Water=37.8%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=575, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "12 total resource pools (6 natural, 2 expansion, 4 contested)"
+
+[[maps]]
+id = "six_way_straits"
+name = "Shore to Shore"
+rw_display_name = "Shore to Shore (6p)"
+player_count = 6
+team_layout = "3v3"
+biome = "DarkArchipelago"
+size_tiles = [270, 80]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 2
+expected_hover_groups = 1
+expected_overcliff_groups = 2
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "ultra_wide_opposing_shores"
+cyberpunk_theme_notes = "Ultra-wide 270x80 maritime theater facing two continuous East and West lush shorelines across a vast deep ocean strait built for epic naval and amphibious invasions."
+spawns = [
+  { slot = 1, team = 1, x = 264.00, y = 40.00 },
+  { slot = 2, team = 2, x = 5.00, y = 35.00 },
+  { slot = 3, team = 1, x = 263.00, y = 7.00 },
+  { slot = 4, team = 2, x = 5.00, y = 3.00 },
+  { slot = 5, team = 1, x = 262.00, y = 71.00 },
+  { slot = 6, team = 2, x = 5.00, y = 68.00 },
+]
+resource_pools = [
+  { x = 15.00, y = 7.00, tier = "natural" },
+  { x = 246.00, y = 7.00, tier = "natural" },
+  { x = 68.00, y = 10.00, tier = "contested" },
+  { x = 168.00, y = 15.00, tier = "contested" },
+  { x = 15.00, y = 35.00, tier = "natural" },
+  { x = 130.00, y = 39.00, tier = "contested" },
+  { x = 255.00, y = 42.00, tier = "natural" },
+  { x = 191.00, y = 61.00, tier = "contested" },
+  { x = 88.00, y = 62.00, tier = "contested" },
+  { x = 252.00, y = 71.00, tier = "natural" },
+  { x = 14.00, y = 72.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "270x80 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=2, HoverGroups=1, OverCliffGroups=2, NavalGroups=1, Water=62.6%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=330, TallOverCliffObstacles(elev=4)=672"
+resource_distribution = "11 total resource pools (6 natural, 0 expansion, 5 contested)"
+
+[[maps]]
+id = "highland_chokes"
+name = "Valley Pass"
+rw_display_name = "Valley Pass (6p)"
+player_count = 6
+team_layout = "3v3"
+biome = "NeonRidge"
+size_tiles = [120, 120]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 0
+hazard_terrain = "MegastructureCliff"
+primary_domains = ["land", "air"]
+secondary_domains = ["hover"]
+topology_archetype = "cliff_valley_passes"
+cyberpunk_theme_notes = "Compact 6-player lush grassland mountain basin divided by tall cliff walls into tight strategic valley choke points."
+spawns = [
+  { slot = 1, team = 1, x = 16.00, y = 11.00 },
+  { slot = 2, team = 2, x = 95.00, y = 100.00 },
+  { slot = 3, team = 1, x = 97.00, y = 14.00 },
+  { slot = 4, team = 2, x = 24.00, y = 103.00 },
+  { slot = 5, team = 1, x = 9.00, y = 62.00 },
+  { slot = 6, team = 2, x = 107.00, y = 61.00 },
+]
+resource_pools = [
+  { x = 8.00, y = 8.00, tier = "natural" },
+  { x = 109.00, y = 8.00, tier = "natural" },
+  { x = 35.00, y = 49.00, tier = "expansion" },
+  { x = 79.00, y = 49.00, tier = "expansion" },
+  { x = 4.00, y = 62.00, tier = "natural" },
+  { x = 114.00, y = 62.00, tier = "natural" },
+  { x = 34.00, y = 71.00, tier = "expansion" },
+  { x = 79.00, y = 72.00, tier = "expansion" },
+  { x = 107.00, y = 109.00, tier = "natural" },
+  { x = 9.00, y = 112.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "120x120 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=0, Water=0.0%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=1552"
+resource_distribution = "10 total resource pools (6 natural, 4 expansion, 0 contested)"
+
+# =============================================================================
+# 8-PLAYER SKIRMISH MAPS (15)
+# =============================================================================
+
+[[maps]]
+id = "bridges_over_lava"
+name = "Bridges Over Lava"
+rw_display_name = "Bridges Over Lava (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "SlagCaldera"
+size_tiles = [120, 120]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 0
+hazard_terrain = "MoltenSlag"
+primary_domains = ["land", "air"]
+secondary_domains = ["hover"]
+topology_archetype = "quad_lava_cross_bridges"
+cyberpunk_theme_notes = "Four-quadrant volcanic arena split by a glowing '+' molten lava cross spanned by four heavily contested stone bridges."
+spawns = [
+  { slot = 1, team = 1, x = 31.00, y = 111.00 },
+  { slot = 2, team = 2, x = 86.00, y = 6.00 },
+  { slot = 3, team = 1, x = 36.00, y = 5.00 },
+  { slot = 4, team = 2, x = 115.00, y = 93.00 },
+  { slot = 5, team = 1, x = 5.00, y = 87.00 },
+  { slot = 6, team = 2, x = 111.00, y = 30.00 },
+  { slot = 7, team = 1, x = 86.00, y = 109.00 },
+  { slot = 8, team = 2, x = 4.00, y = 32.00 },
+]
+resource_pools = [
+  { x = 98.00, y = 6.00, tier = "natural" },
+  { x = 31.00, y = 8.00, tier = "natural" },
+  { x = 112.00, y = 26.00, tier = "natural" },
+  { x = 6.00, y = 28.00, tier = "natural" },
+  { x = 43.00, y = 45.00, tier = "expansion" },
+  { x = 77.00, y = 45.00, tier = "expansion" },
+  { x = 78.00, y = 76.00, tier = "expansion" },
+  { x = 42.00, y = 77.00, tier = "expansion" },
+  { x = 5.00, y = 99.00, tier = "natural" },
+  { x = 113.00, y = 101.00, tier = "natural" },
+  { x = 94.00, y = 114.00, tier = "natural" },
+  { x = 26.00, y = 115.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "120x120 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=0, Water=0.0%, Lava=20.1%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "12 total resource pools (8 natural, 4 expansion, 0 contested)"
+
+[[maps]]
+id = "coastline_eight"
+name = "Coastline"
+rw_display_name = "Coastline (8p)"
+player_count = 8
+team_layout = "4v4"
+biome = "DarkArchipelago"
+size_tiles = [270, 110]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 2
+expected_hover_groups = 1
+expected_overcliff_groups = 2
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "ultra_wide_coastline_4v4"
+cyberpunk_theme_notes = "Ultra-wide 270x110 4v4 ocean invasion map pitting two continuous opposing coastlines across an expansive deep-water sea."
+spawns = [
+  { slot = 1, team = 1, x = 261.00, y = 40.00 },
+  { slot = 2, team = 2, x = 5.00, y = 34.00 },
+  { slot = 3, team = 1, x = 262.00, y = 7.00 },
+  { slot = 4, team = 2, x = 6.00, y = 8.00 },
+  { slot = 5, team = 1, x = 261.00, y = 69.00 },
+  { slot = 6, team = 2, x = 5.00, y = 70.00 },
+  { slot = 7, team = 1, x = 260.00, y = 100.00 },
+  { slot = 8, team = 2, x = 5.00, y = 100.00 },
+]
+resource_pools = [
+  { x = 15.00, y = 7.00, tier = "natural" },
+  { x = 246.00, y = 7.00, tier = "natural" },
+  { x = 68.00, y = 10.00, tier = "contested" },
+  { x = 162.00, y = 16.00, tier = "contested" },
+  { x = 15.00, y = 35.00, tier = "natural" },
+  { x = 255.00, y = 42.00, tier = "natural" },
+  { x = 105.00, y = 47.00, tier = "contested" },
+  { x = 191.00, y = 61.00, tier = "contested" },
+  { x = 252.00, y = 71.00, tier = "natural" },
+  { x = 14.00, y = 72.00, tier = "natural" },
+  { x = 148.00, y = 89.00, tier = "contested" },
+  { x = 75.00, y = 98.00, tier = "contested" },
+  { x = 13.00, y = 103.00, tier = "natural" },
+  { x = 251.00, y = 103.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "270x110 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=2, HoverGroups=1, OverCliffGroups=2, NavalGroups=1, Water=63.5%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=388, TallOverCliffObstacles(elev=4)=1013"
+resource_distribution = "14 total resource pools (8 natural, 0 expansion, 6 contested)"
+
+[[maps]]
+id = "huge_subdivide"
+name = "Huge Subdivide"
+rw_display_name = "Huge Subdivide (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "DarkArchipelago"
+size_tiles = [300, 300]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = false
+air_only_divide = true
+expected_land_groups = 8
+expected_hover_groups = 4
+expected_overcliff_groups = 8
+expected_naval_groups = 4
+hazard_terrain = "MoltenSlag"
+primary_domains = ["air"]
+secondary_domains = ["naval", "hover", "land"]
+topology_archetype = "quad_lava_walled_oceans"
+cyberpunk_theme_notes = "Massive 300x300 ocean archipelago divided by an unbroken '+' molten lava wall into four Air-only quadrants, each holding two naval-connected island bases."
+spawns = [
+  { slot = 1, team = 1, x = 287.00, y = 287.00 },
+  { slot = 2, team = 2, x = 8.00, y = 9.00 },
+  { slot = 3, team = 1, x = 11.00, y = 286.00 },
+  { slot = 4, team = 2, x = 288.00, y = 9.00 },
+  { slot = 5, team = 1, x = 222.00, y = 204.00 },
+  { slot = 6, team = 2, x = 85.00, y = 84.00 },
+  { slot = 7, team = 1, x = 79.00, y = 223.00 },
+  { slot = 8, team = 2, x = 207.00, y = 72.00 },
+]
+resource_pools = [
+  { x = 142.00, y = 4.00, tier = "contested" },
+  { x = 158.00, y = 4.00, tier = "contested" },
+  { x = 25.00, y = 6.00, tier = "natural" },
+  { x = 276.00, y = 11.00, tier = "natural" },
+  { x = 204.00, y = 18.00, tier = "contested" },
+  { x = 293.00, y = 25.00, tier = "natural" },
+  { x = 5.00, y = 26.00, tier = "natural" },
+  { x = 95.00, y = 29.00, tier = "contested" },
+  { x = 260.00, y = 41.00, tier = "contested" },
+  { x = 47.00, y = 43.00, tier = "contested" },
+  { x = 221.00, y = 68.00, tier = "natural" },
+  { x = 76.00, y = 74.00, tier = "natural" },
+  { x = 29.00, y = 83.00, tier = "contested" },
+  { x = 211.00, y = 87.00, tier = "natural" },
+  { x = 262.00, y = 91.00, tier = "contested" },
+  { x = 69.00, y = 92.00, tier = "natural" },
+  { x = 132.00, y = 135.00, tier = "contested" },
+  { x = 166.00, y = 135.00, tier = "contested" },
+  { x = 5.00, y = 144.00, tier = "contested" },
+  { x = 295.00, y = 144.00, tier = "contested" },
+  { x = 5.00, y = 159.00, tier = "contested" },
+  { x = 295.00, y = 159.00, tier = "contested" },
+  { x = 166.00, y = 167.00, tier = "contested" },
+  { x = 132.00, y = 168.00, tier = "contested" },
+  { x = 209.00, y = 205.00, tier = "natural" },
+  { x = 23.00, y = 206.00, tier = "contested" },
+  { x = 282.00, y = 208.00, tier = "contested" },
+  { x = 80.00, y = 212.00, tier = "natural" },
+  { x = 225.00, y = 220.00, tier = "natural" },
+  { x = 90.00, y = 231.00, tier = "natural" },
+  { x = 259.00, y = 249.00, tier = "contested" },
+  { x = 45.00, y = 256.00, tier = "contested" },
+  { x = 209.00, y = 270.00, tier = "contested" },
+  { x = 91.00, y = 277.00, tier = "contested" },
+  { x = 282.00, y = 278.00, tier = "natural" },
+  { x = 4.00, y = 279.00, tier = "natural" },
+  { x = 275.00, y = 288.00, tier = "natural" },
+  { x = 24.00, y = 292.00, tier = "natural" },
+  { x = 142.00, y = 295.00, tier = "contested" },
+  { x = 158.00, y = 295.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "300x300 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=8, HoverGroups=4, OverCliffGroups=8, NavalGroups=4, Water=54.4%, Lava=3.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=2647, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "40 total resource pools (16 natural, 0 expansion, 24 contested)"
+
+[[maps]]
+id = "interlocked"
+name = "Interlocked"
+rw_display_name = "Interlocked (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "SlagCaldera"
+size_tiles = [120, 120]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 0
+hazard_terrain = "MoltenSlag"
+primary_domains = ["land", "air"]
+secondary_domains = ["hover"]
+topology_archetype = "spiral_lava_corridors"
+cyberpunk_theme_notes = "Compact 8-player volcanic basalt battlefield woven with interlocking spiral molten lava channels while keeping a connected land-and-hover path network."
+spawns = [
+  { slot = 1, team = 1, x = 32.00, y = 111.00 },
+  { slot = 2, team = 2, x = 88.00, y = 6.00 },
+  { slot = 3, team = 1, x = 8.00, y = 83.00 },
+  { slot = 4, team = 2, x = 108.00, y = 30.00 },
+  { slot = 5, team = 1, x = 112.00, y = 87.00 },
+  { slot = 6, team = 2, x = 34.00, y = 6.00 },
+  { slot = 7, team = 1, x = 87.00, y = 109.00 },
+  { slot = 8, team = 2, x = 8.00, y = 32.00 },
+]
+resource_pools = [
+  { x = 26.00, y = 4.00, tier = "natural" },
+  { x = 93.00, y = 4.00, tier = "natural" },
+  { x = 60.00, y = 21.00, tier = "expansion" },
+  { x = 7.00, y = 28.00, tier = "natural" },
+  { x = 116.00, y = 32.00, tier = "natural" },
+  { x = 51.00, y = 51.00, tier = "contested" },
+  { x = 69.00, y = 51.00, tier = "contested" },
+  { x = 21.00, y = 60.00, tier = "expansion" },
+  { x = 99.00, y = 60.00, tier = "expansion" },
+  { x = 51.00, y = 69.00, tier = "contested" },
+  { x = 69.00, y = 69.00, tier = "contested" },
+  { x = 115.00, y = 87.00, tier = "natural" },
+  { x = 6.00, y = 92.00, tier = "natural" },
+  { x = 60.00, y = 99.00, tier = "expansion" },
+  { x = 27.00, y = 115.00, tier = "natural" },
+  { x = 89.00, y = 115.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "120x120 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=0, Water=0.0%, Lava=23.1%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "16 total resource pools (8 natural, 4 expansion, 4 contested)"
+
+[[maps]]
+id = "interlocked_large"
+name = "Interlocked Large"
+rw_display_name = "Interlocked Large (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "SlagCaldera"
+size_tiles = [240, 240]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = true
+expected_land_groups = 4
+expected_hover_groups = 4
+expected_overcliff_groups = 4
+expected_naval_groups = 0
+hazard_terrain = "MoltenSlag"
+primary_domains = ["air"]
+secondary_domains = ["land", "hover"]
+topology_archetype = "air_only_lava_sectors"
+cyberpunk_theme_notes = "Grand 240x240 volcanic theater divided by unbroken molten lava channels into four strictly Air-only 2-player sectors plus isolated dropship resource islands."
+spawns = [
+  { slot = 1, team = 1, x = 76.00, y = 232.00 },
+  { slot = 2, team = 2, x = 164.00, y = 5.00 },
+  { slot = 3, team = 1, x = 6.00, y = 165.00 },
+  { slot = 4, team = 2, x = 233.00, y = 75.00 },
+  { slot = 5, team = 1, x = 6.00, y = 76.00 },
+  { slot = 6, team = 2, x = 77.00, y = 5.00 },
+  { slot = 7, team = 1, x = 165.00, y = 232.00 },
+  { slot = 8, team = 2, x = 233.00, y = 164.00 },
+]
+resource_pools = [
+  { x = 26.00, y = 4.00, tier = "contested" },
+  { x = 93.00, y = 4.00, tier = "natural" },
+  { x = 146.00, y = 4.00, tier = "natural" },
+  { x = 213.00, y = 4.00, tier = "contested" },
+  { x = 7.00, y = 28.00, tier = "contested" },
+  { x = 236.00, y = 32.00, tier = "contested" },
+  { x = 100.00, y = 38.00, tier = "expansion" },
+  { x = 144.00, y = 40.00, tier = "expansion" },
+  { x = 51.00, y = 51.00, tier = "contested" },
+  { x = 69.00, y = 51.00, tier = "contested" },
+  { x = 171.00, y = 51.00, tier = "contested" },
+  { x = 189.00, y = 51.00, tier = "contested" },
+  { x = 99.00, y = 60.00, tier = "contested" },
+  { x = 141.00, y = 60.00, tier = "contested" },
+  { x = 156.00, y = 68.00, tier = "contested" },
+  { x = 51.00, y = 69.00, tier = "contested" },
+  { x = 69.00, y = 69.00, tier = "contested" },
+  { x = 189.00, y = 69.00, tier = "contested" },
+  { x = 171.00, y = 83.00, tier = "contested" },
+  { x = 235.00, y = 87.00, tier = "natural" },
+  { x = 6.00, y = 92.00, tier = "natural" },
+  { x = 126.00, y = 92.00, tier = "contested" },
+  { x = 37.00, y = 103.00, tier = "expansion" },
+  { x = 205.00, y = 103.00, tier = "expansion" },
+  { x = 93.00, y = 124.00, tier = "contested" },
+  { x = 146.00, y = 124.00, tier = "contested" },
+  { x = 39.00, y = 136.00, tier = "contested" },
+  { x = 205.00, y = 136.00, tier = "expansion" },
+  { x = 7.00, y = 148.00, tier = "natural" },
+  { x = 127.00, y = 148.00, tier = "contested" },
+  { x = 236.00, y = 152.00, tier = "natural" },
+  { x = 69.00, y = 156.00, tier = "contested" },
+  { x = 51.00, y = 171.00, tier = "contested" },
+  { x = 171.00, y = 171.00, tier = "contested" },
+  { x = 189.00, y = 171.00, tier = "contested" },
+  { x = 83.00, y = 172.00, tier = "contested" },
+  { x = 99.00, y = 180.00, tier = "contested" },
+  { x = 141.00, y = 180.00, tier = "contested" },
+  { x = 51.00, y = 189.00, tier = "contested" },
+  { x = 69.00, y = 189.00, tier = "contested" },
+  { x = 171.00, y = 189.00, tier = "contested" },
+  { x = 189.00, y = 189.00, tier = "contested" },
+  { x = 98.00, y = 199.00, tier = "expansion" },
+  { x = 143.00, y = 200.00, tier = "expansion" },
+  { x = 235.00, y = 207.00, tier = "contested" },
+  { x = 6.00, y = 212.00, tier = "contested" },
+  { x = 27.00, y = 235.00, tier = "contested" },
+  { x = 89.00, y = 235.00, tier = "natural" },
+  { x = 147.00, y = 235.00, tier = "natural" },
+  { x = 209.00, y = 235.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "240x240 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=4, HoverGroups=4, OverCliffGroups=4, NavalGroups=0, Water=0.0%, Lava=26.8%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "50 total resource pools (8 natural, 7 expansion, 35 contested)"
+
+[[maps]]
+id = "isle_ring"
+name = "Isle Ring"
+rw_display_name = "Isle Ring (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "DarkArchipelago"
+size_tiles = [150, 150]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 8
+expected_hover_groups = 1
+expected_overcliff_groups = 8
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "ring_of_eight_islands"
+cyberpunk_theme_notes = "Eight isolated green islands arranged in a circular ring around an open ocean arena, supplemented by four corner expansion islets."
+spawns = [
+  { slot = 1, team = 1, x = 77.00, y = 119.00 },
+  { slot = 2, team = 2, x = 78.00, y = 30.00 },
+  { slot = 3, team = 1, x = 106.00, y = 98.00 },
+  { slot = 4, team = 2, x = 45.00, y = 39.00 },
+  { slot = 5, team = 1, x = 119.00, y = 66.00 },
+  { slot = 6, team = 2, x = 32.00, y = 67.00 },
+  { slot = 7, team = 1, x = 112.00, y = 38.00 },
+  { slot = 8, team = 2, x = 47.00, y = 95.00 },
+]
+resource_pools = [
+  { x = 126.00, y = 2.00, tier = "expansion" },
+  { x = 30.00, y = 3.00, tier = "expansion" },
+  { x = 78.00, y = 16.00, tier = "natural" },
+  { x = 148.00, y = 20.00, tier = "expansion" },
+  { x = 4.00, y = 25.00, tier = "contested" },
+  { x = 125.00, y = 27.00, tier = "natural" },
+  { x = 33.00, y = 28.00, tier = "natural" },
+  { x = 77.00, y = 51.00, tier = "expansion" },
+  { x = 16.00, y = 67.00, tier = "natural" },
+  { x = 137.00, y = 67.00, tier = "natural" },
+  { x = 63.00, y = 68.00, tier = "expansion" },
+  { x = 93.00, y = 69.00, tier = "expansion" },
+  { x = 77.00, y = 86.00, tier = "expansion" },
+  { x = 33.00, y = 104.00, tier = "natural" },
+  { x = 119.00, y = 110.00, tier = "natural" },
+  { x = 4.00, y = 127.00, tier = "contested" },
+  { x = 148.00, y = 129.00, tier = "contested" },
+  { x = 76.00, y = 135.00, tier = "natural" },
+  { x = 28.00, y = 146.00, tier = "contested" },
+  { x = 128.00, y = 147.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "150x150 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=8, HoverGroups=1, OverCliffGroups=8, NavalGroups=1, Water=63.4%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=1398, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "20 total resource pools (8 natural, 7 expansion, 5 contested)"
+
+[[maps]]
+id = "large_ice_outcrop"
+name = "Large Ice Outcrop"
+rw_display_name = "Large Ice Outcrop (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "ToxicHighlands"
+size_tiles = [145, 145]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 4
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "glacial_outcrop_fjords"
+cyberpunk_theme_notes = "Expansive snow-and-ice central outcrop carved by four deep coastal fjords, placing all eight bases along icy shorelines with connected frozen interior routes."
+spawns = [
+  { slot = 1, team = 1, x = 123.00, y = 69.00 },
+  { slot = 2, team = 2, x = 13.00, y = 71.00 },
+  { slot = 3, team = 1, x = 128.00, y = 10.00 },
+  { slot = 4, team = 2, x = 15.00, y = 11.00 },
+  { slot = 5, team = 1, x = 138.00, y = 133.00 },
+  { slot = 6, team = 2, x = 15.00, y = 136.00 },
+  { slot = 7, team = 1, x = 72.00, y = 137.00 },
+  { slot = 8, team = 2, x = 71.00, y = 4.00 },
+]
+resource_pools = [
+  { x = 63.00, y = 6.00, tier = "natural" },
+  { x = 9.00, y = 13.00, tier = "natural" },
+  { x = 120.00, y = 13.00, tier = "natural" },
+  { x = 93.00, y = 15.00, tier = "expansion" },
+  { x = 38.00, y = 29.00, tier = "expansion" },
+  { x = 60.00, y = 62.00, tier = "contested" },
+  { x = 6.00, y = 71.00, tier = "natural" },
+  { x = 133.00, y = 71.00, tier = "natural" },
+  { x = 83.00, y = 84.00, tier = "contested" },
+  { x = 96.00, y = 118.00, tier = "expansion" },
+  { x = 41.00, y = 134.00, tier = "expansion" },
+  { x = 129.00, y = 134.00, tier = "natural" },
+  { x = 9.00, y = 137.00, tier = "natural" },
+  { x = 81.00, y = 138.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "145x145 ToxicHighlands (Snow / Ice / Alpine (crisp white snowfields, pale glacial ice shelves & dark arctic seas))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=4, Water=19.7%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=1039, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "14 total resource pools (8 natural, 4 expansion, 2 contested)"
+
+[[maps]]
+id = "lava_bio_grid"
+name = "Lava Bio-grid"
+rw_display_name = "Lava Bio-grid (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "SlagCaldera"
+size_tiles = [230, 230]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = true
+expected_land_groups = 8
+expected_hover_groups = 8
+expected_overcliff_groups = 8
+expected_naval_groups = 1
+hazard_terrain = "MoltenSlag"
+primary_domains = ["air"]
+secondary_domains = ["land", "hover"]
+topology_archetype = "air_only_lava_cell_grid"
+cyberpunk_theme_notes = "Iconic 230x230 stone-and-lava checkerboard sealing all 8 spawns in strictly Air-only lava cells around a central freshwater lake and rich dropship expansion cells."
+spawns = [
+  { slot = 1, team = 1, x = 138.00, y = 178.00 },
+  { slot = 2, team = 2, x = 84.00, y = 45.00 },
+  { slot = 3, team = 1, x = 87.00, y = 179.00 },
+  { slot = 4, team = 2, x = 139.00, y = 44.00 },
+  { slot = 5, team = 1, x = 44.00, y = 135.00 },
+  { slot = 6, team = 2, x = 179.00, y = 83.00 },
+  { slot = 7, team = 1, x = 44.00, y = 82.00 },
+  { slot = 8, team = 2, x = 179.00, y = 139.00 },
+]
+resource_pools = [
+  { x = 24.00, y = 15.00, tier = "contested" },
+  { x = 102.00, y = 15.00, tier = "expansion" },
+  { x = 121.00, y = 15.00, tier = "expansion" },
+  { x = 202.00, y = 15.00, tier = "contested" },
+  { x = 105.00, y = 34.00, tier = "expansion" },
+  { x = 117.00, y = 34.00, tier = "expansion" },
+  { x = 38.00, y = 38.00, tier = "contested" },
+  { x = 84.00, y = 38.00, tier = "natural" },
+  { x = 139.00, y = 38.00, tier = "natural" },
+  { x = 187.00, y = 40.00, tier = "contested" },
+  { x = 68.00, y = 44.00, tier = "natural" },
+  { x = 158.00, y = 45.00, tier = "natural" },
+  { x = 181.00, y = 66.00, tier = "natural" },
+  { x = 45.00, y = 67.00, tier = "natural" },
+  { x = 153.00, y = 71.00, tier = "expansion" },
+  { x = 72.00, y = 72.00, tier = "expansion" },
+  { x = 37.00, y = 82.00, tier = "natural" },
+  { x = 188.00, y = 83.00, tier = "natural" },
+  { x = 109.00, y = 93.00, tier = "contested" },
+  { x = 12.00, y = 95.00, tier = "expansion" },
+  { x = 214.00, y = 97.00, tier = "expansion" },
+  { x = 33.00, y = 99.00, tier = "expansion" },
+  { x = 192.00, y = 100.00, tier = "expansion" },
+  { x = 127.00, y = 109.00, tier = "contested" },
+  { x = 33.00, y = 111.00, tier = "expansion" },
+  { x = 96.00, y = 112.00, tier = "contested" },
+  { x = 192.00, y = 112.00, tier = "expansion" },
+  { x = 12.00, y = 116.00, tier = "expansion" },
+  { x = 214.00, y = 116.00, tier = "expansion" },
+  { x = 132.00, y = 129.00, tier = "contested" },
+  { x = 37.00, y = 135.00, tier = "natural" },
+  { x = 121.00, y = 136.00, tier = "contested" },
+  { x = 188.00, y = 139.00, tier = "natural" },
+  { x = 71.00, y = 152.00, tier = "expansion" },
+  { x = 155.00, y = 153.00, tier = "expansion" },
+  { x = 45.00, y = 155.00, tier = "expansion" },
+  { x = 181.00, y = 158.00, tier = "natural" },
+  { x = 68.00, y = 179.00, tier = "natural" },
+  { x = 160.00, y = 179.00, tier = "expansion" },
+  { x = 39.00, y = 185.00, tier = "contested" },
+  { x = 87.00, y = 186.00, tier = "natural" },
+  { x = 138.00, y = 186.00, tier = "natural" },
+  { x = 187.00, y = 186.00, tier = "contested" },
+  { x = 104.00, y = 190.00, tier = "expansion" },
+  { x = 116.00, y = 190.00, tier = "expansion" },
+  { x = 101.00, y = 214.00, tier = "expansion" },
+  { x = 119.00, y = 214.00, tier = "expansion" },
+  { x = 214.00, y = 214.00, tier = "contested" },
+  { x = 18.00, y = 216.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "230x230 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=8, HoverGroups=8, OverCliffGroups=8, NavalGroups=1, Water=4.5%, Lava=11.3%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=312, TallOverCliffObstacles(elev=4)=54"
+resource_distribution = "49 total resource pools (14 natural, 22 expansion, 13 contested)"
+
+[[maps]]
+id = "lava_divide"
+name = "Lava Divide"
+rw_display_name = "Lava Divide (8p)"
+player_count = 8
+team_layout = "4v4"
+biome = "NeonRidge"
+size_tiles = [170, 170]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = true
+expected_land_groups = 2
+expected_hover_groups = 2
+expected_overcliff_groups = 2
+expected_naval_groups = 4
+hazard_terrain = "MoltenSlag"
+primary_domains = ["air"]
+secondary_domains = ["land", "hover"]
+topology_archetype = "air_only_vertical_lava_chasm"
+cyberpunk_theme_notes = "Lush 4v4 grassland battlefield bisected down the center by an unbroken molten lava chasm—strictly Air-only across the divide for pure air/dropship warfare."
+spawns = [
+  { slot = 1, team = 1, x = 152.00, y = 53.00 },
+  { slot = 2, team = 2, x = 6.00, y = 54.00 },
+  { slot = 3, team = 1, x = 152.00, y = 103.00 },
+  { slot = 4, team = 2, x = 7.00, y = 106.00 },
+  { slot = 5, team = 1, x = 153.00, y = 8.00 },
+  { slot = 6, team = 2, x = 7.00, y = 8.00 },
+  { slot = 7, team = 1, x = 148.00, y = 142.00 },
+  { slot = 8, team = 2, x = 9.00, y = 154.00 },
+]
+resource_pools = [
+  { x = 65.00, y = 11.00, tier = "contested" },
+  { x = 19.00, y = 12.00, tier = "natural" },
+  { x = 107.00, y = 13.00, tier = "contested" },
+  { x = 145.00, y = 14.00, tier = "natural" },
+  { x = 106.00, y = 56.00, tier = "contested" },
+  { x = 12.00, y = 57.00, tier = "natural" },
+  { x = 142.00, y = 57.00, tier = "natural" },
+  { x = 70.00, y = 58.00, tier = "contested" },
+  { x = 106.00, y = 103.00, tier = "contested" },
+  { x = 18.00, y = 105.00, tier = "natural" },
+  { x = 68.00, y = 105.00, tier = "contested" },
+  { x = 139.00, y = 106.00, tier = "natural" },
+  { x = 140.00, y = 144.00, tier = "natural" },
+  { x = 110.00, y = 152.00, tier = "expansion" },
+  { x = 73.00, y = 154.00, tier = "contested" },
+  { x = 20.00, y = 156.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "170x170 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=2, HoverGroups=2, OverCliffGroups=2, NavalGroups=4, Water=1.0%, Lava=3.7%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=211, TallOverCliffObstacles(elev=4)=674"
+resource_distribution = "16 total resource pools (8 natural, 1 expansion, 7 contested)"
+
+[[maps]]
+id = "archipelago_eight"
+name = "Many Islands"
+rw_display_name = "Many Islands (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "DarkArchipelago"
+size_tiles = [190, 190]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 8
+expected_hover_groups = 1
+expected_overcliff_groups = 8
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "organic_island_archipelago"
+cyberpunk_theme_notes = "Classic 8-player tropical archipelago of organically scattered green islands surrounded by continuous deep ocean for fleet, hover, and amphibious dominance."
+spawns = [
+  { slot = 1, team = 1, x = 34.00, y = 164.00 },
+  { slot = 2, team = 2, x = 138.00, y = 22.00 },
+  { slot = 3, team = 1, x = 17.00, y = 86.00 },
+  { slot = 4, team = 2, x = 164.00, y = 81.00 },
+  { slot = 5, team = 1, x = 74.00, y = 75.00 },
+  { slot = 6, team = 2, x = 32.00, y = 18.00 },
+  { slot = 7, team = 1, x = 108.00, y = 125.00 },
+  { slot = 8, team = 2, x = 148.00, y = 158.00 },
+]
+resource_pools = [
+  { x = 54.00, y = 13.00, tier = "expansion" },
+  { x = 84.00, y = 20.00, tier = "contested" },
+  { x = 25.00, y = 21.00, tier = "natural" },
+  { x = 118.00, y = 21.00, tier = "expansion" },
+  { x = 161.00, y = 24.00, tier = "expansion" },
+  { x = 57.00, y = 70.00, tier = "natural" },
+  { x = 16.00, y = 76.00, tier = "natural" },
+  { x = 164.00, y = 76.00, tier = "natural" },
+  { x = 164.00, y = 87.00, tier = "natural" },
+  { x = 91.00, y = 88.00, tier = "expansion" },
+  { x = 17.00, y = 96.00, tier = "natural" },
+  { x = 99.00, y = 112.00, tier = "natural" },
+  { x = 115.00, y = 135.00, tier = "natural" },
+  { x = 155.00, y = 152.00, tier = "natural" },
+  { x = 19.00, y = 164.00, tier = "natural" },
+  { x = 55.00, y = 171.00, tier = "expansion" },
+  { x = 99.00, y = 174.00, tier = "contested" },
+  { x = 136.00, y = 176.00, tier = "expansion" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "190x190 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=8, HoverGroups=1, OverCliffGroups=8, NavalGroups=1, Water=49.5%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=1824, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "18 total resource pools (10 natural, 6 expansion, 2 contested)"
+
+[[maps]]
+id = "random_islands"
+name = "Random Islands"
+rw_display_name = "Random Islands (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "DarkArchipelago"
+size_tiles = [160, 110]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 8
+expected_hover_groups = 1
+expected_overcliff_groups = 8
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "scattered_rectangular_islands"
+cyberpunk_theme_notes = "Rectangular 160x110 ocean expanse scattered with eight distinct isolated islands of varying shapes and cliff profiles."
+spawns = [
+  { slot = 1, team = 1, x = 114.00, y = 91.00 },
+  { slot = 2, team = 2, x = 41.00, y = 13.00 },
+  { slot = 3, team = 1, x = 41.00, y = 92.00 },
+  { slot = 4, team = 2, x = 118.00, y = 14.00 },
+  { slot = 5, team = 1, x = 154.00, y = 58.00 },
+  { slot = 6, team = 2, x = 4.00, y = 55.00 },
+  { slot = 7, team = 1, x = 96.00, y = 63.00 },
+  { slot = 8, team = 2, x = 74.00, y = 40.00 },
+]
+resource_pools = [
+  { x = 6.00, y = 4.00, tier = "expansion" },
+  { x = 151.00, y = 5.00, tier = "expansion" },
+  { x = 117.00, y = 7.00, tier = "natural" },
+  { x = 46.00, y = 9.00, tier = "natural" },
+  { x = 71.00, y = 19.00, tier = "expansion" },
+  { x = 121.00, y = 43.00, tier = "expansion" },
+  { x = 69.00, y = 48.00, tier = "natural" },
+  { x = 3.00, y = 49.00, tier = "natural" },
+  { x = 102.00, y = 60.00, tier = "natural" },
+  { x = 156.00, y = 68.00, tier = "natural" },
+  { x = 44.00, y = 71.00, tier = "expansion" },
+  { x = 91.00, y = 96.00, tier = "expansion" },
+  { x = 114.00, y = 101.00, tier = "natural" },
+  { x = 37.00, y = 102.00, tier = "natural" },
+  { x = 8.00, y = 105.00, tier = "expansion" },
+  { x = 148.00, y = 105.00, tier = "expansion" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "160x110 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=8, HoverGroups=1, OverCliffGroups=8, NavalGroups=1, Water=58.9%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=1650, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "16 total resource pools (8 natural, 8 expansion, 0 contested)"
+
+[[maps]]
+id = "tornado_eye"
+name = "Tornado eye"
+rw_display_name = "Tornado eye (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "ToxicHighlands"
+size_tiles = [180, 180]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 8
+expected_hover_groups = 1
+expected_overcliff_groups = 8
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "spiral_frost_archipelago_eye"
+cyberpunk_theme_notes = "Swirling 8-island snow-and-ice archipelago spiraling around a vast open-water central eye with full naval and hover sea lanes."
+spawns = [
+  { slot = 1, team = 1, x = 58.00, y = 40.00 },
+  { slot = 2, team = 2, x = 126.00, y = 125.00 },
+  { slot = 3, team = 1, x = 124.00, y = 49.00 },
+  { slot = 4, team = 2, x = 48.00, y = 124.00 },
+  { slot = 5, team = 1, x = 140.00, y = 86.00 },
+  { slot = 6, team = 2, x = 47.00, y = 84.00 },
+  { slot = 7, team = 1, x = 88.00, y = 140.00 },
+  { slot = 8, team = 2, x = 98.00, y = 37.00 },
+]
+resource_pools = [
+  { x = 57.00, y = 1.00, tier = "expansion" },
+  { x = 145.00, y = 1.00, tier = "contested" },
+  { x = 119.00, y = 12.00, tier = "expansion" },
+  { x = 50.00, y = 18.00, tier = "expansion" },
+  { x = 92.00, y = 41.00, tier = "natural" },
+  { x = 3.00, y = 46.00, tier = "contested" },
+  { x = 62.00, y = 50.00, tier = "natural" },
+  { x = 119.00, y = 50.00, tier = "natural" },
+  { x = 178.00, y = 50.00, tier = "contested" },
+  { x = 24.00, y = 52.00, tier = "expansion" },
+  { x = 86.00, y = 54.00, tier = "expansion" },
+  { x = 111.00, y = 61.00, tier = "natural" },
+  { x = 164.00, y = 62.00, tier = "expansion" },
+  { x = 66.00, y = 65.00, tier = "expansion" },
+  { x = 126.00, y = 81.00, tier = "natural" },
+  { x = 138.00, y = 82.00, tier = "natural" },
+  { x = 54.00, y = 87.00, tier = "natural" },
+  { x = 95.00, y = 89.00, tier = "contested" },
+  { x = 65.00, y = 92.00, tier = "natural" },
+  { x = 155.00, y = 100.00, tier = "expansion" },
+  { x = 124.00, y = 112.00, tier = "natural" },
+  { x = 74.00, y = 113.00, tier = "expansion" },
+  { x = 178.00, y = 113.00, tier = "contested" },
+  { x = 13.00, y = 114.00, tier = "expansion" },
+  { x = 130.00, y = 123.00, tier = "natural" },
+  { x = 57.00, y = 124.00, tier = "natural" },
+  { x = 1.00, y = 125.00, tier = "contested" },
+  { x = 101.00, y = 126.00, tier = "natural" },
+  { x = 90.00, y = 135.00, tier = "natural" },
+  { x = 131.00, y = 160.00, tier = "expansion" },
+  { x = 53.00, y = 163.00, tier = "expansion" },
+  { x = 8.00, y = 176.00, tier = "contested" },
+  { x = 131.00, y = 177.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "180x180 ToxicHighlands (Snow / Ice / Alpine (crisp white snowfields, pale glacial ice shelves & dark arctic seas))"
+connectivity_summary = "LandGroups=8, HoverGroups=1, OverCliffGroups=8, NavalGroups=1, Water=56.6%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=4004, TallOverCliffObstacles(elev=4)=34"
+resource_distribution = "33 total resource pools (13 natural, 12 expansion, 8 contested)"
+
+[[maps]]
+id = "twin_continents"
+name = "Two Sides"
+rw_display_name = "Two Sides (8p)"
+player_count = 8
+team_layout = "4v4"
+biome = "SlagCaldera"
+size_tiles = [120, 120]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 0
+hazard_terrain = "MoltenSlag"
+primary_domains = ["land", "air"]
+secondary_domains = ["hover"]
+topology_archetype = "lava_divided_two_sides"
+cyberpunk_theme_notes = "Classic 4v4 North-vs-South volcanic arena split across the middle by glowing molten lava fields with a single narrow central land pass."
+spawns = [
+  { slot = 1, team = 1, x = 106.00, y = 108.00 },
+  { slot = 2, team = 2, x = 15.00, y = 6.00 },
+  { slot = 3, team = 1, x = 10.00, y = 89.00 },
+  { slot = 4, team = 2, x = 109.00, y = 29.00 },
+  { slot = 5, team = 1, x = 38.00, y = 104.00 },
+  { slot = 6, team = 2, x = 87.00, y = 14.00 },
+  { slot = 7, team = 1, x = 71.00, y = 108.00 },
+  { slot = 8, team = 2, x = 51.00, y = 8.00 },
+]
+resource_pools = [
+  { x = 8.00, y = 6.00, tier = "natural" },
+  { x = 46.00, y = 9.00, tier = "natural" },
+  { x = 82.00, y = 11.00, tier = "natural" },
+  { x = 105.00, y = 28.00, tier = "natural" },
+  { x = 4.00, y = 47.00, tier = "contested" },
+  { x = 61.00, y = 52.00, tier = "contested" },
+  { x = 61.00, y = 60.00, tier = "contested" },
+  { x = 117.00, y = 62.00, tier = "expansion" },
+  { x = 14.00, y = 86.00, tier = "natural" },
+  { x = 43.00, y = 106.00, tier = "natural" },
+  { x = 75.00, y = 108.00, tier = "natural" },
+  { x = 113.00, y = 110.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "120x120 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=0, Water=0.9%, Lava=30.4%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=68, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "12 total resource pools (8 natural, 1 expansion, 3 contested)"
+
+[[maps]]
+id = "volcano_island"
+name = "Volcano"
+rw_display_name = "Volcano (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "SlagCaldera"
+size_tiles = [150, 150]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "circular_volcanic_island"
+cyberpunk_theme_notes = "Broad circular volcanic mountain island ringed by navigable ocean with a smoldering central magma caldera and eight coastal footholds."
+spawns = [
+  { slot = 1, team = 1, x = 72.00, y = 127.00 },
+  { slot = 2, team = 2, x = 69.00, y = 21.00 },
+  { slot = 3, team = 1, x = 33.00, y = 110.00 },
+  { slot = 4, team = 2, x = 111.00, y = 32.00 },
+  { slot = 5, team = 1, x = 20.00, y = 68.00 },
+  { slot = 6, team = 2, x = 126.00, y = 68.00 },
+  { slot = 7, team = 1, x = 33.00, y = 31.00 },
+  { slot = 8, team = 2, x = 117.00, y = 112.00 },
+]
+resource_pools = [
+  { x = 16.00, y = 10.00, tier = "expansion" },
+  { x = 130.00, y = 10.00, tier = "expansion" },
+  { x = 69.00, y = 17.00, tier = "natural" },
+  { x = 29.00, y = 32.00, tier = "natural" },
+  { x = 115.00, y = 35.00, tier = "natural" },
+  { x = 72.00, y = 60.00, tier = "expansion" },
+  { x = 131.00, y = 69.00, tier = "natural" },
+  { x = 15.00, y = 71.00, tier = "natural" },
+  { x = 57.00, y = 73.00, tier = "expansion" },
+  { x = 88.00, y = 73.00, tier = "expansion" },
+  { x = 71.00, y = 86.00, tier = "expansion" },
+  { x = 29.00, y = 112.00, tier = "natural" },
+  { x = 121.00, y = 114.00, tier = "natural" },
+  { x = 137.00, y = 134.00, tier = "expansion" },
+  { x = 72.00, y = 135.00, tier = "natural" },
+  { x = 14.00, y = 136.00, tier = "expansion" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "150x150 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=34.2%, Lava=1.1%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=876, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "16 total resource pools (8 natural, 8 expansion, 0 contested)"
+
+[[maps]]
+id = "volcano_crater"
+name = "Volcano Crater"
+rw_display_name = "Volcano Crater (8p)"
+player_count = 8
+team_layout = "4v4_or_FFA"
+biome = "SlagCaldera"
+size_tiles = [150, 150]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 8
+expected_hover_groups = 1
+expected_overcliff_groups = 8
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "ring_islands_around_magma_crater"
+cyberpunk_theme_notes = "Eight isolated outer spawn islands arranged around a navigable water moat encircling a massive molten volcano crater packed with dropship-only resources."
+spawns = [
+  { slot = 1, team = 1, x = 75.00, y = 142.00 },
+  { slot = 2, team = 2, x = 72.00, y = 5.00 },
+  { slot = 3, team = 1, x = 14.00, y = 132.00 },
+  { slot = 4, team = 2, x = 135.00, y = 10.00 },
+  { slot = 5, team = 1, x = 8.00, y = 65.00 },
+  { slot = 6, team = 2, x = 143.00, y = 66.00 },
+  { slot = 7, team = 1, x = 12.00, y = 13.00 },
+  { slot = 8, team = 2, x = 138.00, y = 135.00 },
+]
+resource_pools = [
+  { x = 55.00, y = 4.00, tier = "natural" },
+  { x = 95.00, y = 5.00, tier = "expansion" },
+  { x = 124.00, y = 5.00, tier = "natural" },
+  { x = 25.00, y = 6.00, tier = "natural" },
+  { x = 144.00, y = 19.00, tier = "natural" },
+  { x = 4.00, y = 25.00, tier = "natural" },
+  { x = 45.00, y = 43.00, tier = "contested" },
+  { x = 108.00, y = 43.00, tier = "expansion" },
+  { x = 145.00, y = 46.00, tier = "expansion" },
+  { x = 4.00, y = 49.00, tier = "natural" },
+  { x = 60.00, y = 53.00, tier = "contested" },
+  { x = 92.00, y = 55.00, tier = "contested" },
+  { x = 75.00, y = 69.00, tier = "contested" },
+  { x = 71.00, y = 75.00, tier = "contested" },
+  { x = 4.00, y = 82.00, tier = "natural" },
+  { x = 50.00, y = 82.00, tier = "contested" },
+  { x = 144.00, y = 86.00, tier = "expansion" },
+  { x = 91.00, y = 91.00, tier = "contested" },
+  { x = 45.00, y = 100.00, tier = "contested" },
+  { x = 107.00, y = 105.00, tier = "contested" },
+  { x = 4.00, y = 119.00, tier = "natural" },
+  { x = 145.00, y = 124.00, tier = "natural" },
+  { x = 58.00, y = 144.00, tier = "natural" },
+  { x = 90.00, y = 144.00, tier = "natural" },
+  { x = 22.00, y = 145.00, tier = "natural" },
+  { x = 123.00, y = 145.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "150x150 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=8, HoverGroups=1, OverCliffGroups=8, NavalGroups=1, Water=26.8%, Lava=14.9%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=640, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "26 total resource pools (13 natural, 4 expansion, 9 contested)"
+
+# =============================================================================
+# 10-PLAYER SKIRMISH MAPS (9)
+# =============================================================================
+
+[[maps]]
+id = "grand_bridgehead"
+name = "Crossing Large"
+rw_display_name = "Crossing Large (10p)"
+player_count = 10
+team_layout = "5v5"
+biome = "NeonRidge"
+size_tiles = [230, 230]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = true
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 4
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "giant_central_crossing_seas"
+cyberpunk_theme_notes = "Epic 230x230 5v5 grassland theater linking East and West armies across a massive central crossing island bordered by vast northern and southern naval seas."
+spawns = [
+  { slot = 1, team = 1, x = 212.00, y = 127.00 },
+  { slot = 2, team = 2, x = 19.00, y = 83.00 },
+  { slot = 3, team = 1, x = 208.00, y = 47.00 },
+  { slot = 4, team = 2, x = 19.00, y = 169.00 },
+  { slot = 5, team = 1, x = 213.00, y = 170.00 },
+  { slot = 6, team = 2, x = 20.00, y = 49.00 },
+  { slot = 7, team = 1, x = 214.00, y = 90.00 },
+  { slot = 8, team = 2, x = 18.00, y = 121.00 },
+  { slot = 9, team = 1, x = 186.00, y = 104.00 },
+  { slot = 10, team = 2, x = 47.00, y = 103.00 },
+]
+resource_pools = [
+  { x = 115.00, y = 6.00, tier = "contested" },
+  { x = 133.00, y = 18.00, tier = "contested" },
+  { x = 195.00, y = 22.00, tier = "expansion" },
+  { x = 40.00, y = 24.00, tier = "expansion" },
+  { x = 90.00, y = 40.00, tier = "contested" },
+  { x = 102.00, y = 46.00, tier = "contested" },
+  { x = 197.00, y = 50.00, tier = "natural" },
+  { x = 218.00, y = 50.00, tier = "natural" },
+  { x = 12.00, y = 52.00, tier = "natural" },
+  { x = 29.00, y = 52.00, tier = "natural" },
+  { x = 142.00, y = 60.00, tier = "contested" },
+  { x = 61.00, y = 63.00, tier = "contested" },
+  { x = 133.00, y = 65.00, tier = "contested" },
+  { x = 174.00, y = 71.00, tier = "expansion" },
+  { x = 29.00, y = 84.00, tier = "natural" },
+  { x = 9.00, y = 86.00, tier = "natural" },
+  { x = 51.00, y = 88.00, tier = "natural" },
+  { x = 87.00, y = 93.00, tier = "expansion" },
+  { x = 184.00, y = 93.00, tier = "natural" },
+  { x = 205.00, y = 93.00, tier = "natural" },
+  { x = 223.00, y = 93.00, tier = "natural" },
+  { x = 145.00, y = 94.00, tier = "contested" },
+  { x = 78.00, y = 105.00, tier = "expansion" },
+  { x = 156.00, y = 105.00, tier = "expansion" },
+  { x = 144.00, y = 115.00, tier = "contested" },
+  { x = 184.00, y = 118.00, tier = "natural" },
+  { x = 49.00, y = 119.00, tier = "natural" },
+  { x = 86.00, y = 121.00, tier = "contested" },
+  { x = 8.00, y = 124.00, tier = "natural" },
+  { x = 26.00, y = 124.00, tier = "natural" },
+  { x = 203.00, y = 130.00, tier = "natural" },
+  { x = 223.00, y = 130.00, tier = "natural" },
+  { x = 176.00, y = 140.00, tier = "expansion" },
+  { x = 55.00, y = 143.00, tier = "expansion" },
+  { x = 90.00, y = 158.00, tier = "contested" },
+  { x = 101.00, y = 165.00, tier = "contested" },
+  { x = 10.00, y = 172.00, tier = "natural" },
+  { x = 31.00, y = 172.00, tier = "natural" },
+  { x = 222.00, y = 172.00, tier = "natural" },
+  { x = 203.00, y = 175.00, tier = "natural" },
+  { x = 143.00, y = 187.00, tier = "contested" },
+  { x = 135.00, y = 191.00, tier = "contested" },
+  { x = 195.00, y = 202.00, tier = "expansion" },
+  { x = 33.00, y = 203.00, tier = "expansion" },
+  { x = 98.00, y = 217.00, tier = "contested" },
+  { x = 84.00, y = 223.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "230x230 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=4, Water=34.1%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=1810, TallOverCliffObstacles(elev=4)=620"
+resource_distribution = "46 total resource pools (20 natural, 10 expansion, 16 contested)"
+
+[[maps]]
+id = "enclosed_island"
+name = "Enclosed Island"
+rw_display_name = "Enclosed Island (10p)"
+player_count = 10
+team_layout = "5v5"
+biome = "SlagCaldera"
+size_tiles = [330, 330]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = false
+air_only_divide = true
+expected_land_groups = 5
+expected_hover_groups = 5
+expected_overcliff_groups = 5
+expected_naval_groups = 1
+hazard_terrain = "MoltenSlag"
+primary_domains = ["air"]
+secondary_domains = ["naval", "hover", "land"]
+topology_archetype = "moated_island_lava_quadrants"
+cyberpunk_theme_notes = "Colossal 330x330 stone-and-lava fortress map featuring 6 spawns inside a square-moated central island surrounded by 4 outer lava-sealed Air-only quadrants."
+spawns = [
+  { slot = 1, team = 1, x = 159.00, y = 212.00 },
+  { slot = 2, team = 2, x = 161.00, y = 97.00 },
+  { slot = 3, team = 1, x = 213.00, y = 204.00 },
+  { slot = 4, team = 2, x = 108.00, y = 102.00 },
+  { slot = 5, team = 1, x = 105.00, y = 209.00 },
+  { slot = 6, team = 2, x = 217.00, y = 105.00 },
+  { slot = 7, team = 1, x = 129.00, y = 278.00 },
+  { slot = 8, team = 2, x = 193.00, y = 45.00 },
+  { slot = 9, team = 1, x = 188.00, y = 282.00 },
+  { slot = 10, team = 2, x = 126.00, y = 45.00 },
+]
+resource_pools = [
+  { x = 85.00, y = 10.00, tier = "contested" },
+  { x = 244.00, y = 10.00, tier = "contested" },
+  { x = 38.00, y = 38.00, tier = "contested" },
+  { x = 286.00, y = 39.00, tier = "contested" },
+  { x = 138.00, y = 41.00, tier = "natural" },
+  { x = 181.00, y = 41.00, tier = "natural" },
+  { x = 138.00, y = 52.00, tier = "natural" },
+  { x = 181.00, y = 52.00, tier = "natural" },
+  { x = 253.00, y = 71.00, tier = "contested" },
+  { x = 72.00, y = 72.00, tier = "contested" },
+  { x = 321.00, y = 85.00, tier = "contested" },
+  { x = 7.00, y = 90.00, tier = "contested" },
+  { x = 147.00, y = 108.00, tier = "natural" },
+  { x = 121.00, y = 109.00, tier = "natural" },
+  { x = 177.00, y = 111.00, tier = "expansion" },
+  { x = 197.00, y = 111.00, tier = "expansion" },
+  { x = 96.00, y = 116.00, tier = "natural" },
+  { x = 214.00, y = 130.00, tier = "expansion" },
+  { x = 35.00, y = 134.00, tier = "contested" },
+  { x = 53.00, y = 134.00, tier = "contested" },
+  { x = 180.00, y = 136.00, tier = "contested" },
+  { x = 140.00, y = 137.00, tier = "contested" },
+  { x = 274.00, y = 137.00, tier = "contested" },
+  { x = 290.00, y = 137.00, tier = "contested" },
+  { x = 189.00, y = 140.00, tier = "contested" },
+  { x = 131.00, y = 141.00, tier = "contested" },
+  { x = 140.00, y = 163.00, tier = "contested" },
+  { x = 190.00, y = 168.00, tier = "contested" },
+  { x = 178.00, y = 171.00, tier = "contested" },
+  { x = 144.00, y = 172.00, tier = "contested" },
+  { x = 273.00, y = 175.00, tier = "contested" },
+  { x = 288.00, y = 175.00, tier = "contested" },
+  { x = 34.00, y = 182.00, tier = "contested" },
+  { x = 53.00, y = 182.00, tier = "contested" },
+  { x = 224.00, y = 195.00, tier = "natural" },
+  { x = 99.00, y = 196.00, tier = "natural" },
+  { x = 118.00, y = 207.00, tier = "natural" },
+  { x = 172.00, y = 208.00, tier = "natural" },
+  { x = 146.00, y = 209.00, tier = "natural" },
+  { x = 200.00, y = 209.00, tier = "natural" },
+  { x = 9.00, y = 238.00, tier = "contested" },
+  { x = 324.00, y = 241.00, tier = "contested" },
+  { x = 71.00, y = 252.00, tier = "contested" },
+  { x = 255.00, y = 253.00, tier = "contested" },
+  { x = 140.00, y = 274.00, tier = "natural" },
+  { x = 179.00, y = 275.00, tier = "natural" },
+  { x = 39.00, y = 285.00, tier = "contested" },
+  { x = 140.00, y = 285.00, tier = "natural" },
+  { x = 287.00, y = 286.00, tier = "contested" },
+  { x = 179.00, y = 287.00, tier = "natural" },
+  { x = 90.00, y = 318.00, tier = "contested" },
+  { x = 244.00, y = 318.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "330x330 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=5, HoverGroups=5, OverCliffGroups=5, NavalGroups=1, Water=7.9%, Lava=6.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=1476, TallOverCliffObstacles(elev=4)=254"
+resource_distribution = "52 total resource pools (17 natural, 3 expansion, 32 contested)"
+
+[[maps]]
+id = "kingdoms_realm"
+name = "Kingdoms"
+rw_display_name = "Kingdoms (10p)"
+player_count = 10
+team_layout = "5v5"
+biome = "NeonRidge"
+size_tiles = [150, 150]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "fortified_kingdoms_central_lake"
+cyberpunk_theme_notes = "Clustered 5v5 North-vs-South grassland kingdoms defending cliff-and-lava-moat strongholds across a large navigable central lake."
+spawns = [
+  { slot = 1, team = 1, x = 52.00, y = 3.00 },
+  { slot = 2, team = 2, x = 96.00, y = 146.00 },
+  { slot = 3, team = 1, x = 96.00, y = 3.00 },
+  { slot = 4, team = 2, x = 52.00, y = 146.00 },
+  { slot = 5, team = 1, x = 84.00, y = 17.00 },
+  { slot = 6, team = 2, x = 64.00, y = 132.00 },
+  { slot = 7, team = 1, x = 64.00, y = 17.00 },
+  { slot = 8, team = 2, x = 84.00, y = 132.00 },
+  { slot = 9, team = 1, x = 74.00, y = 3.00 },
+  { slot = 10, team = 2, x = 75.00, y = 146.00 },
+]
+resource_pools = [
+  { x = 44.00, y = 3.00, tier = "natural" },
+  { x = 104.00, y = 3.00, tier = "natural" },
+  { x = 8.00, y = 8.00, tier = "contested" },
+  { x = 75.00, y = 8.00, tier = "natural" },
+  { x = 141.00, y = 8.00, tier = "contested" },
+  { x = 21.00, y = 14.00, tier = "expansion" },
+  { x = 128.00, y = 14.00, tier = "expansion" },
+  { x = 56.00, y = 17.00, tier = "natural" },
+  { x = 92.00, y = 17.00, tier = "natural" },
+  { x = 9.00, y = 29.00, tier = "contested" },
+  { x = 140.00, y = 29.00, tier = "contested" },
+  { x = 63.00, y = 39.00, tier = "expansion" },
+  { x = 85.00, y = 39.00, tier = "expansion" },
+  { x = 20.00, y = 51.00, tier = "contested" },
+  { x = 129.00, y = 51.00, tier = "contested" },
+  { x = 4.00, y = 67.00, tier = "contested" },
+  { x = 145.00, y = 67.00, tier = "contested" },
+  { x = 35.00, y = 71.00, tier = "contested" },
+  { x = 71.00, y = 72.00, tier = "contested" },
+  { x = 78.00, y = 72.00, tier = "contested" },
+  { x = 115.00, y = 73.00, tier = "contested" },
+  { x = 71.00, y = 77.00, tier = "contested" },
+  { x = 78.00, y = 77.00, tier = "contested" },
+  { x = 4.00, y = 82.00, tier = "contested" },
+  { x = 145.00, y = 82.00, tier = "contested" },
+  { x = 20.00, y = 98.00, tier = "contested" },
+  { x = 129.00, y = 98.00, tier = "contested" },
+  { x = 63.00, y = 110.00, tier = "expansion" },
+  { x = 85.00, y = 110.00, tier = "expansion" },
+  { x = 9.00, y = 120.00, tier = "contested" },
+  { x = 140.00, y = 120.00, tier = "contested" },
+  { x = 56.00, y = 132.00, tier = "natural" },
+  { x = 92.00, y = 132.00, tier = "natural" },
+  { x = 21.00, y = 135.00, tier = "expansion" },
+  { x = 128.00, y = 135.00, tier = "expansion" },
+  { x = 8.00, y = 141.00, tier = "contested" },
+  { x = 74.00, y = 141.00, tier = "natural" },
+  { x = 141.00, y = 141.00, tier = "contested" },
+  { x = 44.00, y = 146.00, tier = "natural" },
+  { x = 104.00, y = 146.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "150x150 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=1, Water=18.3%, Lava=5.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=648, TallOverCliffObstacles(elev=4)=1705"
+resource_distribution = "40 total resource pools (10 natural, 8 expansion, 22 contested)"
+
+[[maps]]
+id = "magma_rift"
+name = "Large Lava Divide"
+rw_display_name = "Large Lava Divide (10p)"
+player_count = 10
+team_layout = "5v5"
+biome = "NeonRidge"
+size_tiles = [300, 300]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = true
+expected_land_groups = 2
+expected_hover_groups = 2
+expected_overcliff_groups = 2
+expected_naval_groups = 0
+hazard_terrain = "MoltenSlag"
+primary_domains = ["air"]
+secondary_domains = ["land", "hover"]
+topology_archetype = "air_only_grand_lava_rift"
+cyberpunk_theme_notes = "Massive 300x300 5v5 grassland theater split by an unbroken central molten lava rift dotted with Air/dropship-only magma islands—strictly Air-only between teams."
+spawns = [
+  { slot = 1, team = 1, x = 253.00, y = 125.00 },
+  { slot = 2, team = 2, x = 38.00, y = 85.00 },
+  { slot = 3, team = 1, x = 251.00, y = 165.00 },
+  { slot = 4, team = 2, x = 36.00, y = 129.00 },
+  { slot = 5, team = 1, x = 254.00, y = 78.00 },
+  { slot = 6, team = 2, x = 32.00, y = 220.00 },
+  { slot = 7, team = 1, x = 253.00, y = 202.00 },
+  { slot = 8, team = 2, x = 34.00, y = 169.00 },
+  { slot = 9, team = 1, x = 255.00, y = 239.00 },
+  { slot = 10, team = 2, x = 45.00, y = 50.00 },
+]
+resource_pools = [
+  { x = 144.00, y = 5.00, tier = "contested" },
+  { x = 21.00, y = 8.00, tier = "contested" },
+  { x = 82.00, y = 8.00, tier = "contested" },
+  { x = 207.00, y = 8.00, tier = "contested" },
+  { x = 144.00, y = 11.00, tier = "contested" },
+  { x = 284.00, y = 13.00, tier = "contested" },
+  { x = 144.00, y = 20.00, tier = "contested" },
+  { x = 294.00, y = 22.00, tier = "contested" },
+  { x = 8.00, y = 23.00, tier = "contested" },
+  { x = 113.00, y = 48.00, tier = "contested" },
+  { x = 33.00, y = 49.00, tier = "natural" },
+  { x = 57.00, y = 50.00, tier = "natural" },
+  { x = 179.00, y = 67.00, tier = "contested" },
+  { x = 235.00, y = 78.00, tier = "natural" },
+  { x = 273.00, y = 79.00, tier = "natural" },
+  { x = 22.00, y = 86.00, tier = "natural" },
+  { x = 106.00, y = 87.00, tier = "contested" },
+  { x = 55.00, y = 88.00, tier = "natural" },
+  { x = 234.00, y = 121.00, tier = "natural" },
+  { x = 178.00, y = 122.00, tier = "contested" },
+  { x = 270.00, y = 122.00, tier = "natural" },
+  { x = 21.00, y = 131.00, tier = "natural" },
+  { x = 54.00, y = 131.00, tier = "natural" },
+  { x = 109.00, y = 131.00, tier = "contested" },
+  { x = 182.00, y = 161.00, tier = "contested" },
+  { x = 234.00, y = 168.00, tier = "natural" },
+  { x = 16.00, y = 169.00, tier = "natural" },
+  { x = 50.00, y = 170.00, tier = "natural" },
+  { x = 101.00, y = 170.00, tier = "contested" },
+  { x = 267.00, y = 171.00, tier = "natural" },
+  { x = 183.00, y = 201.00, tier = "contested" },
+  { x = 269.00, y = 202.00, tier = "natural" },
+  { x = 238.00, y = 203.00, tier = "natural" },
+  { x = 20.00, y = 219.00, tier = "natural" },
+  { x = 46.00, y = 220.00, tier = "natural" },
+  { x = 103.00, y = 224.00, tier = "contested" },
+  { x = 184.00, y = 237.00, tier = "contested" },
+  { x = 238.00, y = 238.00, tier = "natural" },
+  { x = 271.00, y = 238.00, tier = "natural" },
+  { x = 158.00, y = 276.00, tier = "contested" },
+  { x = 292.00, y = 276.00, tier = "contested" },
+  { x = 7.00, y = 282.00, tier = "contested" },
+  { x = 158.00, y = 282.00, tier = "contested" },
+  { x = 97.00, y = 286.00, tier = "contested" },
+  { x = 213.00, y = 286.00, tier = "contested" },
+  { x = 282.00, y = 289.00, tier = "contested" },
+  { x = 18.00, y = 291.00, tier = "contested" },
+  { x = 158.00, y = 291.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "300x300 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=2, HoverGroups=2, OverCliffGroups=2, NavalGroups=0, Water=2.5%, Lava=5.3%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=649, TallOverCliffObstacles(elev=4)=784"
+resource_distribution = "48 total resource pools (20 natural, 0 expansion, 28 contested)"
+
+[[maps]]
+id = "many_islands_large"
+name = "Many Islands Large"
+rw_display_name = "Many Islands Large (10p)"
+player_count = 10
+team_layout = "5v5"
+biome = "DarkArchipelago"
+size_tiles = [350, 350]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 2
+expected_hover_groups = 1
+expected_overcliff_groups = 2
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "colossal_dual_island_chains"
+cyberpunk_theme_notes = "Largest official 350x350 ocean archipelago pitting two sweeping 5-player diagonal island chains across open deep seas packed with 49 resource pools."
+spawns = [
+  { slot = 1, team = 1, x = 300.00, y = 309.00 },
+  { slot = 2, team = 2, x = 37.00, y = 16.00 },
+  { slot = 3, team = 1, x = 219.00, y = 304.00 },
+  { slot = 4, team = 2, x = 22.00, y = 73.00 },
+  { slot = 5, team = 1, x = 318.00, y = 245.00 },
+  { slot = 6, team = 2, x = 116.00, y = 26.00 },
+  { slot = 7, team = 1, x = 326.00, y = 195.00 },
+  { slot = 8, team = 2, x = 176.00, y = 21.00 },
+  { slot = 9, team = 1, x = 142.00, y = 322.00 },
+  { slot = 10, team = 2, x = 22.00, y = 130.00 },
+]
+resource_pools = [
+  { x = 54.00, y = 13.00, tier = "natural" },
+  { x = 169.00, y = 18.00, tier = "natural" },
+  { x = 131.00, y = 20.00, tier = "natural" },
+  { x = 25.00, y = 21.00, tier = "natural" },
+  { x = 91.00, y = 25.00, tier = "expansion" },
+  { x = 186.00, y = 31.00, tier = "natural" },
+  { x = 65.00, y = 34.00, tier = "expansion" },
+  { x = 235.00, y = 37.00, tier = "contested" },
+  { x = 153.00, y = 51.00, tier = "expansion" },
+  { x = 51.00, y = 57.00, tier = "expansion" },
+  { x = 304.00, y = 61.00, tier = "contested" },
+  { x = 33.00, y = 77.00, tier = "natural" },
+  { x = 241.00, y = 79.00, tier = "contested" },
+  { x = 16.00, y = 85.00, tier = "natural" },
+  { x = 268.00, y = 85.00, tier = "contested" },
+  { x = 166.00, y = 102.00, tier = "contested" },
+  { x = 56.00, y = 104.00, tier = "contested" },
+  { x = 14.00, y = 133.00, tier = "natural" },
+  { x = 34.00, y = 137.00, tier = "natural" },
+  { x = 157.00, y = 139.00, tier = "contested" },
+  { x = 264.00, y = 139.00, tier = "contested" },
+  { x = 307.00, y = 142.00, tier = "contested" },
+  { x = 179.00, y = 171.00, tier = "contested" },
+  { x = 197.00, y = 172.00, tier = "contested" },
+  { x = 185.00, y = 187.00, tier = "contested" },
+  { x = 108.00, y = 189.00, tier = "contested" },
+  { x = 233.00, y = 191.00, tier = "contested" },
+  { x = 316.00, y = 195.00, tier = "natural" },
+  { x = 334.00, y = 197.00, tier = "natural" },
+  { x = 23.00, y = 198.00, tier = "contested" },
+  { x = 142.00, y = 207.00, tier = "contested" },
+  { x = 292.00, y = 212.00, tier = "expansion" },
+  { x = 224.00, y = 221.00, tier = "contested" },
+  { x = 315.00, y = 240.00, tier = "natural" },
+  { x = 21.00, y = 245.00, tier = "contested" },
+  { x = 315.00, y = 251.00, tier = "natural" },
+  { x = 74.00, y = 263.00, tier = "contested" },
+  { x = 111.00, y = 272.00, tier = "contested" },
+  { x = 293.00, y = 278.00, tier = "expansion" },
+  { x = 267.00, y = 284.00, tier = "expansion" },
+  { x = 212.00, y = 291.00, tier = "natural" },
+  { x = 167.00, y = 292.00, tier = "expansion" },
+  { x = 312.00, y = 297.00, tier = "natural" },
+  { x = 38.00, y = 298.00, tier = "contested" },
+  { x = 74.00, y = 305.00, tier = "contested" },
+  { x = 228.00, y = 314.00, tier = "natural" },
+  { x = 136.00, y = 315.00, tier = "natural" },
+  { x = 276.00, y = 315.00, tier = "expansion" },
+  { x = 139.00, y = 331.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "350x350 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=2, HoverGroups=1, OverCliffGroups=2, NavalGroups=1, Water=63.7%, Lava=0.0%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=4620, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "49 total resource pools (18 natural, 9 expansion, 22 contested)"
+
+[[maps]]
+id = "two_sides_remake"
+name = "Two Sides Remake"
+rw_display_name = "Two Sides Remake (10p)"
+player_count = 10
+team_layout = "5v5"
+biome = "SlagCaldera"
+size_tiles = [140, 140]
+tile_px = 20
+symmetry_check = "mirror_x_pairs"
+naval_capable = false
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 5
+hazard_terrain = "MoltenSlag"
+primary_domains = ["land", "air"]
+secondary_domains = ["hover"]
+topology_archetype = "lava_divided_5v5_remake"
+cyberpunk_theme_notes = "Expanded 140x140 5v5 volcanic stone-and-grass showdown separated by sweeping molten lava channels bridged by contested central land passes."
+spawns = [
+  { slot = 1, team = 1, x = 29.00, y = 92.00 },
+  { slot = 2, team = 2, x = 110.00, y = 41.00 },
+  { slot = 3, team = 1, x = 10.00, y = 19.00 },
+  { slot = 4, team = 2, x = 128.00, y = 116.00 },
+  { slot = 5, team = 1, x = 7.00, y = 52.00 },
+  { slot = 6, team = 2, x = 135.00, y = 83.00 },
+  { slot = 7, team = 1, x = 10.00, y = 76.00 },
+  { slot = 8, team = 2, x = 128.00, y = 54.00 },
+  { slot = 9, team = 1, x = 16.00, y = 115.00 },
+  { slot = 10, team = 2, x = 132.00, y = 10.00 },
+]
+resource_pools = [
+  { x = 24.00, y = 5.00, tier = "natural" },
+  { x = 61.00, y = 10.00, tier = "contested" },
+  { x = 127.00, y = 10.00, tier = "natural" },
+  { x = 92.00, y = 13.00, tier = "expansion" },
+  { x = 18.00, y = 24.00, tier = "natural" },
+  { x = 114.00, y = 44.00, tier = "natural" },
+  { x = 13.00, y = 51.00, tier = "natural" },
+  { x = 122.00, y = 57.00, tier = "natural" },
+  { x = 57.00, y = 59.00, tier = "contested" },
+  { x = 87.00, y = 59.00, tier = "expansion" },
+  { x = 36.00, y = 60.00, tier = "expansion" },
+  { x = 104.00, y = 65.00, tier = "expansion" },
+  { x = 57.00, y = 69.00, tier = "expansion" },
+  { x = 87.00, y = 69.00, tier = "expansion" },
+  { x = 14.00, y = 73.00, tier = "natural" },
+  { x = 128.00, y = 85.00, tier = "natural" },
+  { x = 29.00, y = 89.00, tier = "natural" },
+  { x = 121.00, y = 112.00, tier = "natural" },
+  { x = 80.00, y = 115.00, tier = "contested" },
+  { x = 12.00, y = 118.00, tier = "natural" },
+  { x = 56.00, y = 124.00, tier = "expansion" },
+  { x = 117.00, y = 133.00, tier = "expansion" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "140x140 SlagCaldera (Volcanic / Lava / Stone (dark fractured basalt & stone plains, glowing molten lava channels))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=5, Water=1.9%, Lava=23.4%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=299, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "22 total resource pools (11 natural, 8 expansion, 3 contested)"
+
+[[maps]]
+id = "twin_super_islands"
+name = "Two Large Islands"
+rw_display_name = "Two Large Islands (10p)"
+player_count = 10
+team_layout = "5v5"
+biome = "DarkArchipelago"
+size_tiles = [225, 225]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 2
+expected_hover_groups = 1
+expected_overcliff_groups = 2
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "dual_diagonal_continents"
+cyberpunk_theme_notes = "Two massive diagonal NW and SE lush island continents hosting 5v5 allied teams separated by a wide navigable sea and tiny central volcanic islet."
+spawns = [
+  { slot = 1, team = 1, x = 212.00, y = 204.00 },
+  { slot = 2, team = 2, x = 37.00, y = 16.00 },
+  { slot = 3, team = 1, x = 165.00, y = 212.00 },
+  { slot = 4, team = 2, x = 16.00, y = 54.00 },
+  { slot = 5, team = 1, x = 204.00, y = 155.00 },
+  { slot = 6, team = 2, x = 84.00, y = 9.00 },
+  { slot = 7, team = 1, x = 176.00, y = 111.00 },
+  { slot = 8, team = 2, x = 116.00, y = 39.00 },
+  { slot = 9, team = 1, x = 114.00, y = 188.00 },
+  { slot = 10, team = 2, x = 49.00, y = 86.00 },
+]
+resource_pools = [
+  { x = 16.00, y = 7.00, tier = "expansion" },
+  { x = 218.00, y = 7.00, tier = "contested" },
+  { x = 210.00, y = 10.00, tier = "contested" },
+  { x = 69.00, y = 13.00, tier = "natural" },
+  { x = 47.00, y = 29.00, tier = "natural" },
+  { x = 38.00, y = 39.00, tier = "expansion" },
+  { x = 51.00, y = 39.00, tier = "expansion" },
+  { x = 123.00, y = 39.00, tier = "natural" },
+  { x = 164.00, y = 52.00, tier = "contested" },
+  { x = 10.00, y = 55.00, tier = "natural" },
+  { x = 39.00, y = 81.00, tier = "natural" },
+  { x = 119.00, y = 93.00, tier = "contested" },
+  { x = 167.00, y = 108.00, tier = "natural" },
+  { x = 88.00, y = 121.00, tier = "contested" },
+  { x = 56.00, y = 138.00, tier = "contested" },
+  { x = 218.00, y = 146.00, tier = "natural" },
+  { x = 179.00, y = 171.00, tier = "expansion" },
+  { x = 197.00, y = 172.00, tier = "natural" },
+  { x = 97.00, y = 182.00, tier = "natural" },
+  { x = 185.00, y = 187.00, tier = "expansion" },
+  { x = 12.00, y = 212.00, tier = "contested" },
+  { x = 220.00, y = 213.00, tier = "natural" },
+  { x = 149.00, y = 214.00, tier = "natural" },
+  { x = 4.00, y = 216.00, tier = "contested" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "225x225 DarkArchipelago (Tropical / Ocean Islands (deep blue ocean, turquoise shallows, golden beaches & lush green islands))"
+connectivity_summary = "LandGroups=2, HoverGroups=1, OverCliffGroups=2, NavalGroups=1, Water=38.1%, Lava=0.3%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=0, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "24 total resource pools (11 natural, 5 expansion, 8 contested)"
+
+[[maps]]
+id = "valley_arena"
+name = "Valley Arena"
+rw_display_name = "Valley Arena (10p)"
+player_count = 10
+team_layout = "5v5"
+biome = "NeonRidge"
+size_tiles = [220, 220]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = false
+air_only_divide = false
+expected_land_groups = 1
+expected_hover_groups = 1
+expected_overcliff_groups = 1
+expected_naval_groups = 0
+hazard_terrain = "DeepWater"
+primary_domains = ["land", "naval", "hover", "air"]
+secondary_domains = ["amphibious"]
+topology_archetype = "north_south_valley_arena"
+cyberpunk_theme_notes = "Grand 220x220 5v5 North-vs-South highland valley arena featuring a contested central lake, flanking lava hazards, and sweeping cliff walls."
+spawns = [
+  { slot = 1, team = 1, x = 113.00, y = 202.00 },
+  { slot = 2, team = 2, x = 109.00, y = 17.00 },
+  { slot = 3, team = 1, x = 75.00, y = 200.00 },
+  { slot = 4, team = 2, x = 147.00, y = 18.00 },
+  { slot = 5, team = 1, x = 152.00, y = 200.00 },
+  { slot = 6, team = 2, x = 70.00, y = 18.00 },
+  { slot = 7, team = 1, x = 35.00, y = 194.00 },
+  { slot = 8, team = 2, x = 187.00, y = 24.00 },
+  { slot = 9, team = 1, x = 188.00, y = 197.00 },
+  { slot = 10, team = 2, x = 34.00, y = 21.00 },
+]
+resource_pools = [
+  { x = 102.00, y = 13.00, tier = "natural" },
+  { x = 116.00, y = 13.00, tier = "natural" },
+  { x = 63.00, y = 14.00, tier = "natural" },
+  { x = 77.00, y = 14.00, tier = "natural" },
+  { x = 140.00, y = 14.00, tier = "natural" },
+  { x = 154.00, y = 14.00, tier = "natural" },
+  { x = 27.00, y = 17.00, tier = "natural" },
+  { x = 41.00, y = 17.00, tier = "natural" },
+  { x = 180.00, y = 20.00, tier = "natural" },
+  { x = 194.00, y = 20.00, tier = "natural" },
+  { x = 155.00, y = 62.00, tier = "contested" },
+  { x = 77.00, y = 69.00, tier = "contested" },
+  { x = 7.00, y = 71.00, tier = "contested" },
+  { x = 212.00, y = 71.00, tier = "contested" },
+  { x = 172.00, y = 74.00, tier = "contested" },
+  { x = 7.00, y = 78.00, tier = "contested" },
+  { x = 212.00, y = 78.00, tier = "contested" },
+  { x = 60.00, y = 84.00, tier = "contested" },
+  { x = 111.00, y = 106.00, tier = "contested" },
+  { x = 105.00, y = 108.00, tier = "contested" },
+  { x = 35.00, y = 111.00, tier = "contested" },
+  { x = 172.00, y = 111.00, tier = "contested" },
+  { x = 115.00, y = 112.00, tier = "contested" },
+  { x = 105.00, y = 115.00, tier = "contested" },
+  { x = 111.00, y = 117.00, tier = "contested" },
+  { x = 166.00, y = 137.00, tier = "contested" },
+  { x = 7.00, y = 142.00, tier = "contested" },
+  { x = 212.00, y = 144.00, tier = "contested" },
+  { x = 39.00, y = 148.00, tier = "contested" },
+  { x = 7.00, y = 149.00, tier = "contested" },
+  { x = 212.00, y = 151.00, tier = "contested" },
+  { x = 153.00, y = 152.00, tier = "contested" },
+  { x = 61.00, y = 157.00, tier = "contested" },
+  { x = 28.00, y = 198.00, tier = "natural" },
+  { x = 42.00, y = 198.00, tier = "natural" },
+  { x = 181.00, y = 201.00, tier = "natural" },
+  { x = 195.00, y = 201.00, tier = "natural" },
+  { x = 68.00, y = 204.00, tier = "natural" },
+  { x = 82.00, y = 204.00, tier = "natural" },
+  { x = 145.00, y = 204.00, tier = "natural" },
+  { x = 159.00, y = 204.00, tier = "natural" },
+  { x = 106.00, y = 206.00, tier = "natural" },
+  { x = 120.00, y = 206.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "220x220 NeonRidge (Grassland / Highlands (lush meadow grass, rocky cliff ridges, freshwater lakes & streams))"
+connectivity_summary = "LandGroups=1, HoverGroups=1, OverCliffGroups=1, NavalGroups=0, Water=6.4%, Lava=1.6%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=636, TallOverCliffObstacles(elev=4)=3061"
+resource_distribution = "43 total resource pools (20 natural, 0 expansion, 23 contested)"
+
+[[maps]]
+id = "sunken_marsh"
+name = "Wetlands"
+rw_display_name = "Wetlands (10p)"
+player_count = 10
+team_layout = "5v5"
+biome = "AcidWetlands"
+size_tiles = [300, 300]
+tile_px = 20
+symmetry_check = "radial_center"
+naval_capable = true
+naval_all_connected = true
+air_only_divide = false
+expected_land_groups = 2
+expected_hover_groups = 1
+expected_overcliff_groups = 2
+expected_naval_groups = 1
+hazard_terrain = "DeepWater"
+primary_domains = ["naval", "hover", "amphibious", "air"]
+secondary_domains = ["land"]
+topology_archetype = "dual_wetland_chains_ocean"
+cyberpunk_theme_notes = "Expansive 300x300 coastal wetlands separating two 5-player diagonal marshland chains across wide navigable waters and mossy bog shores."
+spawns = [
+  { slot = 1, team = 1, x = 263.00, y = 254.00 },
+  { slot = 2, team = 2, x = 45.00, y = 25.00 },
+  { slot = 3, team = 1, x = 173.00, y = 263.00 },
+  { slot = 4, team = 2, x = 37.00, y = 74.00 },
+  { slot = 5, team = 1, x = 263.00, y = 195.00 },
+  { slot = 6, team = 2, x = 100.00, y = 20.00 },
+  { slot = 7, team = 1, x = 228.00, y = 177.00 },
+  { slot = 8, team = 2, x = 132.00, y = 60.00 },
+  { slot = 9, team = 1, x = 158.00, y = 228.00 },
+  { slot = 10, team = 2, x = 69.00, y = 98.00 },
+]
+resource_pools = [
+  { x = 110.00, y = 20.00, tier = "natural" },
+  { x = 35.00, y = 26.00, tier = "natural" },
+  { x = 269.00, y = 30.00, tier = "contested" },
+  { x = 63.00, y = 54.00, tier = "expansion" },
+  { x = 142.00, y = 58.00, tier = "natural" },
+  { x = 29.00, y = 74.00, tier = "natural" },
+  { x = 203.00, y = 75.00, tier = "contested" },
+  { x = 58.00, y = 100.00, tier = "natural" },
+  { x = 171.00, y = 103.00, tier = "contested" },
+  { x = 283.00, y = 103.00, tier = "contested" },
+  { x = 222.00, y = 124.00, tier = "contested" },
+  { x = 111.00, y = 127.00, tier = "contested" },
+  { x = 45.00, y = 131.00, tier = "expansion" },
+  { x = 252.00, y = 131.00, tier = "contested" },
+  { x = 150.00, y = 138.00, tier = "contested" },
+  { x = 158.00, y = 138.00, tier = "contested" },
+  { x = 190.00, y = 148.00, tier = "contested" },
+  { x = 68.00, y = 151.00, tier = "contested" },
+  { x = 14.00, y = 159.00, tier = "contested" },
+  { x = 134.00, y = 173.00, tier = "contested" },
+  { x = 233.00, y = 186.00, tier = "natural" },
+  { x = 271.00, y = 195.00, tier = "natural" },
+  { x = 88.00, y = 207.00, tier = "contested" },
+  { x = 150.00, y = 231.00, tier = "natural" },
+  { x = 235.00, y = 237.00, tier = "expansion" },
+  { x = 256.00, y = 257.00, tier = "natural" },
+  { x = 27.00, y = 260.00, tier = "contested" },
+  { x = 164.00, y = 264.00, tier = "natural" },
+]
+[maps.topological_blueprint]
+dimensions_and_biome = "300x300 AcidWetlands (Wetlands / Swamp (mossy olive meadows, coastal marshlands & navigable bayou waters))"
+connectivity_summary = "LandGroups=2, HoverGroups=1, OverCliffGroups=2, NavalGroups=1, Water=35.8%, Lava=0.3%"
+cliff_profile = "StandardHoverPassableCliffs(elev=2)=730, TallOverCliffObstacles(elev=4)=0"
+resource_distribution = "28 total resource pools (10 natural, 3 expansion, 15 contested)"
+
+# =============================================================================
+# PLAYABLE SCENARIO MAPS (22: 5 Survival + 7 Challenge + 10 Campaign)
+# =============================================================================
+
+[[scenarios]]
+id = "survival_surrounded"
+name = "Surrounded"
+category = "survival"
+path = "maps/survival/survival_surrounded.tmx"
+size_tiles = [135, 125]
+biome = "DarkArchipelago"
+
+[[scenarios]]
+id = "survival_single_passage"
+name = "Single Passage"
+category = "survival"
+path = "maps/survival/survival_single_passage.tmx"
+size_tiles = [135, 125]
+biome = "ToxicHighlands"
+
+[[scenarios]]
+id = "survival_cornered_stronghold"
+name = "Cornered Stronghold"
+category = "survival"
+path = "maps/survival/survival_cornered_stronghold.tmx"
+size_tiles = [135, 125]
+biome = "NeonRidge"
+
+[[scenarios]]
+id = "survival_valley_arena"
+name = "Valley Arena (Survival 2p)"
+category = "survival"
+path = "maps/survival/survival_valley_arena.tmx"
+size_tiles = [220, 220]
+biome = "NeonRidge"
+
+[[scenarios]]
+id = "survival_surrounded_classic"
+name = "Surrounded (Classic Waves)"
+category = "survival"
+path = "maps/survival/survival_surrounded_classic.tmx"
+size_tiles = [135, 125]
+biome = "DarkArchipelago"
+
+[[scenarios]]
+id = "challenge_1v3_island"
+name = "1v3 Island"
+category = "challenge"
+path = "maps/challenge/challenge_1v3_island.tmx"
+size_tiles = [135, 125]
+biome = "DarkArchipelago"
+
+[[scenarios]]
+id = "challenge_artillery"
+name = "Artillery"
+category = "challenge"
+path = "maps/challenge/challenge_artillery.tmx"
+size_tiles = [135, 125]
+biome = "DarkArchipelago"
+
+[[scenarios]]
+id = "challenge_beachhead_landing"
+name = "Beachhead Landing"
+category = "challenge"
+path = "maps/challenge/challenge_beachhead_landing.tmx"
+size_tiles = [100, 145]
+biome = "NeonRidge"
+
+[[scenarios]]
+id = "challenge_flying_fortress"
+name = "Flying Fortress"
+category = "challenge"
+path = "maps/challenge/challenge_flying_fortress.tmx"
+size_tiles = [160, 190]
+biome = "DarkArchipelago"
+
+[[scenarios]]
+id = "challenge_ice_base"
+name = "Ice Base"
+category = "challenge"
+path = "maps/challenge/challenge_ice_base.tmx"
+size_tiles = [135, 125]
+biome = "ToxicHighlands"
+
+[[scenarios]]
+id = "challenge_island_base"
+name = "Island Base"
+category = "challenge"
+path = "maps/challenge/challenge_island_base.tmx"
+size_tiles = [150, 150]
+biome = "NeonRidge"
+
+[[scenarios]]
+id = "challenge_middle_ground"
+name = "Middle Ground"
+category = "challenge"
+path = "maps/challenge/challenge_middle_ground.tmx"
+size_tiles = [180, 210]
+biome = "SlagCaldera"
+
+[[scenarios]]
+id = "campaign_m01_dividing_river"
+name = "Mission 1 - Dividing River"
+category = "campaign"
+path = "maps/campaign/campaign_m01_dividing_river.tmx"
+size_tiles = [135, 125]
+biome = "AshDesert"
+
+[[scenarios]]
+id = "campaign_m02_icy_assault"
+name = "Mission 2 - Icy Assault"
+category = "campaign"
+path = "maps/campaign/campaign_m02_icy_assault.tmx"
+size_tiles = [135, 125]
+biome = "ToxicHighlands"
+
+[[scenarios]]
+id = "campaign_m03_crossfire"
+name = "Mission 3 - Crossfire"
+category = "campaign"
+path = "maps/campaign/campaign_m03_crossfire.tmx"
+size_tiles = [135, 125]
+biome = "DarkArchipelago"
+
+[[scenarios]]
+id = "campaign_m04_sneak_attack"
+name = "Mission 4 - Sneak Attack"
+category = "campaign"
+path = "maps/campaign/campaign_m04_sneak_attack.tmx"
+size_tiles = [135, 125]
+biome = "DarkArchipelago"
+
+[[scenarios]]
+id = "campaign_m05_desert_base"
+name = "Mission 5 - Desert Base"
+category = "campaign"
+path = "maps/campaign/campaign_m05_desert_base.tmx"
+size_tiles = [110, 110]
+biome = "AshDesert"
+
+[[scenarios]]
+id = "campaign_m06_snowy_outcrop"
+name = "Mission 6 - Snowy Outcrop"
+category = "campaign"
+path = "maps/campaign/campaign_m06_snowy_outcrop.tmx"
+size_tiles = [135, 125]
+biome = "ToxicHighlands"
+
+[[scenarios]]
+id = "campaign_m07_lava_fortress"
+name = "Mission 7 - Lava Fortress"
+category = "campaign"
+path = "maps/campaign/campaign_m07_lava_fortress.tmx"
+size_tiles = [110, 110]
+biome = "SlagCaldera"
+
+[[scenarios]]
+id = "campaign_m08_downstream"
+name = "Mission 8 - Downstream"
+category = "campaign"
+path = "maps/campaign/campaign_m08_downstream.tmx"
+size_tiles = [110, 150]
+biome = "NeonRidge"
+
+[[scenarios]]
+id = "campaign_m09_spider_battle"
+name = "Mission 9 - Spider Battle"
+category = "campaign"
+path = "maps/campaign/campaign_m09_spider_battle.tmx"
+size_tiles = [150, 160]
+biome = "DarkArchipelago"
+
+[[scenarios]]
+id = "campaign_m10_carrier_group"
+name = "Mission 10 - Carrier Group"
+category = "campaign"
+path = "maps/campaign/campaign_m10_carrier_group.tmx"
+size_tiles = [250, 250]
+biome = "DarkArchipelago"

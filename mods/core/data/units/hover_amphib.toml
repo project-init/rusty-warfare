@@ -1,0 +1,253 @@
+# Rusty Warfare Core — Hover Amphib Roster
+# Core hover and amphibious unit stats sourced from `tests/parity/specs/units_roster.toml` & `economy.toml`.
+
+# Calibration reference: CAL-018 (provenance: verified_wiki)
+[[units]]
+code_name = "scout"
+contact_mass = 0.5
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.03
+move_deceleration = 0.06
+move_sliding_mode = true
+lateral_drag_q8 = 36
+target_height = 0.5
+display_name = "Scout — Recon Skimmer"
+move_domain = "hover"
+max_hp = 350
+cost_credits = 700
+build_time_seconds = 11.11
+move_speed = 1.00
+turn_rate_deg_per_sec = 144.0
+radius = 0.55
+sight_range = 22.0
+weapons = ["scout_cannon"]
+sight_range_while_not_built = 15.0
+[[units.turrets]]
+name = "scout_blaster"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "scout_cannon"
+turn_rate_deg_per_sec = 144.0
+recoil_distance = 0.15
+barrel_y_px = 7.0
+recoil_offset_px = -1.0
+recoil_out_ticks = 5.0
+recoil_return_ticks = 15.0
+[units.visual]
+silhouette = "HoverSkirt"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#38BDF8"
+emissive_intensity = 1.00
+trail_style = "HoverPulse"
+strategic_icon = "Infantry"
+scale = 1.00
+
+[[units]]
+code_name = "hovertank"
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.04
+move_deceleration = 0.09
+move_sliding_mode = true
+lateral_drag_q8 = 36
+target_height = 0.5
+display_name = "Hovertank — Mag-Skim Striker"
+move_domain = "hover"
+max_hp = 150
+cost_credits = 450
+build_time_seconds = 8.33
+move_speed = 1.00
+turn_rate_deg_per_sec = 10800.0
+radius = 0.35
+sight_range = 15.0
+advance_rng_on_discharge = false
+weapons = ["hovertank_cannon"]
+[[units.turrets]]
+name = "hover_gun"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "hovertank_cannon"
+turn_rate_deg_per_sec = 240.0
+turn_accel_deg = 0.20
+recoil_distance = 0.15
+barrel_y_px = 2.0
+[units.visual]
+silhouette = "HoverSkirt"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#06B6D4"
+emissive_intensity = 1.00
+trail_style = "HoverPulse"
+strategic_icon = "Tank"
+scale = 1.00
+
+[[units]]
+code_name = "landing_craft"
+contact_mass = 12
+role = "transport"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.03
+move_deceleration = 0.05
+move_sliding_mode = true
+lateral_drag_q8 = 36
+target_height = 0.5
+display_name = "Landing Craft — Amphibious Cargo Barge"
+move_domain = "hover"
+max_hp = 450
+cost_credits = 600
+build_time_seconds = 5.55
+move_speed = 0.90
+water_speed = 1.20
+# Turn rate: 1.4 deg/tick (84 deg/s) on land; `specs.rs` overrides to 1.8 deg/tick over liquid.
+turn_rate_deg_per_sec = 84.0
+radius = 0.75
+sight_range = 15.0
+transport_capacity = 4
+transport_slot_cost = 1
+water_turn_rate_deg_per_sec = 108.0
+[units.visual]
+silhouette = "HoverSkirt"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#0EA5E9"
+emissive_intensity = 1.20
+trail_style = "HoverPulse"
+strategic_icon = "Tank"
+scale = 1.00
+
+[[units]]
+code_name = "heavy_hovertank"
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.06
+move_deceleration = 0.09
+move_sliding_mode = true
+lateral_drag_q8 = 26
+target_height = 0.5
+display_name = "Heavy Hovertank — Mag-Skim Cruiser"
+move_domain = "hover"
+max_hp = 450
+cost_credits = 1000
+build_time_seconds = 16.67
+move_speed = 0.70
+turn_rate_deg_per_sec = 1200.0
+radius = 0.55
+sight_range = 15.0
+advance_rng_on_discharge = false
+weapons = ["heavy_hovertank_cannon"]
+[[units.turrets]]
+name = "heavy_hover_gun"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "heavy_hovertank_cannon"
+turn_rate_deg_per_sec = 144.0
+recoil_distance = 0.20
+barrel_y_px = 16.0
+[units.visual]
+silhouette = "HoverSkirt"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#06B6D4"
+emissive_intensity = 1.20
+trail_style = "HoverPulse"
+strategic_icon = "Tank"
+scale = 1.00
+
+# Calibration reference: CAL-008, CAL-019 (provenance: verified_wiki)
+[[units]]
+code_name = "combat_engineer"
+is_fixed_firing = true
+contact_mass = 4
+role = "builder"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.03
+move_deceleration = 0.08
+move_sliding_mode = true
+lateral_drag_q8 = 36
+target_height = 0.5
+display_name = "Combat Engineer — Tactical Hover-Fab"
+move_domain = "hover"
+max_hp = 1000
+cost_credits = 3500
+build_time_seconds = 33.33
+move_speed = 1.00
+turn_rate_deg_per_sec = 210.0
+radius = 0.85
+sight_range = 15.0
+detects_stealth_range = 14.0
+income_per_sec = 1
+build_range = 4.75
+build_power = 2
+can_reclaim = true
+repair_per_sec = 12.0
+self_repair_per_sec = 6.0
+transport_slot_cost = 2
+weapons = ["combat_engineer_blaster", "combat_engineer_torpedo"]
+can_build_nuke = true
+nano_warmup_ticks = 30
+nano_requires_body_alignment = true
+can_force_nano_build = true
+can_build = [
+    "extractor_t1",
+    "extractor_t2",
+    "fabricator_t1",
+    "land_factory_t2",
+    "air_factory_t2",
+    "sea_factory_t2",
+    "mech_factory_t2",
+    "experimental_factory",
+    "turret_t1",
+    "turret_t2",
+    "lightning_turret_t1",
+    "aa_turret_t1",
+    "laser_defense_t1",
+    "repair_bay",
+    "watch_tower_t1",
+    "nuke_launcher",
+    "anti_nuke_defense",
+]
+can_produce = ["heavy_tank", "amphibious_jet", "builder"]
+[[units.turrets]]
+name = "nano_turret"
+can_shoot = false
+offset_x = 0.00
+offset_y = 0.00
+weapon = "combat_engineer_blaster"
+turn_rate_deg_per_sec = 180.0
+turn_accel_deg = 0.08
+barrel_y_px = 3.0
+warmup_ticks = 30
+recoil_distance = 0.00
+[[units.turrets]]
+name = "blaster_turret"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "combat_engineer_blaster"
+turn_rate_deg_per_sec = 180.0
+barrel_y_px = 3.0
+recoil_distance = 0.16
+[[units.turrets]]
+name = "torpedo_tube"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "combat_engineer_torpedo"
+turn_rate_deg_per_sec = 900.0
+barrel_y_px = 1.0
+reload_delay_ticks_f32 = 150.0
+recoil_distance = 0.12
+[units.visual]
+silhouette = "HoverSkirt"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#22C55E"
+emissive_intensity = 1.20
+trail_style = "HoverPulse"
+strategic_icon = "Builder"
+scale = 1.00

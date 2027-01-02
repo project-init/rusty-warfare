@@ -1,0 +1,381 @@
+# Rusty Warfare Core — Land T1 Roster
+# Core T1 land unit stats sourced from `tests/parity/specs/units_roster.toml` & `economy.toml`.
+
+# Calibration reference: CAL-008, CAL-018 (provenance: verified_wiki)
+[[units]]
+code_name = "builder"
+steering_model = "boarding"
+role = "builder"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.04
+move_deceleration = 0.1
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Builder — Constructor Drone"
+move_domain = "land"
+max_hp = 170
+cost_credits = 500
+build_range = 4.25
+build_power = 1
+can_reclaim = true
+repair_per_sec = 12.0
+build_time_seconds = 8.33
+move_speed = 0.80
+turn_rate_deg_per_sec = 228.0
+radius = 0.50
+sight_range = 15.0
+can_build_nuke = true
+nano_warmup_ticks = 30
+nano_requires_body_alignment = true
+water_speed = 0.5999908447265625 # Preserve the truncated Q16.16 value.
+water_turn_rate_deg_per_sec = 102.0
+can_build = [
+    "extractor_t1",
+    "fabricator_t1",
+    "land_factory_t1",
+    "air_factory_t1",
+    "sea_factory_t1",
+    "mech_factory_t1",
+    "experimental_factory",
+    "turret_t1",
+    "aa_turret_t1",
+    "laser_defense_t1",
+    "repair_bay",
+    "nuke_launcher",
+    "anti_nuke_defense",
+]
+[units.visual]
+silhouette = "WheeledChassis"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#22C55E"
+emissive_intensity = 1.00
+trail_style = "SlagSpark"
+strategic_icon = "Builder"
+scale = 1.00
+
+[[units]]
+code_name = "tank"
+steering_model = "tracked"
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.07
+move_deceleration = 0.17
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Tank — Enforcer Light Tank"
+move_domain = "land"
+max_hp = 210
+cost_credits = 350
+build_time_seconds = 8.33
+move_speed = 1.10
+turn_rate_deg_per_sec = 246.0
+radius = 0.55
+sight_range = 15.0
+weapons = ["tank_cannon"]
+[[units.turrets]]
+name = "main_turret"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "tank_cannon"
+turn_rate_deg_per_sec = 240.0
+turn_accel_deg = 1.00
+recoil_distance = 0.20
+barrel_y_px = 20.0
+recoil_offset_px = -2.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 7.0
+[units.visual]
+silhouette = "TrackedHull"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.00
+trail_style = "SlagSpark"
+strategic_icon = "Tank"
+scale = 1.00
+
+# Scout (140 HP, 11.90s build, 0.90 speed)
+[[units]]
+code_name = "artillery"
+is_fixed_firing = true
+contact_mass = 14
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.05
+move_deceleration = 0.12
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Artillery — Mobile Mortar Chassis"
+move_domain = "land"
+max_hp = 140
+cost_credits = 900
+build_time_seconds = 11.90
+move_speed = 0.90
+turn_rate_deg_per_sec = 102.0
+radius = 0.90
+sight_range = 15.0
+weapons = ["artillery_artillery"]
+[[units.turrets]]
+name = "fixed_mortar"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "artillery_artillery"
+arc_degrees = 45.0
+turn_rate_deg_per_sec = 240.0
+turn_accel_deg = 1.00
+recoil_distance = 0.25
+barrel_y_px = 20.0
+recoil_offset_px = -2.0
+recoil_out_ticks = 9.0
+recoil_return_ticks = 18.0
+[units.visual]
+silhouette = "TrackedHull"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#F59E0B"
+emissive_intensity = 1.00
+trail_style = "SlagSpark"
+strategic_icon = "Artillery"
+scale = 1.00
+
+[[units]]
+code_name = "basic_mech"
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.07
+move_deceleration = 0.07
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Basic Mech — Strider Mk.I"
+move_domain = "land"
+max_hp = 500
+cost_credits = 600
+build_time_seconds = 13.89
+move_speed = 0.80
+turn_rate_deg_per_sec = 420.0
+radius = 0.65
+sight_range = 15.0
+weapons = ["basic_mech_cannon"]
+[[units.turrets]]
+name = "torso_gun"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "basic_mech_cannon"
+turn_rate_deg_per_sec = 174.0
+turn_accel_deg = 0.3
+recoil_distance = 0.20
+barrel_x_px = 5.0
+barrel_y_px = 16.0
+recoil_offset_px = -1.0
+recoil_out_ticks = 2.0
+recoil_return_ticks = 14.0
+warmup_ticks = 7
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#F97316"
+emissive_intensity = 1.00
+trail_style = "SlagSpark"
+strategic_icon = "Infantry"
+scale = 1.00
+
+# Calibration reference: CAL-010 (provenance: verified_wiki)
+[[units]]
+code_name = "anti_air_mech"
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.07
+move_deceleration = 0.17
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Anti-Air Mech — Sky-Sweeper Walker"
+move_domain = "land"
+max_hp = 500
+cost_credits = 900
+build_time_seconds = 9.80
+move_speed = 0.80
+turn_rate_deg_per_sec = 420.0
+radius = 0.65
+sight_range = 15.0
+weapons = ["anti_air_mech_cannon"]
+[[units.turrets]]
+name = "torso_pivot"
+can_shoot = false
+offset_x = 0.00
+offset_y = 0.00
+weapon = "anti_air_mech_cannon"
+turn_rate_deg_per_sec = 270.0
+turn_accel_deg = 0.30
+recoil_distance = 0.00
+barrel_y_px = 20.0
+recoil_offset_px = -3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 12.0
+reload_delay_ticks_f32 = 130.0
+[[units.turrets]]
+name = "missile_pod"
+parent = "torso_pivot"
+slave = true
+offset_fwd_tiles = 0.50
+offset_lat_tiles = 0.30
+weapon = "anti_air_mech_cannon"
+turn_rate_deg_per_sec = 240.0
+turn_accel_deg = 1.00
+recoil_distance = 0.20
+barrel_y_px = 0.0
+reload_delay_ticks_f32 = 130.0
+warmup_ticks = 2
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#EC4899"
+emissive_intensity = 1.00
+trail_style = "SlagSpark"
+strategic_icon = "AntiAir"
+scale = 1.00
+
+# Calibration reference: CAL-010 (provenance: verified_wiki)
+[[units]]
+code_name = "artillery_mech"
+contact_mass = 6
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.07
+move_deceleration = 0.17
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Artillery Mech — Bombard Strider"
+move_domain = "land"
+max_hp = 500
+cost_credits = 1400
+build_time_seconds = 27.78
+move_speed = 0.60
+turn_rate_deg_per_sec = 300.0
+radius = 1.15
+sight_range = 20.0
+over_cliff = true
+weapons = ["artillery_mech_artillery"]
+[[units.turrets]]
+name = "siege_torso"
+can_shoot = false
+offset_x = 0.00
+offset_y = 0.00
+weapon = "artillery_mech_artillery"
+turn_rate_deg_per_sec = 174.0
+turn_accel_deg = 0.3
+recoil_distance = 0.00
+barrel_y_px = 0.0
+recoil_offset_px = -5.0
+recoil_out_ticks = 7.0
+recoil_return_ticks = 14.0
+[[units.turrets]]
+name = "siege_cannon"
+parent = "siege_torso"
+slave = true
+can_shoot = true
+offset_fwd_tiles = 1.55
+offset_lat_tiles = -0.10
+weapon = "artillery_mech_artillery"
+turn_rate_deg_per_sec = 240.0
+turn_accel_deg = 1.0
+recoil_distance = 0.25
+barrel_y_px = 0.0
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#F59E0B"
+emissive_intensity = 1.00
+trail_style = "SlagSpark"
+strategic_icon = "Artillery"
+scale = 1.00
+
+# Mobile Turret (800 HP, 500 shield ONLY when deployed via deploy_fortify, 27.8s, 200->240 range, over_cliff)
+[[units]]
+code_name = "mobile_turret"
+max_attack_range_px = 200.0
+contact_mass = 6
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.07
+move_deceleration = 0.17
+move_sliding_mode = true
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Mobile Turret — Bastion Quad-Walker"
+move_domain = "land"
+max_hp = 800
+max_shield = 0
+cost_credits = 4500
+build_time_seconds = 27.78
+move_speed = 0.40
+turn_rate_deg_per_sec = 60.0
+radius = 1.45
+sight_range = 20.0
+over_cliff = true
+can_deploy = true
+# Only the fortified form reserves building cells.
+footprint_tiles = [3, 3]
+# Deploy/undeploy rates (0.006 -> 167 ticks; 0.010 -> 100 ticks).
+deploy_ticks = 167
+undeploy_ticks = 100
+deployed_max_shield = 500
+shield_regen_per_sec = 9.0
+transport_slot_cost = 1
+weapons = ["mobile_turret_cannon"]
+abilities = ["deploy_fortify"]
+deployed_reload_mult_pct = 71
+deployed_range_bonus = 2.0
+deployed_shield_regen_per_sec = 9.0
+deployed_radius = 1.15
+[[units.turrets]]
+name = "torso_pivot"
+can_shoot = false
+offset_x = 0.00
+offset_y = 0.00
+weapon = "mobile_turret_cannon"
+turn_rate_deg_per_sec = 174.0
+turn_accel_deg = 0.07
+recoil_distance = 0.00
+barrel_y_px = 20.0
+reload_delay_ticks_f32 = 70.0
+deployed_delay_ticks_f32 = 50.0
+[[units.turrets]]
+name = "bunker_cannon"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "mobile_turret_cannon"
+turn_rate_deg_per_sec = 234.0
+turn_accel_deg = 0.20
+recoil_distance = 0.25
+barrel_y_px = 25.0
+reload_delay_ticks_f32 = 70.0
+deployed_delay_ticks_f32 = 50.0
+recoil_offset_px = -3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 7.0
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.00
+trail_style = "SlagSpark"
+strategic_icon = "Tank"
+scale = 1.00

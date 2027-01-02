@@ -1,0 +1,60 @@
+# Background sources and design notes only. Executable expectations live in combat_matchups.toml.
+[meta]
+spec_version = "0.1.0-clean-slate"
+canonical_sim_hz = 60
+game_target = "Rusty Warfare combat interaction rules"
+theme = "cyberpunk_dystopian"
+sources = [
+  "https://rustedwarfare.miraheze.org/wiki/Basic_Mech",
+  "https://rustedwarfare.miraheze.org/wiki/Tank",
+  "https://rustedwarfare.miraheze.org/wiki/Hovertank",
+  "https://rustedwarfare.miraheze.org/wiki/Mammoth_Tank",
+  "https://rustedwarfare.miraheze.org/wiki/Amphibious_Jet",
+  "https://rustedwarfare.miraheze.org/wiki/Heavy_Interceptor",
+  "https://rustedwarfare.miraheze.org/wiki/Anti-Air_Mech",
+  "https://rustedwarfare.miraheze.org/wiki/Experimental_Tank",
+  "https://rustedwarfare.miraheze.org/wiki/Heavy_Missile_Ship",
+  "https://rustedwarfare.fandom.com/wiki/AA_Beam_Gunship",
+  "https://rustedwarfare.fandom.com/wiki/Combat_Engineer",
+  "https://rustedwarfare.fandom.com/wiki/Heavy_Tank",
+  "https://rustedwarfare.fandom.com/wiki/Laser_Tank",
+  "https://rustedwarfare.fandom.com/wiki/Plasma_Tank",
+  "https://rustedwarfare.fandom.com/wiki/Tesla_Mech",
+  "https://rustedwarfare.fandom.com/wiki/Carrier",
+  "https://rustedwarfare.fandom.com/wiki/Spider",
+]
+
+[damage_type_interaction_matrix]
+# Combat damage and defense interaction rules.
+lightning_bypasses_shields = true
+lightning_turret_shield_deflection_multiplier = 0.1
+lightning_ignores_laser_defense = true
+lightning_building_damage_multiplier = 0.5
+lightning_provenance = "spec"
+lightning_building_mult_source_url = "https://rustedwarfare.miraheze.org/wiki/Mammoth_Tank"
+
+beam_vs_shields_multiplier_aa_beam_gunship = 0.75
+beam_vs_shields_multiplier_shielded_hovertank = 0.75
+beam_ignores_laser_defense = true
+beam_provenance = "verified_wiki"
+beam_source_url = "https://rustedwarfare.fandom.com/wiki/AA_Beam_Gunship"
+
+instant_laser_ignores_laser_defense = true
+instant_laser_provenance = "verified_wiki"
+instant_laser_source_url = "https://rustedwarfare.fandom.com/wiki/Spider"
+
+flame_ignores_laser_defense = true
+flame_provenance = "spec"
+
+splash_falloff_formula = "min(1.0, (1.0 - dist/R) + 0.1)"
+laser_defense_deflection_damage_per_shot = 1.01
+laser_defense_t1_range_tiles = 8.0
+# 1.0 capacitor / 0.11 per shot = 9 full shots before capacitor recharge lockout (10th fires after recharge).
+laser_defense_t1_shots = 9
+laser_defense_t2_range_tiles = 10.5
+laser_defense_t2_shots = 20
+heavy_shell_deflection_hp = 1
+bomber_payload_deflection_hp = 3
+shield_regen_delay_ticks = 0
+shield_overflow_formula = "dmg - prev_shield * shieldDefectionMultiplier"
+armour_formula = "when armour > 0 && dmg > min_keep: max(min_keep, dmg - max(0, armour - ignore))"

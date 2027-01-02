@@ -1,0 +1,382 @@
+# Each objective defines how to score its winner. Interception and damage advantage score a fixed observation window.
+# Design-rule and wiki rows are counter hypotheses. Controls record local simulation behavior.
+# Positions are tile coordinates on a 64 x 64 arena, centered vertically at y = 32.
+
+# Air superiority triangle: AA Beam Gunship counters Amphibious Jet (outranges 280 vs 170, high HP 2500 vs 530, no shield for lightning to exploit).
+[[matchups]]
+id = "air_superiority_triangle_beam_vs_amphibious"
+provenance = "design_rule"
+attacker = "aa_beam_gunship"
+attacker_count = 1
+defender = "amphibious_jet"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 28.0, separation = 8.0 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "aa_beam_gunship"
+
+# Air superiority triangle: Heavy Interceptors counter AA Beam Gunship (beam deals 75% damage vs shields; Heavy Interceptor shield 450 + ramping fire rate).
+# https://rustedwarfare.fandom.com/wiki/AA_Beam_Gunship
+[[matchups]]
+id = "air_superiority_triangle_heavy_interceptor_vs_beam"
+provenance = "design_rule"
+attacker = "heavy_interceptor"
+attacker_count = 5
+defender = "aa_beam_gunship"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "heavy_interceptor"
+
+# Air superiority triangle: Amphibious Jet lightning bypasses Heavy Interceptor's 450 shield to hit its 150 HP hull directly.
+# https://rustedwarfare.miraheze.org/wiki/Amphibious_Jet
+[[matchups]]
+id = "air_superiority_triangle_amphibious_vs_heavy_interceptor"
+provenance = "design_rule"
+attacker = "amphibious_jet"
+attacker_count = 1
+defender = "heavy_interceptor"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "amphibious_jet"
+
+# 1 Basic Mech ($600, 500 HP, 38 DPS) beats 2 Tanks ($700, 210 HP each, 20 DPS each) head-on.
+# https://rustedwarfare.miraheze.org/wiki/Basic_Mech
+[[matchups]]
+id = "t1_land_basic_mech_vs_two_tanks"
+provenance = "wiki"
+attacker = "basic_mech"
+attacker_count = 1
+defender = "tank"
+defender_count = 2
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "basic_mech"
+
+# Tank ($350, 210 HP, 20 DPS) beats Hovertank ($450, 150 HP, 15.3 DPS) in direct land combat.
+# https://rustedwarfare.miraheze.org/wiki/Hovertank
+[[matchups]]
+id = "t1_land_tank_vs_hovertank"
+provenance = "wiki"
+attacker = "tank"
+attacker_count = 1
+defender = "hovertank"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "tank"
+
+# Heavy Tank deals 50 damage vs Light Gunship's 50 HP, destroying it in 1 shot.
+# https://rustedwarfare.fandom.com/wiki/Heavy_Tank
+[[matchups]]
+id = "t1_aa_heavy_tank_oneshots_light_gunship"
+provenance = "wiki"
+attacker = "heavy_tank"
+attacker_count = 1
+defender = "light_gunship"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination", shots_to_kill = 1 }
+expected_winner = "heavy_tank"
+
+# Anti-Air Mech (500 HP, 115/2.20s, range 190, air-only) always defeats Gunship (260 HP, ground-only) 1v1.
+# https://rustedwarfare.fandom.com/wiki/Gun_Ship
+[[matchups]]
+id = "t1_aa_mech_vs_gunship"
+provenance = "wiki"
+attacker = "anti_air_mech"
+attacker_count = 1
+defender = "gunship"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "anti_air_mech"
+
+# Laser Tank deals 350 instant damage at range 190 vs Gunship 260 HP (range 140), one-shotting it.
+# https://rustedwarfare.fandom.com/wiki/Gun_Ship
+[[matchups]]
+id = "t2_laser_tank_oneshots_gunship"
+provenance = "wiki"
+attacker = "laser_tank"
+attacker_count = 1
+defender = "gunship"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination", shots_to_kill = 1 }
+expected_winner = "laser_tank"
+
+# Combat Engineer (1000 HP, 30/0.83s = ~36 DPS + self-repair) wins 1v1 against Heavy Tank (600 HP, 50/1.16s = ~43 DPS).
+# https://rustedwarfare.fandom.com/wiki/Combat_Engineer
+[[matchups]]
+id = "t2_combat_engineer_vs_heavy_tank"
+provenance = "wiki"
+attacker = "combat_engineer"
+attacker_count = 1
+defender = "heavy_tank"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "combat_engineer"
+
+# Combat Engineer hovers over water and fires anti-sub torpedoes (45/2.5s); submerged Attack Submarine cannot target hovering units.
+# https://rustedwarfare.fandom.com/wiki/Combat_Engineer
+[[matchups]]
+id = "t2_combat_engineer_hard_counters_sub"
+provenance = "wiki"
+attacker = "combat_engineer"
+attacker_count = 1
+defender = "attack_submarine"
+defender_count = 1
+deployment = { arena = "submerged_defender", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "combat_engineer"
+
+# Mammoth Tank lightning (130/1.33s) pierces Plasma Tank's 430 shield to kill its fragile 220 HP hull in 2 shots.
+# https://rustedwarfare.fandom.com/wiki/Plasma_Tank
+[[matchups]]
+id = "t2_lightning_mammoth_vs_plasma_tank"
+provenance = "wiki"
+attacker = "mammoth_tank"
+attacker_count = 1
+defender = "plasma_tank"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "mammoth_tank"
+
+# Tesla Mech lightning (140x2/1.91s) ignores Heavy Artillery's laser defense and kills its 600 HP hull.
+# https://rustedwarfare.fandom.com/wiki/Tesla_Mech
+[[matchups]]
+id = "t2_lightning_tesla_mech_vs_shielded_and_laser_defense"
+provenance = "wiki"
+attacker = "tesla_mech"
+attacker_count = 1
+defender = "heavy_artillery"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "tesla_mech"
+
+# Lightning attacks deal 0.5x damage against grounded buildings.
+# https://rustedwarfare.miraheze.org/wiki/Mammoth_Tank
+[[matchups]]
+id = "t2_lightning_weak_vs_buildings"
+provenance = "wiki"
+attacker = "mammoth_tank"
+attacker_count = 1
+defender = "turret_t2"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 28.0, separation = 6.0 }
+orders = "hold"
+seed = 0x2077_0013
+max_ticks = 16000
+objective = { kind = "lightning_building", first_hit = 65, damage_percent = 50 }
+# The multiplier is the wiki hypothesis. The turret victory is a local observation.
+expected_winner = "turret_t2"
+
+# Equal-cost Heavy Tanks (~$4000 for 5 = 3000 HP, ~215 DPS) beat a single Mammoth Tank ($3900, 2600 HP, ~98 DPS) since Heavy Tank has no shield for lightning to exploit.
+# https://rustedwarfare.miraheze.org/wiki/Mammoth_Tank
+[[matchups]]
+id = "t2_heavy_tanks_beat_mammoth_equal_cost"
+provenance = "wiki"
+attacker = "heavy_tank"
+attacker_count = 5
+defender = "mammoth_tank"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "heavy_tank"
+
+# AA Missile Tank (range 340, 120x2/3.83s, shield 700 + HP) outranges Bomber (range 45) and can destroy a Bomber before or after drop.
+# https://rustedwarfare.fandom.com/wiki/Missile_Tank
+[[matchups]]
+id = "t2_aa_missile_tank_vs_bomber"
+provenance = "wiki"
+attacker = "aa_missile_tank"
+attacker_count = 1
+defender = "bomber"
+defender_count = 1
+deployment = { arena = "coast", attacker_x = 24.5, separation = 15.0 }
+orders = "hold"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "aa_missile_tank"
+
+# 3 Mammoth Tanks ($11,700) defeat an unsupported Experimental Tank ($14,000) in direct combat.
+# https://rustedwarfare.miraheze.org/wiki/Experimental_Tank
+[[matchups]]
+id = "experimental_three_mammoths_vs_experimental_tank"
+provenance = "wiki"
+attacker = "mammoth_tank"
+attacker_count = 3
+defender = "experimental_tank"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.25, separation = 5.5, attacker_spacing = 4.2 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 16000
+objective = { kind = "elimination" }
+expected_winner = "mammoth_tank"
+
+# Unsupported Experimental Tank has weak AA (60x2/2.67s) and slow speed (0.30), making it vulnerable to Bombers (3000 HP, 370x3 payload).
+# https://rustedwarfare.miraheze.org/wiki/Experimental_Tank
+[[matchups]]
+id = "experimental_bomber_vs_unsupported_experimental_tank"
+provenance = "wiki"
+attacker = "bomber"
+attacker_count = 1
+defender = "experimental_tank"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 24.0, separation = 8.0 }
+orders = "retreat_reattack"
+seed = 0x2077_0021
+max_ticks = 18000
+objective = { kind = "elimination" }
+expected_winner = "bomber"
+
+# Heavy Missile Ship fires high-damage, low-count missile salvos (4 per volley) easily intercepted by Laser Defense.
+# https://rustedwarfare.miraheze.org/wiki/Heavy_Missile_Ship
+[[matchups]]
+id = "naval_laser_defense_counters_heavy_missile_ship"
+provenance = "wiki"
+attacker = "heavy_missile_ship"
+attacker_count = 1
+defender = "laser_defense_t1"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 20.0, separation = 14.0 }
+orders = "hold"
+seed = 0x2077_0018
+max_ticks = 1100
+objective = { kind = "interception", minimum_intercepts = 8 }
+expected_winner = "laser_defense_t1"
+
+# High-rate cheap Light Gunship swarms rapidly drain Laser Defense energy capacity.
+# https://rustedwarfare.miraheze.org/wiki/Light_Gun_Ship
+[[matchups]]
+id = "naval_swarm_light_gunship_drains_laser_defense"
+provenance = "wiki"
+attacker = "light_gunship"
+attacker_count = 10
+defender = "laser_defense_t1"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.5, separation = 5.0 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 3600
+objective = { kind = "overload" }
+expected_winner = "light_gunship"
+
+# Carrier's anti-sub torpedo attack is weak (65/3s = ~21.6 DPS) compared to Heavy Sub (95x2/1.66s = ~114 DPS); submerged units are immune to Carrier's surface/AA guns.
+# https://rustedwarfare.fandom.com/wiki/Carrier
+[[matchups]]
+id = "naval_heavy_sub_vs_carrier_weak_antisub"
+provenance = "wiki"
+attacker = "heavy_sub"
+attacker_count = 1
+defender = "carrier"
+defender_count = 1
+deployment = { arena = "submerged_attacker", attacker_x = 29.0, separation = 6.0 }
+orders = "hold"
+seed = 0x2077_0020
+max_ticks = 601
+objective = { kind = "damage_advantage", incoming_hit = 65, exceed_ratio = 4 }
+expected_winner = "heavy_sub"
+
+# Artillery Mech (range 290) and Heavy Artillery (range 310) outrange Command Center (280) and T1/T2 Gun Turrets (165/185), but are outranged by T3 Gun Turret (320) and Artillery Turret (350/460).
+# https://rustedwarfare.fandom.com/wiki/Artillery_Mech
+[[matchups]]
+id = "siege_artillery_outranges_t2_turret_and_command"
+provenance = "wiki"
+attacker = "artillery_mech"
+attacker_count = 1
+defender = "command_center"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 24.875, separation = 14.25 }
+orders = "hold"
+seed = 0x2077_0001
+max_ticks = 20000
+objective = { kind = "elimination" }
+expected_winner = "artillery_mech"
+
+# Separate simulation checks with explicit orders and force sizes.
+[[matchups]]
+id = "sub_pair_vs_carrier"
+provenance = "simulation_control"
+attacker = "heavy_sub"
+attacker_count = 2
+defender = "carrier"
+defender_count = 1
+deployment = { arena = "submerged_attacker", attacker_x = 29.25, separation = 5.5 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 7200
+objective = { kind = "elimination" }
+expected_winner = "heavy_sub"
+
+[[matchups]]
+id = "bomber_vs_aa_turret_t3"
+provenance = "simulation_control"
+attacker = "bomber"
+attacker_count = 1
+defender = "aa_turret_t3"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 24.0, separation = 8.0 }
+orders = "attack_target"
+seed = 0x2077_0021
+max_ticks = 18000
+objective = { kind = "elimination" }
+expected_winner = "aa_turret_t3"
+
+[[matchups]]
+id = "solo_light_gunship_vs_laser_defense"
+provenance = "simulation_control"
+attacker = "light_gunship"
+attacker_count = 1
+defender = "laser_defense_t1"
+defender_count = 1
+deployment = { arena = "land", attacker_x = 29.5, separation = 5.0 }
+orders = "attack_move"
+seed = 0x2077_0001
+max_ticks = 3600
+objective = { kind = "overload" }
+expected_winner = "light_gunship"

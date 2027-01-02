@@ -1,0 +1,885 @@
+# Rusty Warfare Core — Defenses Roster
+# Core defense structure stats sourced from `tests/parity/specs/units_roster.toml` & `economy.toml`.
+
+[[units]]
+code_name = "turret_t1"
+role = "turret"
+tech_tier = 1
+tech_level = 1
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Turret (T1) — Rail-Sentry Mk.I"
+move_domain = "land"
+max_hp = 700
+cost_credits = 500
+build_time_seconds = 20.83
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 15.0
+weapons = ["turret_t1_cannon"]
+upgrade_to = ["turret_t2", "flame_turret", "artillery_turret_t1", "lightning_turret_t1"]
+[[units.turrets]]
+name = "main"
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.00
+weapon = "turret_t1_cannon"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 22.0
+recoil_offset_px = -0.5
+recoil_out_ticks = 6.0
+recoil_return_ticks = 12.0
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.00
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.05
+
+[[units]]
+code_name = "turret_t2"
+upgrade_rate = 0.001
+role = "turret"
+tech_tier = 2
+tech_level = 2
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Turret (T2 Gun) — Rail-Sentry Mk.II"
+move_domain = "land"
+max_hp = 1100
+cost_credits = 1000
+cumulative_cost = 1500
+build_time_seconds = 16.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 15.0
+weapons = ["turret_t2_cannon"]
+direct_build_time_seconds = 41.666667
+upgrade_to = ["turret_t3"]
+[[units.turrets]]
+name = "main"
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.00
+weapon = "turret_t2_cannon"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 22.0
+barrel_x_px = -3.0
+barrel_odd_dx_px = 6.0
+recoil_offset_px = -0.5
+recoil_out_ticks = 6.0
+recoil_return_ticks = 12.0
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.05
+
+[[units]]
+code_name = "turret_t3"
+upgrade_rate = 0.0003
+role = "turret"
+tech_tier = 3
+tech_level = 2
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Turret (T3 Gun) — Hyper-Rail Bastion Mk.III"
+move_domain = "land"
+max_hp = 3900
+cost_credits = 11000
+cumulative_cost = 12500
+self_repair_per_sec = 6.0
+build_time_seconds = 55.55
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 15.0
+weapons = ["turret_t3_cannon"]
+direct_build_time_seconds = 41.666667
+[[units.turrets]]
+name = "hyper_rail"
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.00
+weapon = "turret_t3_cannon"
+turn_rate_deg_per_sec = 360.0
+recoil_distance = 0.20
+barrel_y_px = 23.0
+barrel_x_px = -4.0
+barrel_odd_dx_px = 8.0
+recoil_offset_px = -0.5
+recoil_out_ticks = 6.0
+recoil_return_ticks = 12.0
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF2A6D"
+emissive_intensity = 1.45
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.05
+
+# Calibration reference: CAL-010 (provenance: verified_wiki)
+[[units]]
+code_name = "flame_turret"
+upgrade_rate = 0.002008032128514056
+role = "turret"
+tech_tier = 2
+tech_level = 2
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Flame Turret — Thermite Vent Turret"
+move_domain = "land"
+max_hp = 1600
+cost_credits = 700
+cumulative_cost = 1200
+self_repair_per_sec = 9.6
+build_time_seconds = 8.30
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 15.0
+weapons = ["flame_turret_flamer"]
+direct_build_time_seconds = 41.666667
+[[units.turrets]]
+name = "main"
+weapon = "flame_turret_flamer"
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.00
+recoil_distance = 1.00
+barrel_y_px = 20.0
+turn_rate_deg_per_sec = 360.0
+warmup_ticks = 10
+warmup_no_reset = true
+warmup_calldown_pct = 5
+warmup_calldown_rate = 0.05
+reload_delay_ticks_f32 = 5.0
+aim_offset_spread = 0.0
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF6B00"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.05
+
+# Calibration reference: CAL-010 (provenance: verified_wiki)
+[[units]]
+code_name = "artillery_turret_t1"
+upgrade_rate = 0.0004
+role = "turret"
+tech_tier = 2
+tech_level = 2
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Artillery Turret (T1) — Siege Mortar Mk.I"
+move_domain = "land"
+max_hp = 1000
+cost_credits = 1600
+cumulative_cost = 2100
+build_time_seconds = 41.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 20.0
+weapons = ["artillery_turret_t1_artillery"]
+direct_build_time_seconds = 41.666667
+sight_range_while_not_built = 15.0
+upgrade_to = ["artillery_turret_t2"]
+[[units.turrets]]
+name = "main"
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.0
+weapon = "artillery_turret_t1_artillery"
+turn_rate_deg_per_sec = 102.0
+turn_accel_deg = 0.15
+barrel_y_px = 27.0
+recoil_offset_px = -2.0
+recoil_out_ticks = 13.0
+recoil_return_ticks = 18.0
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#F59E0B"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Artillery"
+scale = 1.05
+
+# Upgrade cost & time
+[[units]]
+code_name = "artillery_turret_t2"
+upgrade_rate = 0.00029976019184652276
+role = "turret"
+tech_tier = 3
+tech_level = 2
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Artillery Turret (T2) — Siege Rail-Howitzer Mk.II"
+move_domain = "land"
+max_hp = 1800
+cost_credits = 9000
+cumulative_cost = 11100
+build_time_seconds = 55.60
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 26.0
+weapons = ["artillery_turret_t2_artillery"]
+direct_build_time_seconds = 41.666667
+sight_range_while_not_built = 15.0
+[[units.turrets]]
+name = "main"
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.0
+weapon = "artillery_turret_t2_artillery"
+turn_rate_deg_per_sec = 102.0
+turn_accel_deg = 0.15
+barrel_y_px = 30.0
+barrel_x_px = -3.0
+barrel_odd_dx_px = 6.0
+recoil_offset_px = -2.0
+recoil_out_ticks = 13.0
+recoil_return_ticks = 18.0
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#F59E0B"
+emissive_intensity = 1.45
+trail_style = "None"
+strategic_icon = "Artillery"
+scale = 1.05
+
+# Upgrade cost & time
+[[units]]
+code_name = "lightning_turret_t1"
+upgrade_rate = 0.0005747126436781609
+role = "turret"
+tech_tier = 2
+tech_level = 2
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Lightning Turret (T1) — Arc-Coil Spire Mk.I"
+move_domain = "land"
+max_hp = 1500
+cost_credits = 2200
+cumulative_cost = 2700
+build_time_seconds = 29.00
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 15.0
+weapons = ["lightning_turret_t1_lightning"]
+direct_build_time_seconds = 41.666667
+upgrade_to = ["lightning_turret_t2"]
+[[units.turrets]]
+name = "main"
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.00
+weapon = "lightning_turret_t1_lightning"
+turn_rate_deg_per_sec = 180.0
+barrel_y_px = 20.0
+warmup_ticks = 30
+recoil_offset_px = -1.5
+recoil_out_ticks = 3.0
+recoil_return_ticks = 17.0
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#38BDF8"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.05
+
+# Upgrade cost & time
+[[units]]
+code_name = "lightning_turret_t2"
+upgrade_rate = 0.0005555555555555556
+role = "turret"
+tech_tier = 3
+tech_level = 2
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Lightning Turret (T2) — Arc-Coil Spire Mk.II"
+move_domain = "land"
+max_hp = 2700
+cost_credits = 8000
+cumulative_cost = 10700
+build_time_seconds = 30.00
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 15.0
+weapons = ["lightning_turret_t2_lightning"]
+direct_build_time_seconds = 41.666667
+[[units.turrets]]
+name = "main"
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.00
+weapon = "lightning_turret_t2_lightning"
+turn_rate_deg_per_sec = 180.0
+barrel_y_px = 20.0
+warmup_ticks = 30
+recoil_offset_px = -1.5
+recoil_out_ticks = 3.0
+recoil_return_ticks = 17.0
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#38BDF8"
+emissive_intensity = 1.45
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.05
+
+[[units]]
+code_name = "aa_turret_t1"
+role = "turret"
+tech_tier = 1
+tech_level = 1
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Anti-Air Turret (T1) — Sky-Lock SAM Mk.I"
+move_domain = "land"
+max_hp = 800
+cost_credits = 600
+build_time_seconds = 20.83
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 15.0
+weapons = ["aa_turret_t1_sam"]
+upgrade_to = ["aa_turret_t2", "flak_turret"]
+[[units.turrets]]
+name = "main"
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.00
+weapon = "aa_turret_t1_sam"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 12.0
+recoil_offset_px = -3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 12.0
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#EC4899"
+emissive_intensity = 1.00
+trail_style = "None"
+strategic_icon = "AntiAir"
+scale = 1.05
+
+[[units]]
+code_name = "aa_turret_t2"
+upgrade_rate = 0.001
+role = "turret"
+tech_tier = 2
+tech_level = 1
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Anti-Air Turret (T2 SAM) — Sky-Lock SAM Mk.II"
+move_domain = "land"
+max_hp = 1400
+cost_credits = 1200
+cumulative_cost = 1800
+build_time_seconds = 16.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 15.0
+weapons = ["aa_turret_t2_sam"]
+direct_build_time_seconds = 20.833333
+upgrade_to = ["aa_turret_t3"]
+[[units.turrets]]
+name = "aa_pivot"
+can_shoot = false
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.00
+weapon = "aa_turret_t2_sam"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 6.0
+recoil_offset_px = -3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 12.0
+reload_delay_ticks_f32 = 70.0
+[[units.turrets]]
+name = "aa_right"
+parent = "aa_pivot"
+slave = true
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.35
+weapon = "aa_turret_t2_sam"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 6.0
+warmup_ticks = 0
+reload_delay_ticks_f32 = 70.0
+[[units.turrets]]
+name = "aa_left"
+parent = "aa_pivot"
+slave = true
+offset_fwd_tiles = 0.30
+offset_lat_tiles = -0.35
+weapon = "aa_turret_t2_sam"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 6.0
+link_delay_master = 1
+warmup_ticks = 25
+reload_delay_ticks_f32 = 70.0
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#EC4899"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "AntiAir"
+scale = 1.05
+
+[[units]]
+code_name = "aa_turret_t3"
+upgrade_rate = 0.0005
+role = "turret"
+tech_tier = 3
+tech_level = 1
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Anti-Air Turret (T3 SAM) — Sky-Lock SAM Mk.III"
+move_domain = "land"
+max_hp = 3900
+cost_credits = 11000
+cumulative_cost = 12800
+build_time_seconds = 33.33
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 15.0
+weapons = ["aa_turret_t3_sam"]
+direct_build_time_seconds = 20.833333
+[[units.turrets]]
+name = "aa_pivot"
+can_shoot = false
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.00
+weapon = "aa_turret_t3_sam"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 6.0
+recoil_offset_px = -3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 12.0
+reload_delay_ticks_f32 = 70.0
+[[units.turrets]]
+name = "aa_right"
+parent = "aa_pivot"
+slave = true
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.35
+weapon = "aa_turret_t3_sam"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 6.0
+warmup_ticks = 0
+reload_delay_ticks_f32 = 70.0
+[[units.turrets]]
+name = "aa_left"
+parent = "aa_pivot"
+slave = true
+offset_fwd_tiles = 0.30
+offset_lat_tiles = -0.35
+weapon = "aa_turret_t3_sam"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 6.0
+link_delay_master = 1
+warmup_ticks = 25
+reload_delay_ticks_f32 = 70.0
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF2A6D"
+emissive_intensity = 1.45
+trail_style = "None"
+strategic_icon = "AntiAir"
+scale = 1.05
+
+# Calibration reference: CAL-010, CAL-015 (provenance: verified_wiki)
+[[units]]
+code_name = "flak_turret"
+upgrade_rate = 0.0005
+role = "turret"
+tech_tier = 2
+tech_level = 1
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Flak Turret — Shrapnel Flak Dome"
+move_domain = "land"
+max_hp = 2200
+max_shield = 800
+cost_credits = 4000
+cumulative_cost = 4600
+shield_regen_per_sec = 15.0
+build_time_seconds = 33.33
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.80
+sight_range = 15.0
+weapons = ["flak_turret_sam"]
+direct_build_time_seconds = 20.833333
+[[units.turrets]]
+name = "flak_pivot"
+can_shoot = false
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.00
+weapon = "flak_turret_sam"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 27.0
+recoil_offset_px = -3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 12.0
+reload_delay_ticks_f32 = 160.0
+[[units.turrets]]
+name = "flak_right"
+parent = "flak_pivot"
+slave = true
+offset_fwd_tiles = 0.70
+offset_lat_tiles = 0.35
+weapon = "flak_turret_sam"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 0.0
+reload_delay_ticks_f32 = 160.0
+warmup_ticks = 0
+[[units.turrets]]
+name = "flak_left"
+parent = "flak_pivot"
+slave = true
+offset_fwd_tiles = 0.70
+offset_lat_tiles = -0.35
+weapon = "flak_turret_sam"
+turn_rate_deg_per_sec = 360.0
+barrel_y_px = 0.0
+reload_delay_ticks_f32 = 160.0
+link_delay_master = 1
+warmup_ticks = 55
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#F43F5E"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "AntiAir"
+scale = 1.05
+
+# Core stats ($1200, 500 HP)
+[[units]]
+code_name = "laser_defense_t1"
+builtin_building_contact = true
+role = "laser_defense"
+tech_tier = 1
+tech_level = 1
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Laser Defense (T1) — Point-Defense Laser Mk.I"
+move_domain = "land"
+max_hp = 500
+cost_credits = 1200
+build_time_seconds = 16.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.95
+sight_range = 15.0
+upgrade_to = ["laser_defense_t2"]
+laser_defense_cooldown_ticks = 1
+laser_defense_recharge_ticks = 250
+[units.laser_defense]
+radius = 8.0
+max_energy = 1
+energy_per_shot = 1
+needs_full_recharge = true
+max_energy_micros = 1000000
+energy_per_shot_micros = 110000
+recharge_per_tick_micros = 400
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.00
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.05
+
+# Upgrade cost (+$2000)
+[[units]]
+code_name = "laser_defense_t2"
+builtin_building_contact = true
+upgrade_rate = 0.0003
+role = "laser_defense"
+tech_tier = 2
+tech_level = 1
+show_in_editor = false
+is_structure = true
+footprint_tiles = [2, 2]
+footprint_anchor = [0, 0]
+origin_half_tiles = [2, 2]
+display_name = "Laser Defense (T2) — Point-Defense Laser Mk.II"
+move_domain = "land"
+max_hp = 1400
+cost_credits = 2000
+cumulative_cost = 3200
+build_time_seconds = 55.56
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.95
+sight_range = 15.0
+direct_build_time_seconds = 33.333333
+laser_defense_cooldown_ticks = 1
+laser_defense_recharge_ticks = 83
+[units.laser_defense]
+radius = 10.5
+max_energy = 1
+energy_per_shot = 1
+needs_full_recharge = true
+max_energy_micros = 1000000
+energy_per_shot_micros = 50000
+recharge_per_tick_micros = 600
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.05
+
+# Core stats ($1500, 1000 HP)
+[[units]]
+code_name = "repair_bay"
+builtin_building_contact = true
+role = "repair_bay"
+tech_tier = 1
+tech_level = 1
+is_structure = true
+footprint_tiles = [3, 3]
+display_name = "Repair Bay — Nano-Mend Bay"
+move_domain = "land"
+max_hp = 1000
+cost_credits = 1500
+repair_per_sec = 12.0
+build_time_seconds = 16.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.50
+sight_range = 15.0
+build_power = 1
+can_reclaim = true
+build_range = 11.5
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#22C55E"
+emissive_intensity = 1.00
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.05
+
+# Watch Tower T1 ($1500)
+[[units]]
+code_name = "watch_tower_t1"
+role = "radar"
+tech_tier = 1
+tech_level = 1
+is_structure = true
+footprint_tiles = [3, 3]
+display_name = "Watch Tower (T1) — Optic Radar Spire Mk.I"
+move_domain = "land"
+max_hp = 1500
+cost_credits = 1500
+build_time_seconds = 33.33
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.00
+sight_range = 34.0
+# Optional Rusty Warfare radar/stealth extension (base sight 34/15).
+radar_range = 42.0
+detects_stealth_range = 22.0
+sight_range_while_not_built = 15.0
+upgrade_to = ["watch_tower_t2"]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#38BDF8"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.05
+
+# Watch Tower T2 (+$2000, 1500 HP, 40.0s upgrade)
+[[units]]
+code_name = "watch_tower_t2"
+upgrade_rate = 0.0004166666666666667
+role = "radar"
+tech_tier = 2
+tech_level = 2
+is_structure = true
+footprint_tiles = [3, 3]
+display_name = "Watch Tower (T2) — Optic Radar Spire Mk.II"
+move_domain = "land"
+max_hp = 1500
+cost_credits = 2000
+cumulative_cost = 3500
+build_time_seconds = 40.00
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.00
+sight_range = 44.0
+# Optional Rusty Warfare radar/stealth extension (base sight 44/15).
+radar_range = 54.0
+detects_stealth_range = 30.0
+direct_build_time_seconds = 111.116667
+sight_range_while_not_built = 15.0
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#38BDF8"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.05
+
+# Nuke Launcher ($45000, 1500 HP, 16.67s)
+[[units]]
+code_name = "nuke_launcher"
+role = "nuke_silo"
+ai_upgrade_priority = 0.2
+tech_tier = 3
+tech_level = 1
+is_structure = true
+footprint_tiles = [3, 3]
+construction_padding = [1, 0, 1, 1]
+display_name = "Nuke Launcher — Thermonuclear Silo"
+move_domain = "land"
+max_hp = 1500
+cost_credits = 45000
+build_time_seconds = 16.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.75
+sight_range = 15.0
+weapons = ["nuke_warhead"]
+abilities = ["launch_nuke"]
+[units.nuke_spec]
+max_stored = 4
+build_cost = 11000
+build_ticks = 3333
+splash_radius = 12.5
+core_damage = 5400
+launch_speed = 0.3
+acceleration = 0.06
+max_speed = 8.1
+move_height = 4.0
+apex = 5.5
+min_range = 13.0
+[[units.turrets]]
+name = "main"
+weapon = "nuke_warhead"
+can_shoot = false
+turn_rate_deg_per_sec = 168.8
+[units.visual]
+silhouette = "OrbitalSilo"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF1E56"
+emissive_intensity = 1.45
+trail_style = "None"
+strategic_icon = "Nuclear"
+scale = 1.50
+
+# Anti-Nuke Defense ($15000, 2800 HP)
+[[units]]
+code_name = "anti_nuke_defense"
+role = "anti_nuke"
+ai_upgrade_priority = 0.4
+tech_tier = 3
+tech_level = 1
+is_structure = true
+footprint_tiles = [3, 3]
+display_name = "Anti-Nuke Defense — Aegis ABM Silo"
+move_domain = "land"
+max_hp = 2800
+cost_credits = 15000
+build_time_seconds = 16.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.75
+sight_range = 15.0
+weapons = ["anti_nuke_interceptor"]
+[units.anti_nuke_spec]
+max_stored = 12
+build_cost = 4000
+build_ticks = 1429
+intercept_radius = 110.0
+target_intercept_radius = 50.0
+interceptor_speed = 19.5
+launch_speed = 0.6
+acceleration = 0.15
+move_height = 4.0
+apex = 5.5
+min_height = 2.5
+[[units.turrets]]
+name = "main"
+weapon = "anti_nuke_interceptor"
+can_shoot = false
+turn_rate_deg_per_sec = 168.8
+[units.visual]
+silhouette = "OrbitalSilo"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#38BDF8"
+emissive_intensity = 1.45
+trail_style = "None"
+strategic_icon = "Nuclear"
+scale = 1.50

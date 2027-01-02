@@ -1,0 +1,1168 @@
+# Rusty Warfare Core — Experimentals Roster
+# Core experimental unit stats sourced from `tests/parity/specs/units_roster.toml` & `economy.toml`.
+
+# Calibration reference: CAL-010, CAL-019 (provenance: verified_wiki)
+[[units]]
+code_name = "experimental_tank"
+turret_multi_targeting = true
+contact_mass = 80
+role = "combat"
+tech_tier = 3
+tech_level = 2
+move_acceleration = 0.03
+move_deceleration = 0.03
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Experimental Tank — Leviathan Quad-Rail"
+move_domain = "land"
+max_hp = 6000
+cost_credits = 14000
+build_time_seconds = 83.33
+move_speed = 0.30
+turn_rate_deg_per_sec = 42.0
+radius = 1.85
+sight_range = 15.0
+transport_slot_cost = 5
+weapons = ["exp_tank_quad_cannon", "exp_tank_aa_sam"]
+[[units.turrets]]
+name = "cannon_fl"
+parent = "base_fl"
+slave = true
+offset_x = 0.00
+offset_y = 0.00
+weapon = "exp_tank_quad_cannon"
+turn_rate_deg_per_sec = 120.0
+recoil_distance = 0.85
+barrel_y_px = 17.0
+recoil_offset_px = -6.0
+recoil_out_ticks = 3.0
+recoil_return_ticks = 27.0
+reload_delay_ticks_f32 = 160.0
+warmup_ticks = 0
+[[units.turrets]]
+name = "cannon_fr"
+parent = "base_fr"
+slave = true
+offset_x = 0.00
+offset_y = 0.00
+weapon = "exp_tank_quad_cannon"
+turn_rate_deg_per_sec = 120.0
+recoil_distance = 0.85
+barrel_y_px = 17.0
+recoil_offset_px = -6.0
+recoil_out_ticks = 3.0
+recoil_return_ticks = 27.0
+reload_delay_ticks_f32 = 160.0
+link_delay_master = 0
+warmup_ticks = 30
+[[units.turrets]]
+name = "cannon_rl"
+parent = "base_rl"
+slave = true
+offset_x = 0.00
+offset_y = 0.00
+weapon = "exp_tank_quad_cannon"
+turn_rate_deg_per_sec = 120.0
+recoil_distance = 0.85
+barrel_y_px = 17.0
+recoil_offset_px = -6.0
+recoil_out_ticks = 3.0
+recoil_return_ticks = 27.0
+reload_delay_ticks_f32 = 160.0
+link_delay_master = 0
+warmup_ticks = 60
+[[units.turrets]]
+name = "cannon_rr"
+parent = "base_rr"
+slave = true
+offset_x = 0.00
+offset_y = 0.00
+weapon = "exp_tank_quad_cannon"
+turn_rate_deg_per_sec = 120.0
+recoil_distance = 0.85
+barrel_y_px = 17.0
+recoil_offset_px = -6.0
+recoil_out_ticks = 3.0
+recoil_return_ticks = 27.0
+reload_delay_ticks_f32 = 160.0
+link_delay_master = 0
+warmup_ticks = 80
+[[units.turrets]]
+name = "base_fl"
+can_shoot = false
+offset_fwd_tiles = 1.00
+offset_lat_tiles = -0.70
+weapon = "exp_tank_quad_cannon"
+turn_rate_deg_per_sec = 120.0
+turn_accel_deg = 0.10
+turn_decel_deg = 0.10
+recoil_distance = 0.00
+recoil_offset_px = -0.75
+recoil_out_ticks = 3.0
+recoil_return_ticks = 27.0
+[[units.turrets]]
+name = "base_fr"
+can_shoot = false
+offset_fwd_tiles = 1.00
+offset_lat_tiles = 0.70
+weapon = "exp_tank_quad_cannon"
+turn_rate_deg_per_sec = 120.0
+turn_accel_deg = 0.10
+turn_decel_deg = 0.10
+recoil_distance = 0.00
+recoil_offset_px = -0.75
+recoil_out_ticks = 3.0
+recoil_return_ticks = 27.0
+[[units.turrets]]
+name = "base_rl"
+can_shoot = false
+offset_fwd_tiles = -0.70
+offset_lat_tiles = -0.70
+weapon = "exp_tank_quad_cannon"
+turn_rate_deg_per_sec = 120.0
+turn_accel_deg = 0.10
+turn_decel_deg = 0.10
+recoil_distance = 0.00
+recoil_offset_px = -0.75
+recoil_out_ticks = 3.0
+recoil_return_ticks = 27.0
+[[units.turrets]]
+name = "base_rr"
+can_shoot = false
+offset_fwd_tiles = -0.70
+offset_lat_tiles = 0.70
+weapon = "exp_tank_quad_cannon"
+turn_rate_deg_per_sec = 120.0
+turn_accel_deg = 0.10
+turn_decel_deg = 0.10
+recoil_distance = 0.00
+recoil_offset_px = -0.75
+recoil_out_ticks = 3.0
+recoil_return_ticks = 27.0
+[[units.turrets]]
+name = "antiair1"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "exp_tank_aa_sam"
+turn_rate_deg_per_sec = 120000.0
+turn_accel_deg = 1.00
+barrel_y_px = 0.0
+recoil_distance = 0.15
+reload_delay_ticks_f32 = 160.0
+warmup_ticks = 30
+[[units.turrets]]
+name = "antiair2"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "exp_tank_aa_sam"
+turn_rate_deg_per_sec = 120000.0
+turn_accel_deg = 1.00
+barrel_y_px = 0.0
+recoil_distance = 0.15
+reload_delay_ticks_f32 = 160.0
+link_delay_master = 8
+warmup_ticks = 15
+[units.visual]
+silhouette = "ExperimentalTitan"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF2A6D"
+emissive_intensity = 1.45
+trail_style = "PlasmaExhaust"
+strategic_icon = "Experimental"
+scale = 1.85
+
+# Shielded Hovertank ($21000, 3500 HP, 5000 Shield, 0.60 speed, 83.33s, 380 DPS continuous beam)
+[[units]]
+code_name = "shielded_hovertank"
+contact_mass = 80
+role = "combat"
+tech_tier = 3
+tech_level = 3
+move_acceleration = 0.02
+move_deceleration = 0.02
+move_sliding_mode = true
+lateral_drag_q8 = 26
+target_height = 0.5
+display_name = "Shielded Hovertank — Aegis Dreadnought Skimmer"
+move_domain = "hover"
+max_hp = 3500
+max_shield = 5000
+cost_credits = 21000
+build_time_seconds = 83.33
+move_speed = 0.60
+turn_rate_deg_per_sec = 66.0
+radius = 1.50
+sight_range = 15.0
+shield_regen_per_sec = 15.0
+weapons = ["shielded_hovertank_beam"]
+transport_slot_cost = 5
+[[units.turrets]]
+name = "main"
+weapon = "shielded_hovertank_beam"
+turn_rate_deg_per_sec = 90.0
+warmup_ticks = 8
+aim_offset_spread = 0.0
+[units.visual]
+silhouette = "ExperimentalTitan"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#A855F7"
+emissive_intensity = 1.45
+trail_style = "HoverPulse"
+strategic_icon = "Experimental"
+scale = 1.85
+
+# Calibration reference: CAL-011, CAL-020 (provenance: verified_wiki)
+[[units]]
+code_name = "experimental_spider"
+max_attack_range_px = 290.0
+turret_multi_targeting = true
+contact_mass = 90
+role = "combat"
+tech_tier = 3
+tech_level = 1
+move_acceleration = 0.05
+move_deceleration = 0.05
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Experimental Spider — Arachnid Apex Walker"
+move_domain = "amphibious"
+max_hp = 10000
+cost_credits = 70000
+build_time_seconds = 83.33
+move_speed = 0.50
+turn_rate_deg_per_sec = 30.0
+radius = 1.95
+sight_range = 19.0
+over_cliff = true
+income_per_sec = 18
+build_range = 11.0
+build_power = 8
+can_reclaim = true
+repair_per_sec = 24.0
+self_repair_per_sec = 24.0
+transport_slot_cost = 8
+nuke_on_death = true
+nuke_on_death_damage = 4400
+nuke_on_death_radius = 10.0
+nuke_on_death_disable_when_no_nuke = true
+weapons = ["exp_spider_plasma", "exp_spider_artillery"]
+auto_repair_aura = true
+nano_warmup_ticks = 30
+can_force_nano_build = true
+can_build = [
+    "extractor_t1",
+    "land_factory_t1",
+    "mech_factory_t1",
+    "air_factory_t1",
+    "turret_t1",
+    "artillery_turret_t1",
+    "aa_turret_t1",
+    "laser_defense_t1",
+    "repair_bay",
+]
+can_produce = [
+    "builder",
+    "combat_engineer",
+    "heavy_tank",
+    "heavy_hovertank",
+    "artillery",
+    "scout",
+    "bomber",
+]
+laser_defense_cooldown_ticks = 1
+laser_defense_recharge_ticks = 167
+[units.laser_defense]
+radius = 8.0
+max_energy = 2
+energy_per_shot = 1
+needs_full_recharge = false
+max_energy_micros = 2000000
+energy_per_shot_micros = 50000
+recharge_per_tick_micros = 300
+offset_x_px = 0.0
+offset_y_px = 18.0
+barrel_px = 1.0
+[[units.turrets]]
+name = "nano_turret"
+can_shoot = false
+is_main_nano_turret = true
+offset_fwd_tiles = 0.90
+offset_lat_tiles = 0.70
+idle_angle_deg = -50
+weapon = "exp_spider_plasma"
+turn_rate_deg_per_sec = 240.0
+barrel_y_px = 8.0
+recoil_distance = 0.00
+warmup_ticks = 30
+[[units.turrets]]
+name = "laser_defense"
+can_shoot = false
+offset_fwd_tiles = 0.90
+offset_lat_tiles = 0.00
+weapon = "exp_spider_plasma"
+turn_rate_deg_per_sec = 120.0
+barrel_y_px = 1.0
+recoil_distance = 0.00
+limiting_range_px = 160.0
+[[units.turrets]]
+name = "small_laser_1"
+offset_fwd_tiles = -1.15
+offset_lat_tiles = 0.80
+idle_angle_deg = 10
+weapon = "exp_spider_plasma"
+turn_rate_deg_per_sec = 300.0
+turn_accel_deg = 0.20
+recoil_distance = 0.25
+barrel_y_px = 17.0
+limiting_range_px = 200.0
+recoil_offset_px = -1.0
+recoil_out_ticks = 3.0
+recoil_return_ticks = 4.0
+reload_delay_ticks_f32 = 40.0
+warmup_ticks = 0
+[[units.turrets]]
+name = "small_laser_2"
+offset_fwd_tiles = -1.15
+offset_lat_tiles = -0.80
+idle_angle_deg = -10
+weapon = "exp_spider_plasma"
+turn_rate_deg_per_sec = 300.0
+turn_accel_deg = 0.20
+recoil_distance = 0.25
+barrel_y_px = 17.0
+limiting_range_px = 200.0
+recoil_offset_px = -1.0
+recoil_out_ticks = 3.0
+recoil_return_ticks = 4.0
+reload_delay_ticks_f32 = 40.0
+link_delay_master = 2
+warmup_ticks = 12
+[[units.turrets]]
+name = "main_cannon"
+parent = "main_cannon_base"
+slave = true
+offset_fwd_tiles = 1.00
+offset_lat_tiles = -0.025
+weapon = "exp_spider_artillery"
+turn_rate_deg_per_sec = 0.0
+turn_accel_deg = 0.10
+recoil_distance = 0.40
+barrel_y_px = 16.0
+recoil_offset_px = -5.0
+recoil_out_ticks = 3.0
+recoil_return_ticks = 38.0
+reload_delay_ticks_f32 = 110.0
+warmup_ticks = 20
+[[units.turrets]]
+name = "main_cannon_base"
+can_shoot = false
+offset_fwd_tiles = -0.40
+offset_lat_tiles = 0.00
+weapon = "exp_spider_artillery"
+turn_rate_deg_per_sec = 120.0
+turn_accel_deg = 0.10
+recoil_distance = 0.00
+barrel_y_px = 40.0
+recoil_offset_px = -1.0
+recoil_out_ticks = 3.0
+recoil_return_ticks = 38.0
+reload_delay_ticks_f32 = 110.0
+warmup_ticks = 20
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF2A6D"
+emissive_intensity = 1.45
+trail_style = "PlasmaExhaust"
+strategic_icon = "Experimental"
+scale = 1.85
+
+# Modular Spider (6 destructible module slots, 16 module types incl. T2/Flak/Blink/Speed, +$30/cycle base, no innate gun, death nuke)
+[[units]]
+code_name = "modular_spider"
+ai_upgrade_priority = 0.2
+contact_mass = 120
+role = "combat"
+tech_tier = 3
+tech_level = 1
+move_acceleration = 0.015
+move_deceleration = 0.015
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+display_name = "Modular Spider — Hex-Core Sovereign"
+move_domain = "amphibious"
+max_hp = 10000
+max_shield = 5000
+cost_credits = 90000
+build_time_seconds = 83.33
+move_speed = 0.60
+turn_rate_deg_per_sec = 24.0
+radius = 2.45
+sight_range = 19.0
+over_cliff = true
+starter_unit_only = true
+income_per_sec = 30
+build_range = 11.0
+build_power = 8
+can_reclaim = true
+repair_per_sec = 24.0
+self_repair_per_sec = 6.0
+shield_regen_per_sec = 18.0
+transport_slot_cost = 14
+max_module_slots = 6
+max_attack_range_px = 290.0
+turret_multi_targeting = true
+nuke_on_death = true
+nuke_on_death_damage = 4400
+nuke_on_death_radius = 10.0
+nuke_on_death_disable_when_no_nuke = true
+weapons = []
+abilities = [
+    "modular_install_small_gun",
+    "modular_upgrade_small_gun_t2",
+    "modular_install_turret",
+    "modular_upgrade_turret_t2",
+    "modular_install_artillery",
+    "modular_install_lightning",
+    "modular_install_aa_turret",
+    "modular_upgrade_aa_turret_t2",
+    "modular_upgrade_aa_flak",
+    "modular_install_fabricator",
+    "modular_upgrade_fabricator_t2",
+    "modular_install_shield_gen",
+    "modular_install_laser_defense",
+    "modular_install_anti_nuke",
+    "modular_install_speed",
+    "modular_install_blink",
+    "modular_reclaim_slot",
+    "modular_blink",
+]
+auto_repair_aura = true
+nano_warmup_ticks = 30
+can_force_nano_build = true
+can_build = [
+    "extractor_t1",
+    "fabricator_t1",
+    "land_factory_t1",
+    "mech_factory_t1",
+    "air_factory_t1",
+    "sea_factory_t1",
+    "turret_t1",
+    "artillery_turret_t1",
+    "aa_turret_t1",
+    "laser_defense_t1",
+    "repair_bay",
+]
+can_produce = [
+    "builder",
+    "builder_ship",
+    "landing_craft",
+    "combat_engineer",
+    "heavy_tank",
+    "heavy_hovertank",
+    "artillery",
+    "scout",
+    "bomber",
+]
+[units.module_weapons]
+small_gun = "core:modular_small_gun"
+small_gun_t2 = "core:modular_small_gun_t2"
+gun_turret = "core:modular_gun_turret"
+gun_turret_t2 = "core:modular_gun_turret_t2"
+artillery = "core:modular_artillery"
+lightning = "core:modular_lightning"
+aa_turret = "core:modular_aa_turret"
+aa_turret_t2 = "core:modular_aa_turret_t2"
+aa_flak = "core:modular_aa_flak"
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.45
+trail_style = "PlasmaExhaust"
+strategic_icon = "Experimental"
+scale = 1.85
+
+# Support Hovertank starter/sandbox experimental ($140000, 8000 HP, 0 mobile / 5000 deployed shield starting at 0, 60/s deployed regen, 0.40 spd, 5 cap, 320->390 main range, timed Blink install, anti-nuke 80t/25t, no Laser Defense or reclaim)
+[[units]]
+code_name = "support_hovertank"
+max_attack_range_px = 320.0
+turret_multi_targeting = true
+contact_mass = 90
+vertical_flight = true
+role = "combat"
+tech_tier = 3
+tech_level = 1
+move_acceleration = 0.01
+move_deceleration = 0.01
+move_sliding_mode = true
+lateral_drag_q8 = 26
+target_height = 0.25
+display_name = "Support Hovertank — Command Hover-Ark"
+move_domain = "hover"
+max_hp = 8000
+max_shield = 0
+cost_credits = 140000
+build_time_seconds = 83.33
+move_speed = 0.40
+turn_rate_deg_per_sec = 48.0
+radius = 2.25
+sight_range = 20.0
+starter_unit_only = true
+income_per_sec = 30
+production_speed_mult = 3.0
+transport_capacity = 5
+can_deploy = true
+deploy_seconds = 3.00
+undeploy_seconds = 3.00
+deployed_max_shield = 5000
+deployed_shield_regen_per_sec = 60.0
+build_range = 10.25
+build_power = 4
+can_reclaim = false
+repair_per_sec = 12.0
+self_repair_per_sec = 0.0
+shield_regen_per_sec = 15.0
+weapons = ["support_hovertank_plasma", "support_hovertank_main"]
+abilities = ["deploy_fortify", "gunship_install_blink", "gunship_blink"]
+transport_forbids_water_unload = true
+auto_repair_aura = true
+deployed_build_power = 8
+deploy_uses_factory_speed = true
+nano_warmup_ticks = 30
+transport_slot_cost = 1
+deployed_range_bonus = 3.5
+deployed_build_range = 14.25
+deployed_repair_per_sec = 24.0
+can_build = [
+    "extractor_t1",
+    "land_factory_t1",
+    "sea_factory_t1",
+    "turret_t1",
+    "turret_t2",
+    "artillery_turret_t1",
+    "aa_turret_t1",
+    "aa_turret_t2",
+    "laser_defense_t1",
+    "watch_tower_t1",
+]
+can_produce = ["builder", "scout", "hovertank", "heavy_hovertank", "combat_engineer"]
+[units.anti_nuke_spec]
+max_stored = 12
+build_cost = 5000
+build_ticks = 1429
+intercept_radius = 80.0
+target_intercept_radius = 25.0
+interceptor_speed = 19.5
+launch_speed = 0.6
+acceleration = 0.15
+move_height = 4.0
+apex = 5.5
+min_height = 2.5
+[[units.turrets]]
+name = "blink_turret"
+can_shoot = false
+offset_fwd_tiles = 0.00
+offset_lat_tiles = 0.00
+weapon = "support_hovertank_plasma"
+turn_rate_deg_per_sec = 2400.0
+barrel_y_px = 1.0
+recoil_distance = 0.00
+applies_deployed_range_bonus = false
+limiting_range_px = 700.0
+[[units.turrets]]
+name = "nano_turret"
+can_shoot = false
+is_main_nano_turret = true
+offset_fwd_tiles = -0.20
+offset_lat_tiles = 0.90
+weapon = "support_hovertank_plasma"
+turn_rate_deg_per_sec = 240.0
+barrel_y_px = 8.0
+recoil_distance = 0.00
+warmup_ticks = 30
+applies_deployed_range_bonus = false
+[[units.turrets]]
+name = "plasma_left"
+offset_fwd_tiles = 1.50
+offset_lat_tiles = -0.65
+idle_angle_deg = -22
+weapon = "support_hovertank_plasma"
+turn_rate_deg_per_sec = 120.0
+barrel_y_px = 20.0
+recoil_distance = 0.20
+applies_deployed_range_bonus = false
+limiting_range_px = 260.0
+reload_delay_ticks_f32 = 25.0
+[[units.turrets]]
+name = "plasma_right"
+offset_fwd_tiles = 1.50
+offset_lat_tiles = 0.65
+idle_angle_deg = 22
+weapon = "support_hovertank_plasma"
+turn_rate_deg_per_sec = 120.0
+barrel_y_px = 20.0
+recoil_distance = 0.20
+applies_deployed_range_bonus = false
+limiting_range_px = 260.0
+reload_delay_ticks_f32 = 25.0
+warmup_ticks = 7
+link_delay_master = 2
+[[units.turrets]]
+name = "heavy_main"
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.00
+idle_angle_deg = 0
+weapon = "support_hovertank_main"
+turn_rate_deg_per_sec = 180.0
+turn_accel_deg = 0.10
+barrel_y_px = 32.0
+recoil_distance = 0.45
+warmup_ticks = 20
+recoil_offset_px = -2.0
+recoil_out_ticks = 3.0
+recoil_return_ticks = 38.0
+reload_delay_ticks_f32 = 110.0
+applies_deployed_range_bonus = true
+[[units.turrets]]
+name = "anti_nuke_turret"
+can_shoot = false
+offset_fwd_tiles = -1.00
+offset_lat_tiles = 0.00
+weapon = "support_hovertank_plasma"
+turn_rate_deg_per_sec = 2400.0
+barrel_y_px = 1.0
+recoil_distance = 0.00
+applies_deployed_range_bonus = false
+[units.visual]
+silhouette = "ExperimentalTitan"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#38BDF8"
+emissive_intensity = 1.45
+trail_style = "HoverPulse"
+strategic_icon = "Experimental"
+scale = 1.85
+
+[[units]]
+code_name = "fire_bee"
+contact_mass = 40
+role = "combat"
+vertical_flight = true
+tech_tier = 3
+tech_level = 1
+move_acceleration = 0.01
+move_deceleration = 0.01
+move_sliding_mode = true
+lateral_drag_q8 = 190
+target_height = 1.75
+display_height = 4.5
+has_rotor = true
+display_name = "Fire Bee — Hornet Siege-Drone"
+move_domain = "air"
+max_hp = 4900
+cost_credits = 12000
+build_time_seconds = 83.33
+move_speed = 1.10
+turn_rate_deg_per_sec = 120.0
+radius = 1.20
+sight_range = 15.0
+self_repair_per_sec = 6.0
+max_energy = 24.0
+energy_regen = 1.8
+needs_full_recharge = true
+weapons = ["fire_bee_laser", "fire_bee_missile"]
+[[units.turrets]]
+name = "hull_pivot"
+can_shoot = false
+offset_x = 0.00
+offset_y = 0.00
+weapon = "fire_bee_laser"
+turn_rate_deg_per_sec = 60.0
+recoil_distance = 0.00
+[[units.turrets]]
+name = "laser_l"
+parent = "hull_pivot"
+offset_fwd_tiles = 1.15
+offset_lat_tiles = -0.30
+idle_angle_deg = -20
+weapon = "fire_bee_laser"
+turn_rate_deg_per_sec = 48.0
+turn_accel_deg = 1.00
+recoil_distance = 0.40
+barrel_y_px = 8.0
+recoil_offset_px = -2.0
+reload_delay_ticks_f32 = 25.0
+warmup_ticks = 0
+[[units.turrets]]
+name = "laser_r"
+parent = "hull_pivot"
+offset_fwd_tiles = 1.15
+offset_lat_tiles = 0.30
+idle_angle_deg = 20
+weapon = "fire_bee_laser"
+turn_rate_deg_per_sec = 48.0
+turn_accel_deg = 1.00
+recoil_distance = 0.40
+barrel_y_px = 8.0
+recoil_offset_px = -2.0
+reload_delay_ticks_f32 = 25.0
+warmup_ticks = 10
+[[units.turrets]]
+name = "rocket_1"
+parent = "hull_pivot"
+offset_fwd_tiles = 1.25
+offset_lat_tiles = -0.40
+weapon = "fire_bee_missile"
+turn_rate_deg_per_sec = 48.0
+turn_accel_deg = 1.00
+recoil_distance = 0.00
+reload_delay_ticks_f32 = 90.0
+warmup_ticks = 0
+[[units.turrets]]
+name = "rocket_2"
+parent = "hull_pivot"
+offset_fwd_tiles = 1.25
+offset_lat_tiles = 0.40
+weapon = "fire_bee_missile"
+turn_rate_deg_per_sec = 48.0
+turn_accel_deg = 1.00
+recoil_distance = 0.00
+reload_delay_ticks_f32 = 90.0
+warmup_ticks = 10
+[[units.turrets]]
+name = "rocket_3"
+parent = "hull_pivot"
+offset_fwd_tiles = 1.25
+offset_lat_tiles = -0.60
+weapon = "fire_bee_missile"
+turn_rate_deg_per_sec = 48.0
+turn_accel_deg = 1.00
+recoil_distance = 0.00
+reload_delay_ticks_f32 = 90.0
+warmup_ticks = 20
+[[units.turrets]]
+name = "rocket_4"
+parent = "hull_pivot"
+offset_fwd_tiles = 1.25
+offset_lat_tiles = 0.60
+weapon = "fire_bee_missile"
+turn_rate_deg_per_sec = 48.0
+turn_accel_deg = 1.00
+recoil_distance = 0.00
+reload_delay_ticks_f32 = 90.0
+warmup_ticks = 30
+[[units.turrets]]
+name = "rocket_5"
+parent = "hull_pivot"
+offset_fwd_tiles = 1.25
+offset_lat_tiles = -0.80
+weapon = "fire_bee_missile"
+turn_rate_deg_per_sec = 48.0
+turn_accel_deg = 1.00
+recoil_distance = 0.00
+reload_delay_ticks_f32 = 90.0
+warmup_ticks = 40
+[[units.turrets]]
+name = "rocket_6"
+parent = "hull_pivot"
+offset_fwd_tiles = 1.25
+offset_lat_tiles = 0.80
+weapon = "fire_bee_missile"
+turn_rate_deg_per_sec = 48.0
+turn_accel_deg = 1.00
+recoil_distance = 0.00
+reload_delay_ticks_f32 = 90.0
+warmup_ticks = 50
+[units.visual]
+silhouette = "ExperimentalTitan"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF6B00"
+emissive_intensity = 1.45
+trail_style = "ContrailAmber"
+strategic_icon = "Experimental"
+scale = 1.85
+
+# Calibration reference: CAL-019, CAL-025 (provenance: verified_wiki)
+[[units]]
+code_name = "flying_fortress"
+turret_multi_targeting = true
+contact_mass = 90
+vertical_flight = true
+role = "transport"
+tech_tier = 3
+tech_level = 1
+move_acceleration = 0.01
+move_deceleration = 0.01
+move_sliding_mode = true
+lateral_drag_q8 = 190
+target_height = 1.75
+display_height = 7.5
+has_rotor = true
+requires_liftoff_before_move = true
+display_name = "Flying Fortress — Sky-Citadel Helicarrier"
+move_domain = "air"
+max_hp = 8000
+cost_credits = 30000
+build_time_seconds = 83.33
+move_speed = 1.10
+turn_rate_deg_per_sec = 78.0
+radius = 1.25
+sight_range = 15.0
+income_per_sec = 4
+production_speed_mult = 3.0
+self_repair_per_sec = 24.0
+embark_on_produce = false
+can_attack_land_while_flying = false
+land_on_ground = true
+transport_capacity = 12
+weapons = ["flying_fortress_cannon"]
+transport_slot_cost = 1
+can_produce = [
+    "builder",
+    "scout",
+    "combat_engineer",
+    "tank",
+    "hovertank",
+    "heavy_tank",
+    "plasma_tank",
+    "mammoth_tank",
+    "aa_missile_tank",
+    "laser_tank",
+]
+[[units.turrets]]
+name = "dorsal_battery"
+offset_fwd_tiles = -0.85
+offset_lat_tiles = -1.00
+weapon = "flying_fortress_cannon"
+turn_rate_deg_per_sec = 240.0
+recoil_distance = 0.90
+barrel_y_px = 18.0
+recoil_offset_px = -1.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 6.0
+reload_delay_ticks_f32 = 25.0
+[[units.turrets]]
+name = "dorsal_battery_2"
+offset_fwd_tiles = -0.85
+offset_lat_tiles = 1.00
+weapon = "flying_fortress_cannon"
+turn_rate_deg_per_sec = 240.0
+recoil_distance = 0.90
+barrel_y_px = 18.0
+recoil_offset_px = -1.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 6.0
+reload_delay_ticks_f32 = 25.0
+link_delay_master = 0
+warmup_ticks = 7
+[units.visual]
+silhouette = "ExperimentalTitan"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#A855F7"
+emissive_intensity = 1.45
+trail_style = "ContrailAmber"
+strategic_icon = "Experimental"
+scale = 1.85
+
+# Calibration reference: CAL-021 (provenance: verified_wiki)
+[[units]]
+code_name = "nautilus"
+contact_mass = 30
+role = "transport"
+tech_tier = 3
+tech_level = 2
+move_acceleration = 0.05
+move_deceleration = 0.05
+move_sliding_mode = false
+lateral_drag_q8 = 235
+target_height = 0.0
+dive_model = "nautilus"
+display_name = "Nautilus — Abyssal Walker-Sub"
+move_domain = "amphibious"
+max_hp = 4000
+cost_credits = 18000
+build_time_seconds = 55.55
+move_speed = 0.35
+water_speed = 0.60
+submerged_speed = 0.45
+can_submerge = true
+over_cliff = true
+turn_rate_deg_per_sec = 30.0
+radius = 1.80
+sight_range = 24.0
+detects_stealth_range = 14.0
+self_repair_per_sec = 6.0
+production_speed_mult = 2.0
+transport_capacity = 3
+max_energy = 6.0
+energy_regen = 0.6
+needs_full_recharge = true
+weapons = ["nautilus_surfaced_salvo", "nautilus_torpedo_salvo"]
+abilities = ["submerge_toggle", "launch_scout_bot"]
+transport_requires_water = true
+embark_on_produce_when_submerged = true
+transport_slot_cost = 1
+can_build_structures = false
+transport_allowed_domains = ["naval", "hover", "amphibious"]
+water_turn_rate_deg_per_sec = 48.0
+submerged_turn_rate_deg_per_sec = 48.0
+can_produce = ["underwater_probe", "gunboat", "missile_ship", "builder_ship", "hovertank"]
+[units.anti_nuke_spec]
+max_stored = 4
+build_cost = 6000
+build_ticks = 2000
+intercept_radius = 55.0
+target_intercept_radius = 25.0
+interceptor_speed = 19.5
+launch_speed = 0.6
+acceleration = 0.15
+move_height = 4.0
+apex = 5.5
+min_height = 2.5
+[[units.turrets]]
+name = "nano_pivot"
+can_shoot = false
+offset_fwd_tiles = 1.35
+offset_lat_tiles = 0.00
+weapon = "nautilus_surfaced_salvo"
+turn_rate_deg_per_sec = 108.0
+barrel_y_px = 0.0
+[[units.turrets]]
+name = "surface_salvo_1"
+offset_fwd_tiles = 1.10
+offset_lat_tiles = 0.50
+weapon = "nautilus_surfaced_salvo"
+submerged_weapon = "nautilus_torpedo_salvo"
+turn_rate_deg_per_sec = 2400.0
+recoil_distance = 0.25
+barrel_y_px = 1.0
+[[units.turrets]]
+name = "surface_salvo_2"
+offset_fwd_tiles = 1.10
+offset_lat_tiles = -0.50
+weapon = "nautilus_surfaced_salvo"
+submerged_weapon = "nautilus_torpedo_salvo"
+turn_rate_deg_per_sec = 2400.0
+recoil_distance = 0.25
+barrel_y_px = 1.0
+warmup_ticks = 20
+link_delay_master = 1
+[[units.turrets]]
+name = "surface_salvo_3"
+offset_fwd_tiles = 0.70
+offset_lat_tiles = -0.50
+weapon = "nautilus_surfaced_salvo"
+submerged_weapon = "nautilus_torpedo_salvo"
+turn_rate_deg_per_sec = 2400.0
+recoil_distance = 0.25
+barrel_y_px = 1.0
+warmup_ticks = 40
+link_delay_master = 1
+[[units.turrets]]
+name = "surface_salvo_4"
+offset_fwd_tiles = 0.70
+offset_lat_tiles = 0.50
+weapon = "nautilus_surfaced_salvo"
+submerged_weapon = "nautilus_torpedo_salvo"
+turn_rate_deg_per_sec = 2400.0
+recoil_distance = 0.25
+barrel_y_px = 1.0
+warmup_ticks = 60
+link_delay_master = 1
+[[units.turrets]]
+name = "surface_salvo_5"
+offset_fwd_tiles = 0.20
+offset_lat_tiles = 0.50
+weapon = "nautilus_surfaced_salvo"
+submerged_weapon = "nautilus_torpedo_salvo"
+turn_rate_deg_per_sec = 2400.0
+recoil_distance = 0.25
+barrel_y_px = 1.0
+warmup_ticks = 80
+link_delay_master = 1
+[[units.turrets]]
+name = "surface_salvo_6"
+offset_fwd_tiles = 0.20
+offset_lat_tiles = -0.50
+weapon = "nautilus_surfaced_salvo"
+submerged_weapon = "nautilus_torpedo_salvo"
+turn_rate_deg_per_sec = 2400.0
+recoil_distance = 0.25
+barrel_y_px = 1.0
+warmup_ticks = 100
+link_delay_master = 1
+[units.visual]
+silhouette = "WalkerMech"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#06B6D4"
+emissive_intensity = 1.45
+trail_style = "PlasmaExhaust"
+strategic_icon = "Experimental"
+scale = 1.85
+
+# Calibration reference: CAL-011, CAL-020, CAL-021, CAL-026 (provenance: verified_wiki)
+[[units]]
+code_name = "carrier"
+max_attack_range_px = 290.0
+turret_multi_targeting = true
+contact_mass = 200
+role = "combat"
+tech_tier = 3
+tech_level = 2
+move_acceleration = 0.02
+move_deceleration = 0.05
+move_sliding_mode = false
+lateral_drag_q8 = 100
+target_height = 0.0
+display_name = "Aircraft Carrier — Sovereign Aero-Carrier"
+move_domain = "naval"
+max_hp = 6000
+cost_credits = 30000
+build_time_seconds = 64.10
+move_speed = 0.50
+turn_rate_deg_per_sec = 42.0
+radius = 2.65
+sight_range = 15.0
+detects_stealth_range = 16.0
+production_speed_mult = 2.0
+income_per_sec = 8
+build_range = 12.0
+can_reclaim = false
+can_build_structures = false
+nano_warmup_ticks = 30
+repair_per_sec = 30.0
+self_repair_per_sec = 18.0
+transport_capacity = 0
+nuke_on_death = true
+nuke_on_death_damage = 4000
+nuke_on_death_radius = 6.5
+nuke_on_death_disable_when_no_nuke = true
+weapons = ["carrier_cannon", "carrier_aa", "carrier_torpedo"]
+auto_repair_aura = true
+transport_slot_cost = 5
+can_produce = [
+    "light_gunship",
+    "helicopter",
+    "interceptor",
+    "dropship",
+    "gunship",
+    "amphibious_jet",
+    "bomber",
+    "missile_airship",
+    "heavy_interceptor",
+]
+laser_defense_cooldown_ticks = 1
+laser_defense_recharge_ticks = 233
+[units.laser_defense]
+radius = 8.0
+max_energy = 2
+energy_per_shot = 1
+needs_full_recharge = false
+max_energy_micros = 2000000
+energy_per_shot_micros = 70000
+recharge_per_tick_micros = 300
+offset_x_px = 9.0
+offset_y_px = 4.0
+barrel_px = 0.0
+[units.anti_nuke_spec]
+max_stored = 12
+build_cost = 6000
+build_ticks = 2000
+intercept_radius = 80.0
+target_intercept_radius = 25.0
+interceptor_speed = 19.5
+launch_speed = 0.6
+acceleration = 0.15
+move_height = 4.0
+apex = 5.5
+min_height = 2.5
+[[units.turrets]]
+name = "flak_pivot"
+can_shoot = false
+offset_fwd_tiles = -0.95
+offset_lat_tiles = 0.00
+weapon = "carrier_aa"
+turn_rate_deg_per_sec = 90.0
+recoil_distance = 0.00
+recoil_offset_px = -3.0
+recoil_out_ticks = 6.0
+recoil_return_ticks = 12.0
+[[units.turrets]]
+name = "flak_pod_l"
+parent = "flak_pivot"
+slave = true
+offset_fwd_tiles = 0.50
+offset_lat_tiles = 0.25
+weapon = "carrier_aa"
+turn_rate_deg_per_sec = 90.0
+recoil_distance = 0.00
+reload_delay_ticks_f32 = 100.0
+warmup_ticks = 0
+[[units.turrets]]
+name = "flak_pod_r"
+parent = "flak_pivot"
+slave = true
+offset_fwd_tiles = 0.50
+offset_lat_tiles = -0.25
+weapon = "carrier_aa"
+turn_rate_deg_per_sec = 90.0
+recoil_distance = 0.00
+reload_delay_ticks_f32 = 100.0
+link_delay_master = 1
+warmup_ticks = 55
+[[units.turrets]]
+name = "antisub_tubes"
+offset_fwd_tiles = 0.00
+offset_lat_tiles = 0.00
+weapon = "carrier_torpedo"
+turn_rate_deg_per_sec = 900.0
+recoil_distance = 0.05
+barrel_y_px = 1.0
+reload_delay_ticks_f32 = 180.0
+limiting_range_px = 290.0
+[[units.turrets]]
+name = "starboard_plasma"
+offset_fwd_tiles = -0.20
+offset_lat_tiles = 0.85
+weapon = "carrier_cannon"
+arc_degrees = 240.0
+idle_angle_deg = 90
+turn_rate_deg_per_sec = 90.0
+recoil_distance = 0.80
+barrel_y_px = 16.0
+recoil_offset_px = -1.0
+reload_delay_ticks_f32 = 100.0
+limiting_range_px = 250.0
+[[units.turrets]]
+name = "port_plasma"
+offset_fwd_tiles = -0.20
+offset_lat_tiles = -0.85
+weapon = "carrier_cannon"
+arc_degrees = 240.0
+idle_angle_deg = -90
+turn_rate_deg_per_sec = 90.0
+recoil_distance = 0.80
+barrel_y_px = 16.0
+recoil_offset_px = -1.0
+reload_delay_ticks_f32 = 100.0
+limiting_range_px = 250.0
+[units.visual]
+silhouette = "ExperimentalTitan"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#A855F7"
+emissive_intensity = 1.45
+trail_style = "IonWake"
+strategic_icon = "Experimental"
+scale = 1.85

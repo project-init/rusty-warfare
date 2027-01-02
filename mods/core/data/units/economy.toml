@@ -1,0 +1,321 @@
+# Rusty Warfare Core — Economy Roster
+# Core economy structure stats sourced from `tests/parity/specs/units_roster.toml` & `economy.toml`.
+
+# Calibration reference: CAL-003, CAL-018 (provenance: verified_wiki)
+[[units]]
+code_name = "command_center"
+builtin_building_contact = true
+role = "command_center"
+tech_tier = 1
+tech_level = 1
+is_structure = true
+footprint_tiles = [3, 3]
+construction_padding = [0, 0, 0, 1]
+display_name = "Command — Nexus Core HQ"
+move_domain = "land"
+max_hp = 4000
+max_damage_per_hit = 2500
+cost_credits = 3000
+build_time_seconds = 33.33
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.50
+sight_range = 20.0
+detects_stealth_range = 12.0
+income_per_sec = 18
+advance_rng_on_discharge = false
+advance_rng_on_projectile = false
+weapons = ["command_center_cannon"]
+can_produce = ["builder", "scout"]
+[[units.turrets]]
+name = "command_launcher"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "command_center_cannon"
+turn_rate_deg_per_sec = 59940.0
+recoil_distance = 0.20
+[units.visual]
+silhouette = "HexBastion"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.00
+trail_style = "None"
+strategic_icon = "Defense"
+scale = 1.50
+
+[[units]]
+code_name = "extractor_t1"
+role = "extractor"
+tech_tier = 1
+tech_level = 1
+extractor_branch = "standard"
+is_structure = true
+footprint_tiles = [1, 1]
+display_name = "Extractor (T1) — Siphon Rig Mk.I"
+move_domain = "land"
+max_hp = 800
+cost_credits = 700
+income_per_sec = 8
+build_time_seconds = 16.67
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.90
+sight_range = 15.0
+requires_resource_node = true
+upgrade_to = ["extractor_t2"]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#39FF14"
+emissive_intensity = 1.00
+trail_style = "None"
+strategic_icon = "Resource"
+scale = 1.05
+
+[[units]]
+code_name = "extractor_t2"
+upgrade_rate = 0.0006
+role = "extractor"
+tech_tier = 2
+tech_level = 2
+extractor_branch = "standard"
+is_structure = true
+footprint_tiles = [1, 1]
+display_name = "Extractor (T2) — Siphon Rig Mk.II"
+move_domain = "land"
+max_hp = 1000
+cost_credits = 1400
+cumulative_cost = 2100
+income_per_sec = 12
+build_time_seconds = 27.78
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.90
+sight_range = 15.0
+requires_resource_node = true
+direct_build_time_seconds = 33.333333
+upgrade_to = ["extractor_t3"]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#39FF14"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Resource"
+scale = 1.05
+
+[[units]]
+code_name = "extractor_t3"
+upgrade_rate = 0.0003
+role = "extractor"
+tech_tier = 3
+tech_level = 3
+extractor_branch = "standard"
+is_structure = true
+footprint_tiles = [1, 1]
+display_name = "Extractor (T3) — Siphon Rig Mk.III"
+move_domain = "land"
+max_hp = 2000
+cost_credits = 4000
+cumulative_cost = 6100
+income_per_sec = 20
+build_time_seconds = 55.55
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.90
+sight_range = 15.0
+requires_resource_node = true
+direct_build_time_seconds = 66.666667
+upgrade_to = ["extractor_reinforced", "extractor_overclocked"]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00FFAA"
+emissive_intensity = 1.45
+trail_style = "None"
+strategic_icon = "Resource"
+scale = 1.05
+
+# Calibration reference: CAL-004 (provenance: verified_wiki)
+[[units]]
+code_name = "extractor_reinforced"
+upgrade_rate = 0.0007
+role = "extractor"
+tech_tier = 3
+tech_level = 3
+extractor_branch = "reinforced"
+is_structure = true
+footprint_tiles = [1, 1]
+display_name = "Reinforced Extractor — Aegis Siphon Bunker"
+move_domain = "land"
+max_hp = 4700
+max_shield = 800
+cost_credits = 3000
+cumulative_cost = 9100
+declared_price = 10100 # Completed structure value for reclaim, editor and scoring.
+income_per_sec = 20
+self_repair_per_sec = 6.0
+shield_regen_per_sec = 9.0
+build_time_seconds = 23.81
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.90
+sight_range = 15.0
+abilities = ["revert_extractor_t3"]
+requires_resource_node = true
+direct_build_time_seconds = 66.666667
+revert_to = "extractor_t3"
+revert_refund_pct = 67
+revert_refund = 2000
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#38BDF8"
+emissive_intensity = 1.45
+trail_style = "None"
+strategic_icon = "Resource"
+scale = 1.05
+
+[[units]]
+code_name = "extractor_overclocked"
+upgrade_rate = 0.0002
+role = "extractor"
+tech_tier = 3
+tech_level = 3
+extractor_branch = "overclocked"
+is_structure = true
+footprint_tiles = [1, 1]
+display_name = "Overclocked Extractor — Overdrive Core Siphon"
+move_domain = "land"
+max_hp = 1100
+cost_credits = 8000
+cumulative_cost = 14100
+income_per_sec = 30
+build_time_seconds = 83.33
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 0.90
+sight_range = 15.0
+abilities = ["revert_extractor_t3"]
+requires_resource_node = true
+direct_build_time_seconds = 66.666667
+revert_to = "extractor_t3"
+revert_refund_pct = 50
+revert_refund = 4000
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF2A6D"
+emissive_intensity = 1.45
+trail_style = "None"
+strategic_icon = "Resource"
+scale = 1.05
+
+[[units]]
+code_name = "fabricator_t1"
+death_explosion_expand_ticks = 35
+role = "fabricator"
+tech_tier = 1
+tech_level = 1
+is_structure = true
+footprint_tiles = [3, 3]
+display_name = "Fabricator (T1) — Synth-Mint Mk.I"
+move_domain = "land"
+max_hp = 500
+cost_credits = 2200
+income_per_sec = 2
+death_explosion_damage = 350
+death_explosion_radius = 4.5
+death_explosion_friendly_fire = true
+build_time_seconds = 33.33
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.00
+sight_range = 15.0
+upgrade_to = ["fabricator_t2"]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FFB800"
+emissive_intensity = 1.00
+trail_style = "None"
+strategic_icon = "Resource"
+scale = 1.05
+
+# Calibration reference: CAL-005 (provenance: verified_wiki)
+[[units]]
+code_name = "fabricator_t2"
+death_explosion_expand_ticks = 35
+upgrade_rate = 0.00025406504065040653
+role = "fabricator"
+tech_tier = 2
+tech_level = 2
+is_structure = true
+footprint_tiles = [3, 3]
+display_name = "Fabricator (T2) — Synth-Mint Mk.II"
+move_domain = "land"
+max_hp = 1000
+cost_credits = 4400
+cumulative_cost = 6600
+income_per_sec = 7
+death_explosion_damage = 450
+death_explosion_radius = 4.5
+death_explosion_friendly_fire = true
+build_time_seconds = 65.60
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.00
+sight_range = 15.0
+direct_build_time_seconds = 83.333333
+upgrade_to = ["fabricator_t3"]
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FFB800"
+emissive_intensity = 1.20
+trail_style = "None"
+strategic_icon = "Resource"
+scale = 1.05
+
+# Calibration reference: CAL-005 (provenance: verified_wiki)
+[[units]]
+code_name = "fabricator_t3"
+death_explosion_expand_ticks = 35
+upgrade_rate = 0.0001786352268667381
+role = "fabricator"
+tech_tier = 3
+tech_level = 2
+is_structure = true
+footprint_tiles = [3, 3]
+display_name = "Fabricator (T3) — Synth-Mint Mk.III"
+move_domain = "land"
+max_hp = 2200
+cost_credits = 7500
+cumulative_cost = 14100
+income_per_sec = 14
+death_explosion_damage = 850
+death_explosion_radius = 4.5
+death_explosion_friendly_fire = true
+build_time_seconds = 93.30
+move_speed = 0.00
+turn_rate_deg_per_sec = 0.0
+radius = 1.00
+sight_range = 15.0
+direct_build_time_seconds = 111.116667
+[units.visual]
+silhouette = "SpireTower"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FFD700"
+emissive_intensity = 1.45
+trail_style = "None"
+strategic_icon = "Resource"
+scale = 1.05

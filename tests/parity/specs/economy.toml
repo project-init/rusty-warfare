@@ -1,0 +1,295 @@
+[meta]
+spec_version = "0.1.0-clean-slate"
+canonical_sim_hz = 60
+game_target = "Rusty Warfare economy specification"
+theme = "cyberpunk_dystopian"
+sources = [
+  "https://rustedwarfare.fandom.com/wiki/Extractor",
+  "https://rustedwarfare.fandom.com/wiki/Fabricator",
+  "https://rustedwarfare.fandom.com/wiki/Command",
+  "https://rustedwarfare.fandom.com/wiki/Difficulty_Modes",
+  "https://rustedwarfare.fandom.com/wiki/Combat_Engineer",
+  "https://rustedwarfare.miraheze.org/wiki/Carrier",
+  "https://rustedwarfare.miraheze.org/wiki/Modular_Spider",
+]
+
+[starting_economy]
+# Starting credits slider goes up to $200,000; default skirmish starting credits are $4,000.
+max_lobby_starting_credits = 200000
+max_lobby_starting_credits_provenance = "spec"
+
+income_multipliers = [1.0, 1.5, 2.0, 2.5]
+income_multipliers_provenance = "spec"
+
+default_starting_units = ["command_center", "builder"]
+default_starting_units_provenance = "verified_wiki"
+default_starting_units_source_url = "https://rustedwarfare.miraheze.org/wiki/Builder"
+
+alternate_starting_units = ["modular_spider", "experimental_spider", "flying_fortress", "support_hovertank"]
+alternate_starting_units_provenance = "spec"
+
+default_starting_credits = 4000
+income_tick_interval_ticks = 40
+income_tick_interval_seconds = 0.667
+
+[engine_generation_defaults]
+# Passive income generation delay defaults to 40 simulation ticks.
+generation_delay_default_engine_ticks = 40
+provenance = "spec"
+needs_calibration_fields = ["generation_delay_wall_seconds"]
+calibration_ids = ["CAL-002"]
+
+[ai_difficulty_income_multipliers]
+provenance = "spec"
+very_easy = 0.40
+easy = 0.70
+medium = 1.00
+hard = 1.40
+very_hard = 1.80
+impossible = 3.70
+
+[structures.command_center]
+unit_id = "command_center"
+cost = 3000
+hp = 4000
+income_per_sec = 18
+build_time_sec = 33.33
+placement_rule = "starting_hq"
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Command"
+
+[structures.extractor_t1]
+unit_id = "extractor_t1"
+tier = 1
+placement_rule = "resource_pool_only"
+cost = 700
+cumulative_cost = 700
+hp = 800
+income_per_sec = 8
+delta_income_per_sec = 8
+build_time_sec = 16.67
+incremental_roi_sec = 87.5
+cumulative_roi_sec = 87.5
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Extractor"
+
+[structures.extractor_t2]
+unit_id = "extractor_t2"
+tier = 2
+upgrades_from = "extractor_t1"
+cost = 1400
+cumulative_cost = 2100
+hp = 1000
+income_per_sec = 12
+delta_income_per_sec = 4
+upgrade_time_sec = 27.78
+incremental_roi_sec = 350.0
+cumulative_roi_sec = 175.0
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Extractor"
+
+[structures.extractor_t3]
+unit_id = "extractor_t3"
+tier = 3
+upgrades_from = "extractor_t2"
+cost = 4000
+cumulative_cost = 6100
+hp = 2000
+income_per_sec = 20
+delta_income_per_sec = 8
+upgrade_time_sec = 55.55
+incremental_roi_sec = 500.0
+cumulative_roi_sec = 305.0
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Extractor"
+
+[structures.extractor_reinforced]
+unit_id = "extractor_reinforced"
+tier = 3
+branch = "reinforced"
+upgrades_from = "extractor_t3"
+mutually_exclusive_with = ["extractor_overclocked"]
+cost = 3000
+cumulative_cost = 9100
+hp = 4700
+shield = 800
+self_repair = true
+income_per_sec = 20
+delta_income_per_sec = 0
+upgrade_time_sec = 23.81
+revert_time_sec = 5.56
+revert_to_t3_refund_ratio = 0.667
+revert_to_t3_refund_credits = 2000
+self_repair_hp_per_sec = 6.0
+shield_regen_per_sec = 9.0
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Extractor"
+revert_rule_provenance = "spec"
+
+[structures.extractor_overclocked]
+unit_id = "extractor_overclocked"
+tier = 3
+branch = "overclocked"
+upgrades_from = "extractor_t3"
+mutually_exclusive_with = ["extractor_reinforced"]
+cost = 8000
+cumulative_cost = 14100
+hp = 1100
+income_per_sec = 30
+delta_income_per_sec = 10
+upgrade_time_sec = 83.33
+revert_time_sec = 50.0
+incremental_roi_sec = 800.0
+cumulative_roi_sec = 470.0
+revert_to_t3_refund_ratio = 0.5
+revert_to_t3_refund_credits = 4000
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Extractor"
+revert_rule_provenance = "spec"
+
+[structures.fabricator_t1]
+unit_id = "fabricator_t1"
+tier = 1
+placement_rule = "any_buildable_land"
+cost = 2200
+cumulative_cost = 2200
+hp = 500
+income_per_sec = 2
+delta_income_per_sec = 2
+build_time_sec = 33.33
+incremental_roi_sec = 1100.0
+cumulative_roi_sec = 1100.0
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Fabricator"
+
+[structures.fabricator_t2]
+unit_id = "fabricator_t2"
+tier = 2
+upgrades_from = "fabricator_t1"
+cost = 4400
+cumulative_cost = 6600
+hp = 1000
+income_per_sec = 7
+delta_income_per_sec = 5
+upgrade_time_sec = 65.6
+incremental_roi_sec = 880.0
+cumulative_roi_sec = 942.86
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Fabricator"
+
+[structures.fabricator_t3]
+unit_id = "fabricator_t3"
+tier = 3
+upgrades_from = "fabricator_t2"
+cost = 7500
+cumulative_cost = 14100
+hp = 2200
+income_per_sec = 14
+delta_income_per_sec = 7
+upgrade_time_sec = 93.3
+incremental_roi_sec = 1071.43
+cumulative_roi_sec = 1007.14
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Fabricator"
+
+[mobile_income_units.combat_engineer]
+unit_id = "combat_engineer"
+income_per_sec = 1
+nano_build_speed = 2.0
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Combat_Engineer"
+
+[mobile_income_units.mech_engineer]
+unit_id = "mech_engineer"
+income_per_sec = 1
+provenance = "spec"
+
+[mobile_income_units.experimental_spider]
+unit_id = "experimental_spider"
+income_per_sec = 18
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.fandom.com/wiki/Spider"
+
+[mobile_income_units.flying_fortress]
+unit_id = "flying_fortress"
+income_per_sec = 4
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Flying_Fortress"
+
+[mobile_income_units.carrier]
+unit_id = "carrier"
+income_per_sec = 8
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Carrier"
+
+[mobile_income_units.modular_spider]
+unit_id = "modular_spider"
+base_income_per_sec = 30
+fabricator_t1_module_cost = 3000
+fabricator_t1_module_income_per_sec = 5
+fabricator_t2_module_cost = 5000
+fabricator_t2_module_income_per_sec = 10
+provenance = "verified_wiki"
+source_url = "https://rustedwarfare.miraheze.org/wiki/Modular_Spider"
+
+[mobile_income_units.support_hovertank]
+unit_id = "support_hovertank"
+income_per_sec = 30
+provenance = "spec"
+
+[construction_repair_reclaim_rules]
+# Buildings under construction take 75% extra damage (1.75x multiplier).
+incomplete_building_damage_multiplier = 1.75
+incomplete_building_damage_multiplier_provenance = "spec"
+
+# Builders wait up to ~15s if insufficient credits to place a queued building.
+builder_low_credit_wait_sec = 15.0
+builder_low_credit_wait_sec_provenance = "spec"
+
+# All builders can reclaim buildings; Repair Bay assists building & repairs allies.
+all_builders_can_reclaim_buildings = true
+repair_bay_assists_construction = true
+repair_bay_repairs_allies = true
+builder_rules_provenance = "spec"
+
+# T1 Builder builds Exp Factory, Nuke Launcher, Anti-Nuke, and Mech Factory.
+t1_builder_can_build_nuke_launcher = true
+t1_builder_nuke_rule_provenance = "spec"
+
+# Default parameters for nano builders:
+default_nano_range = 85
+default_nano_repair_speed = 0.2
+default_nano_build_speed = 1.0
+default_nano_unbuild_speed = 1.0
+repair_bay_hp_per_sec = 12.0
+nano_defaults_provenance = "spec"
+
+# Builder stacking confirmed on Fandom Builder page; exact scaling & reclaim refund percentages need calibration.
+builder_stacking_supported = true
+builder_stacking_provenance = "verified_wiki"
+builder_stacking_source_url = "https://rustedwarfare.fandom.com/wiki/Builder"
+
+needs_calibration_fields = [
+  "reclaim_building_refund_ratio",
+  "reclaim_incomplete_building_refund_ratio",
+  "cancel_production_queue_refund_ratio",
+  "reclaim_wreck_credit_yield_ratio",
+  "repair_credit_cost_ratio",
+  "repair_bay_hp_per_sec",
+]
+calibration_ids = ["CAL-006", "CAL-007", "CAL-008"]
+
+[economy_invariants]
+# Verified ordering invariants derived strictly from verified stats above.
+roi_order_best_to_worst = [
+  "extractor_t1",
+  "extractor_t2",
+  "extractor_t3",
+  "extractor_overclocked",
+  "fabricator_t2",
+  "fabricator_t3",
+  "fabricator_t1",
+]
+extractor_t1_beats_fabricator_t1_roi = true
+overclocked_reduces_hp_vs_t3 = true
+reinforced_increases_hp_and_adds_shield_vs_t3 = true

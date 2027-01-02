@@ -1,0 +1,45 @@
+# Neon Vanguard — Declarative Weapons
+
+[[weapons]]
+code_name = "vanguard_railgun"
+kind = "ballistic"
+damage = 145
+splash_radius = 1.75
+range = 240.0
+range_in_pixels = true
+reload_seconds = 1.60
+projectile_speed = 32.0
+deflectable = true
+deflection_cost = 2
+energy_per_shot = 1.0
+can_target_domains = ["land", "hover", "amphibious", "naval"]
+sfx = "assets/rail_fire.wav"
+[weapons.visual]
+style = "RailgunSlug"
+neon_glow = "#00F0FF"
+core_color = "#FFFFFF"
+muzzle_flash = "#38BDF8"
+impact_ring = "#FF2A6D"
+trail_width = 0.32
+emissive_intensity = 1.85
+
+[[weapons]]
+code_name = "vanguard_aa_pulse"
+kind = "homing"
+damage = 38
+range = 200.0
+range_in_pixels = true
+reload_seconds = 0.85
+projectile_speed = 30.0
+salvo_count = 2
+deflectable = true
+deflection_cost = 1
+can_target_domains = ["air"]
+[weapons.visual]
+style = "MissilePlume"
+neon_glow = "#EC4899"
+core_color = "#FFFFFF"
+muzzle_flash = "#EC4899"
+impact_ring = "#00F0FF"
+trail_width = 0.22
+emissive_intensity = 1.55

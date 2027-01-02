@@ -1,0 +1,594 @@
+# Rusty Warfare Core — Naval Roster
+# Core naval unit stats sourced from `tests/parity/specs/units_roster.toml` & `economy.toml`.
+
+[[units]]
+code_name = "gunboat"
+contact_mass = 1.5
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.06
+move_deceleration = 0.2
+move_sliding_mode = false
+lateral_drag_q8 = 130
+target_height = 0.0
+display_name = "Gun Boat — Patrol Skiff"
+move_domain = "naval"
+max_hp = 170
+cost_credits = 300
+build_time_seconds = 3.33
+move_speed = 1.50
+turn_rate_deg_per_sec = 168.0
+radius = 0.60
+sight_range = 15.0
+advance_rng_on_discharge = false
+advance_rng_on_projectile = false
+weapons = ["gunboat_cannon"]
+[[units.turrets]]
+name = "main"
+weapon = "gunboat_cannon"
+turn_rate_deg_per_sec = 5940.0
+[units.visual]
+silhouette = "NavalDestroyer"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#0EA5E9"
+emissive_intensity = 1.00
+trail_style = "IonWake"
+strategic_icon = "NavalSurface"
+scale = 1.00
+
+[[units]]
+code_name = "underwater_probe"
+can_attack_not_touching_water = false
+is_fixed_firing = true
+contact_mass = 1
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.02
+move_deceleration = 0.03
+move_sliding_mode = false
+lateral_drag_q8 = 130
+target_height = 0.0
+dive_model = "submerged_only"
+display_name = "Underwater Probe — Abyssal Scout-Pod"
+move_domain = "naval"
+max_hp = 80
+cost_credits = 450
+build_time_seconds = 3.33
+move_speed = 0.70
+turn_rate_deg_per_sec = 150.0
+radius = 0.35
+sight_range = 15.0
+detects_stealth_range = 12.0
+can_submerge = true
+starts_submerged = true
+submerged_only = true
+weapons = ["underwater_probe_torpedo"]
+[[units.turrets]]
+name = "probe_pivot"
+can_shoot = false
+offset_x = 0.00
+offset_y = 0.00
+weapon = "underwater_probe_torpedo"
+turn_rate_deg_per_sec = 90.0
+barrel_y_px = 20.0
+recoil_distance = 0.00
+[[units.turrets]]
+name = "probe_torpedo"
+parent = "probe_pivot"
+slave = true
+offset_fwd_tiles = 0.20
+offset_lat_tiles = 0.00
+weapon = "underwater_probe_torpedo"
+turn_rate_deg_per_sec = 900.0
+barrel_y_px = 1.1
+recoil_distance = 0.12
+[units.visual]
+silhouette = "Submersible"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#06B6D4"
+emissive_intensity = 1.00
+trail_style = "IonWake"
+strategic_icon = "Submarine"
+scale = 1.00
+
+# Calibration reference: CAL-008 (provenance: verified_wiki)
+[[units]]
+code_name = "builder_ship"
+contact_mass = 6
+role = "builder"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.03
+move_deceleration = 0.1
+move_sliding_mode = false
+lateral_drag_q8 = 130
+target_height = 0.0
+display_name = "Builder Ship — Offshore Fabricator Hull"
+move_domain = "naval"
+max_hp = 500
+cost_credits = 500
+build_range = 7.25
+build_power = 1
+can_reclaim = true
+repair_per_sec = 12.0
+build_time_seconds = 16.67
+move_speed = 0.80
+turn_rate_deg_per_sec = 114.0
+radius = 0.65
+sight_range = 15.0
+nano_warmup_ticks = 30
+nano_requires_body_alignment = false
+can_build = [
+    "extractor_t1",
+    "fabricator_t1",
+    "land_factory_t1",
+    "air_factory_t1",
+    "sea_factory_t1",
+    "turret_t1",
+    "aa_turret_t1",
+    "laser_defense_t1",
+    "repair_bay",
+]
+[units.visual]
+silhouette = "NavalDestroyer"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#22C55E"
+emissive_intensity = 1.00
+trail_style = "IonWake"
+strategic_icon = "Builder"
+scale = 1.00
+
+[[units]]
+code_name = "attack_submarine"
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.018
+move_deceleration = 0.1
+move_sliding_mode = false
+lateral_drag_q8 = 130
+target_height = 0.0
+dive_model = "submarine"
+display_name = "Attack Submarine — Kraken Hunter-Sub"
+move_domain = "naval"
+max_hp = 260
+cost_credits = 800
+build_time_seconds = 16.67
+move_speed = 0.80
+submerged_speed = 0.45
+submerged_range = 9.0
+can_submerge = true
+turn_rate_deg_per_sec = 72.0
+radius = 0.75
+sight_range = 15.0
+detects_stealth_range = 12.0
+advance_rng_on_discharge = false
+weapons = ["attack_submarine_torpedo"]
+abilities = ["submerge_toggle"]
+auto_dives_on_spawn = true
+[[units.turrets]]
+name = "sub_tubes"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "attack_submarine_torpedo"
+turn_rate_deg_per_sec = 150.0
+turn_accel_deg = 0.08
+recoil_distance = 0.15
+barrel_y_px = 0.0
+warmup_ticks = 10
+[units.visual]
+silhouette = "Submersible"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#06B6D4"
+emissive_intensity = 1.00
+trail_style = "IonWake"
+strategic_icon = "Submarine"
+scale = 1.00
+
+# Calibration reference: CAL-025 (provenance: verified_wiki)
+[[units]]
+code_name = "missile_ship"
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.05
+move_deceleration = 0.1
+move_sliding_mode = false
+lateral_drag_q8 = 130
+target_height = 0.0
+display_name = "Missile Ship — Aegis Frigate"
+move_domain = "naval"
+max_hp = 350
+cost_credits = 900
+build_time_seconds = 16.67
+move_speed = 1.20
+turn_rate_deg_per_sec = 114.0
+radius = 0.75
+sight_range = 15.0
+advance_rng_on_discharge = false
+weapons = ["missile_ship_cannon", "missile_ship_torpedo"]
+[[units.turrets]]
+name = "missile_launcher"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "missile_ship_cannon"
+turn_rate_deg_per_sec = 5940.0
+recoil_distance = 0.20
+barrel_y_px = 6.0
+link_reload_with = 1
+[[units.turrets]]
+name = "torpedo_tube"
+offset_x = 0.00
+offset_y = 0.00
+weapon = "missile_ship_torpedo"
+turn_rate_deg_per_sec = 5940.0
+recoil_distance = 0.12
+barrel_y_px = 6.0
+barrel_height_px = -1.0
+link_reload_with = 0
+[units.visual]
+silhouette = "NavalDestroyer"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#0EA5E9"
+emissive_intensity = 1.00
+trail_style = "IonWake"
+strategic_icon = "NavalSurface"
+scale = 1.00
+
+[[units]]
+code_name = "battleship"
+advance_rng_on_discharge = false
+contact_mass = 9
+role = "combat"
+tech_tier = 1
+tech_level = 1
+move_acceleration = 0.03
+move_deceleration = 0.1
+move_sliding_mode = false
+lateral_drag_q8 = 100
+target_height = 0.0
+display_name = "Battle Ship — Broadside Destroyer"
+move_domain = "naval"
+max_hp = 1200
+cost_credits = 1500
+build_time_seconds = 16.67
+move_speed = 0.80
+turn_rate_deg_per_sec = 108.0
+radius = 1.00
+sight_range = 15.0
+weapons = ["battleship_cannon_fore", "battleship_cannon_aft"]
+[[units.turrets]]
+name = "fore_turret"
+offset_fwd_tiles = 1.10
+offset_lat_tiles = 0.00
+weapon = "battleship_cannon_fore"
+turn_rate_deg_per_sec = 150.0
+turn_accel_deg = 0.08
+recoil_distance = 0.30
+barrel_y_px = 15.0
+recoil_offset_px = -2.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 12.0
+reload_delay_ticks_f32 = 120.0
+[[units.turrets]]
+name = "aft_turret"
+offset_fwd_tiles = 0.20
+offset_lat_tiles = 0.00
+weapon = "battleship_cannon_aft"
+turn_rate_deg_per_sec = 150.0
+turn_accel_deg = 0.08
+recoil_distance = 0.30
+barrel_y_px = 15.0
+recoil_offset_px = -2.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 12.0
+reload_delay_ticks_f32 = 92.0
+warmup_ticks = 30
+[units.visual]
+silhouette = "NavalDestroyer"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.00
+trail_style = "IonWake"
+strategic_icon = "NavalSurface"
+scale = 1.00
+
+# Calibration reference: CAL-010, CAL-015 (provenance: verified_wiki)
+[[units]]
+code_name = "heavy_aa_ship"
+contact_mass = 40
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.02
+move_deceleration = 0.03
+move_sliding_mode = false
+lateral_drag_q8 = 100
+target_height = 0.0
+display_name = "Heavy AA Ship — Sky-Shield Flak Cruiser"
+move_domain = "naval"
+max_hp = 1800
+max_shield = 2200
+cost_credits = 3500
+shield_regen_per_sec = 15.0
+build_time_seconds = 41.67
+move_speed = 0.70
+turn_rate_deg_per_sec = 90.0
+radius = 1.50
+sight_range = 15.0
+transport_slot_cost = 3
+weapons = ["heavy_aa_ship_sam"]
+[[units.turrets]]
+name = "flak_pivot"
+can_shoot = false
+offset_fwd_tiles = 0.50
+offset_lat_tiles = 0.00
+weapon = "heavy_aa_ship_sam"
+turn_rate_deg_per_sec = 168.0
+turn_accel_deg = 0.30
+recoil_distance = 0.00
+barrel_y_px = 7.0
+recoil_offset_px = -2.5
+recoil_out_ticks = 2.0
+recoil_return_ticks = 40.0
+reload_delay_ticks_f32 = 140.0
+[[units.turrets]]
+name = "flak_right"
+parent = "flak_pivot"
+slave = true
+offset_fwd_tiles = 0.30
+offset_lat_tiles = 0.30
+weapon = "heavy_aa_ship_sam"
+turn_rate_deg_per_sec = 108.0
+recoil_distance = 0.25
+barrel_y_px = 7.0
+reload_delay_ticks_f32 = 140.0
+warmup_ticks = 0
+[[units.turrets]]
+name = "flak_left"
+parent = "flak_pivot"
+slave = true
+offset_fwd_tiles = 0.30
+offset_lat_tiles = -0.30
+weapon = "heavy_aa_ship_sam"
+turn_rate_deg_per_sec = 108.0
+recoil_distance = 0.25
+barrel_y_px = 7.0
+reload_delay_ticks_f32 = 140.0
+link_delay_master = 1
+warmup_ticks = 25
+[units.visual]
+silhouette = "NavalDestroyer"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#EC4899"
+emissive_intensity = 1.20
+trail_style = "IonWake"
+strategic_icon = "AntiAir"
+scale = 1.35
+
+[[units]]
+code_name = "heavy_sub"
+can_attack_not_touching_water = false
+contact_mass = 40
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.015
+move_deceleration = 0.05
+move_sliding_mode = false
+lateral_drag_q8 = 130
+target_height = 0.0
+dive_model = "submerged_only"
+display_name = "Heavy Sub — Leviathan Deep-Sub"
+move_domain = "naval"
+max_hp = 1000
+cost_credits = 5500
+build_time_seconds = 41.67
+move_speed = 0.85
+turn_rate_deg_per_sec = 90.0
+radius = 1.25
+sight_range = 15.0
+transport_slot_cost = 3
+detects_stealth_range = 12.0
+can_submerge = true
+starts_submerged = true
+submerged_only = true
+weapons = ["heavy_sub_torpedo"]
+[[units.turrets]]
+name = "port_tube"
+offset_fwd_tiles = 0.00
+offset_lat_tiles = 0.50
+weapon = "heavy_sub_torpedo"
+turn_rate_deg_per_sec = 0.0
+firing_arc_deg = 360.0
+barrel_y_px = 1.1
+[[units.turrets]]
+name = "starboard_tube"
+offset_fwd_tiles = 0.00
+offset_lat_tiles = -0.50
+weapon = "heavy_sub_torpedo"
+turn_rate_deg_per_sec = 0.0
+firing_arc_deg = 360.0
+barrel_y_px = 1.1
+warmup_ticks = 30
+link_delay_master = 0
+[units.visual]
+silhouette = "Submersible"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#06B6D4"
+emissive_intensity = 1.20
+trail_style = "IonWake"
+strategic_icon = "Submarine"
+scale = 1.35
+
+# Calibration reference: CAL-025 (provenance: verified_wiki)
+[[units]]
+code_name = "heavy_battleship"
+turret_multi_targeting = true
+contact_mass = 40
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.02
+move_deceleration = 0.05
+move_sliding_mode = false
+lateral_drag_q8 = 100
+target_height = 0.0
+display_name = "Heavy Battleship — Dreadnought Rail-Cruiser"
+move_domain = "naval"
+max_hp = 4000
+cost_credits = 6000
+build_time_seconds = 41.67
+move_speed = 0.70
+turn_rate_deg_per_sec = 60.0
+radius = 2.00
+sight_range = 15.0
+transport_slot_cost = 3
+weapons = ["heavy_battleship_main", "heavy_battleship_secondary", "heavy_battleship_torpedo"]
+[[units.turrets]]
+name = "fore_main"
+offset_fwd_tiles = 1.30
+offset_lat_tiles = 0.00
+weapon = "heavy_battleship_main"
+turn_rate_deg_per_sec = 108.0
+recoil_distance = 0.40
+barrel_y_px = 17.0
+recoil_offset_px = -3.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 7.0
+reload_delay_ticks_f32 = 160.0
+[[units.turrets]]
+name = "aft_main"
+offset_fwd_tiles = 0.00
+offset_lat_tiles = 0.00
+weapon = "heavy_battleship_main"
+turn_rate_deg_per_sec = 108.0
+recoil_distance = 0.40
+barrel_y_px = 17.0
+recoil_offset_px = -3.0
+recoil_out_ticks = 4.0
+recoil_return_ticks = 7.0
+reload_delay_ticks_f32 = 160.0
+warmup_ticks = 30
+[[units.turrets]]
+name = "torpedo_tubes"
+offset_fwd_tiles = 0.00
+offset_lat_tiles = 0.00
+weapon = "heavy_battleship_torpedo"
+turn_rate_deg_per_sec = 900.0
+recoil_distance = 0.14
+barrel_y_px = 1.0
+reload_delay_ticks_f32 = 180.0
+[[units.turrets]]
+name = "aa_missile_1"
+offset_fwd_tiles = -1.00
+offset_lat_tiles = 0.00
+weapon = "heavy_battleship_secondary"
+turn_rate_deg_per_sec = 900.0
+recoil_distance = 0.20
+barrel_y_px = 1.0
+reload_delay_ticks_f32 = 160.0
+[[units.turrets]]
+name = "aa_missile_2"
+parent = "aa_missile_1"
+offset_fwd_tiles = 0.00
+offset_lat_tiles = 0.00
+weapon = "heavy_battleship_secondary"
+turn_rate_deg_per_sec = 900.0
+recoil_distance = 0.20
+barrel_y_px = 1.0
+reload_delay_ticks_f32 = 160.0
+link_delay_master = 3
+warmup_ticks = 30
+[units.visual]
+silhouette = "NavalDestroyer"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#00F0FF"
+emissive_intensity = 1.20
+trail_style = "IonWake"
+strategic_icon = "NavalSurface"
+scale = 1.35
+
+# Calibration reference: CAL-010, CAL-025 (provenance: verified_wiki)
+[[units]]
+code_name = "heavy_missile_ship"
+turret_multi_targeting = true
+contact_mass = 30
+role = "combat"
+tech_tier = 2
+tech_level = 2
+move_acceleration = 0.015
+move_deceleration = 0.05
+move_sliding_mode = false
+lateral_drag_q8 = 100
+target_height = 0.0
+display_name = "Heavy Missile Ship — Tempest VLS Dreadnought"
+move_domain = "naval"
+max_hp = 3000
+cost_credits = 18000
+build_time_seconds = 41.67
+move_speed = 0.50
+turn_rate_deg_per_sec = 48.0
+radius = 2.00
+sight_range = 24.0
+transport_slot_cost = 3
+max_energy = 4.0
+energy_regen = 0.42
+needs_full_recharge = true
+weapons = ["heavy_missile_ship_cannon"]
+can_produce = ["underwater_probe"]
+[[units.turrets]]
+name = "bay_1"
+weapon = "heavy_missile_ship_cannon"
+offset_fwd_tiles = 0.9
+offset_lat_tiles = -0.5
+turn_rate_deg_per_sec = 2400.0
+barrel_y_px = 1.0
+warmup_ticks = 0
+[[units.turrets]]
+name = "bay_2"
+weapon = "heavy_missile_ship_cannon"
+offset_fwd_tiles = 0.9
+offset_lat_tiles = 0.5
+turn_rate_deg_per_sec = 2400.0
+barrel_y_px = 1.0
+warmup_ticks = 20
+link_delay_master = 0
+[[units.turrets]]
+name = "bay_3"
+weapon = "heavy_missile_ship_cannon"
+offset_fwd_tiles = 0.35
+offset_lat_tiles = -0.5
+turn_rate_deg_per_sec = 2400.0
+barrel_y_px = 1.0
+warmup_ticks = 40
+link_delay_master = 0
+[[units.turrets]]
+name = "bay_4"
+weapon = "heavy_missile_ship_cannon"
+offset_fwd_tiles = 0.35
+offset_lat_tiles = 0.5
+turn_rate_deg_per_sec = 2400.0
+barrel_y_px = 1.0
+warmup_ticks = 60
+link_delay_master = 0
+[units.visual]
+silhouette = "NavalDestroyer"
+primary_gunmetal = "#161B26"
+secondary_plate = "#273142"
+neon_accent = "#FF2A6D"
+emissive_intensity = 1.20
+trail_style = "IonWake"
+strategic_icon = "NavalSurface"
+scale = 1.35
